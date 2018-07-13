@@ -1,4 +1,4 @@
-* Open-source GStreamer plugins covering all stages of typical Video Analytics pipeline.
+* Open-source GStreamer plugins covering all stages of typical Video Analytics pipeline
  - HW decode and encode
  - OpenVINO-based object detection
  - OpenVINO-based object classification
