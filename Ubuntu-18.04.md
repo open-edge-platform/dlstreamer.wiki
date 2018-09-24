@@ -83,10 +83,6 @@ If you would like to build some new plugin with dependencies on inference engine
 ```shell
 export InferenceEngine_DIR=$OPENVINO_PATH/inference_engine/share
 ```
-gstreamer-vaapi works on Ubuntu 18.04 with iHD graphics driver out of the box. All you need to do is to set env variable
-```shell
-export GST_VAAPI_ALL_DRIVERS=1
-```
 
 ### 2.2. Run pipeline
 
@@ -106,4 +102,20 @@ To above exports you should add one more to make able cmake to fine inference en
 
 ```shell
 export InferenceEngine_DIR=$OPENVINO_PATH/inference_engine/share
+```
+
+## 3. GPU support
+
+Go to: https://github.com/intel/compute-runtime/releases Download deb package for latest release and run installation for file you just downloaded
+
+```shell
+sudo dpkg -i intel-opencl*.deb
+```
+
+## 4. VAAPI
+
+gstreamer-vaapi works on Ubuntu 18.04 with iHD graphics driver out of the box. All you need to do is to set env variable
+
+```shell
+export GST_VAAPI_ALL_DRIVERS=1
 ```
