@@ -1,10 +1,10 @@
-# How to run gstreamer plugin on Ubuntu 18.04
+# How to run gstreamer plugins on Ubuntu 18.04
 
 ## 1. Prerequesits
 
 ### 1.1. Pre-builded binaries
 
-You should take all directories here `/nfs/site/proj/sfp/sfp_automotive_users/Users/uabdumum/for-open-vino/bin/*` and put them to `/opt/intel/openvino`:
+You should take all directories from here `/nfs/site/proj/sfp/sfp_automotive_users/Users/uabdumum/for-open-vino/bin/*` and put them to `/opt/intel/openvino`:
 
 ```shell
 cp -r /nfs/site/proj/sfp/sfp_automotive_users/Users/uabdumum/for-open-vino/bin/* /opt/intel/openvino
@@ -72,9 +72,16 @@ export OPENVINO_PATH=/opt/intel/openvino/bin
 
 export GST_PLUGIN_PATH=$OPENVINO_PATH/gst_plugins
 
-export LD_LIBRARY_PATH="$LD_LIBRARY_PATH:$GST_PLUGIN_PATH"
+export LD_LIBRARY_PATH="$GST_PLUGIN_PATH"
 export LD_LIBRARY_PATH="$LD_LIBRARY_PATH:$OPENVINO_PATH/inference_engine/lib/ubuntu_18.04/intel64"
 export LD_LIBRARY_PATH="$LD_LIBRARY_PATH:$OPENVINO_PATH/mkltiny_lnx_20180510/lib"
+```
+Don't leave empty entries on `LD_LIBRARY_PATH` variable.
+
+If you would like to build some new plugin with dependencies on inference engine:
+
+```shell
+export InferenceEngine_DIR=$OPENVINO_PATH/inference_engine/share
 ```
 
 ### 2.2. Run pipeline
