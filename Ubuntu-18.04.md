@@ -83,6 +83,10 @@ If you would like to build some new plugin with dependencies on inference engine
 ```shell
 export InferenceEngine_DIR=$OPENVINO_PATH/inference_engine/share
 ```
+gstreamer-vaapi works on Ubuntu 18.04 with iHD graphics driver out of the box. All you need to do is to set env variable
+```shell
+export GST_VAAPI_ALL_DRIVERS=1
+```
 
 ### 2.2. Run pipeline
 
