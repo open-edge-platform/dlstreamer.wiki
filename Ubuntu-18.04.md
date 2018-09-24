@@ -98,7 +98,7 @@ gst-launch-1.0 \
 
 ### 2.3. Building something
 
-To above exports you should add one more to make able cmake to fine inference engine:
+To above exports you should add one more to make able cmake to find inference engine:
 
 ```shell
 export InferenceEngine_DIR=$OPENVINO_PATH/inference_engine/share
