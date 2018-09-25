@@ -1,6 +1,6 @@
 # How to run gstreamer plugins on Ubuntu 18.04
 
-(Using built openvino binaries)[/Using-built-openvino-binaries]
+[Using built openvino binaries](/Using-built-openvino-binaries)
 
 ## 1. Prerequesits
 
