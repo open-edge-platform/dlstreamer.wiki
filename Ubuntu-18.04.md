@@ -6,10 +6,10 @@
 
 ### 1.1. Pre-builded binaries
 
-You should take all directories from here `/nfs/site/proj/sfp/sfp_automotive_users/Users/uabdumum/for-open-vino/bin` and put them to `/opt/intel/openvino`:
+You should take all directories from here `/nfs/site/proj/sfp/sfp_automotive_users/Users/uabdumum/for-open-vino/kernel-4.16/bin` and put them to `/opt/intel/openvino`:
 
 ```shell
-cp -r /nfs/site/proj/sfp/sfp_automotive_users/Users/uabdumum/for-open-vino/bin /opt/intel/openvino
+cp -r /nfs/site/proj/sfp/sfp_automotive_users/Users/uabdumum/for-open-vino/kernel-4.16/bin /opt/intel/openvino
 ```
 
 ### 1.2. Models
@@ -75,9 +75,9 @@ export OPENVINO_PATH=/opt/intel/openvino
 export GST_PLUGIN_PATH=$OPENVINO_PATH/bin/gst_plugins
 
 export LD_LIBRARY_PATH="$GST_PLUGIN_PATH"
-export LD_LIBRARY_PATH="$LD_LIBRARY_PATH:$OPENVINO_PATH/bin/inference_engine/lib/ubuntu_18.04/intel64"
+export LD_LIBRARY_PATH="$LD_LIBRARY_PATH:$OPENVINO_PATH/bin/inference_engine/lib/ubuntu_18.04/intel64/lib"
 export LD_LIBRARY_PATH="$LD_LIBRARY_PATH:$OPENVINO_PATH/bin/mkltiny_lnx_20180510/lib"
-export LD_LIBRARY_PATH="$LD_LIBRARY_PATH:$OPENVINO_PATH/bin/clDNN"
+export LD_LIBRARY_PATH="$LD_LIBRARY_PATH:$OPENVINO_PATH/bin/clDNN/Release"
 ```
 Don't leave empty entries on `LD_LIBRARY_PATH` variable.
 
