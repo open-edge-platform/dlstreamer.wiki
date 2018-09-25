@@ -6,10 +6,10 @@
 
 ### 1.1. Pre-builded binaries
 
-You should take all directories from here `/nfs/site/proj/sfp/sfp_automotive_users/Users/uabdumum/for-open-vino/bin/*` and put them to `/opt/intel/openvino`:
+You should take all directories from here `/nfs/site/proj/sfp/sfp_automotive_users/Users/uabdumum/for-open-vino/bin` and put them to `/opt/intel/openvino`:
 
 ```shell
-cp -r /nfs/site/proj/sfp/sfp_automotive_users/Users/uabdumum/for-open-vino/bin/* /opt/intel/openvino
+cp -r /nfs/site/proj/sfp/sfp_automotive_users/Users/uabdumum/for-open-vino/bin /opt/intel/openvino
 ```
 
 ### 1.2. Models
@@ -70,20 +70,21 @@ apt-get install -y libpng-dev \
 Open shell and export some environments:
 
 ```shell
-export OPENVINO_PATH=/opt/intel/openvino/bin
+export OPENVINO_PATH=/opt/intel/openvino
 
-export GST_PLUGIN_PATH=$OPENVINO_PATH/gst_plugins
+export GST_PLUGIN_PATH=$OPENVINO_PATH/bin/gst_plugins
 
 export LD_LIBRARY_PATH="$GST_PLUGIN_PATH"
-export LD_LIBRARY_PATH="$LD_LIBRARY_PATH:$OPENVINO_PATH/inference_engine/lib/ubuntu_18.04/intel64"
-export LD_LIBRARY_PATH="$LD_LIBRARY_PATH:$OPENVINO_PATH/mkltiny_lnx_20180510/lib"
+export LD_LIBRARY_PATH="$LD_LIBRARY_PATH:$OPENVINO_PATH/bin/inference_engine/lib/ubuntu_18.04/intel64"
+export LD_LIBRARY_PATH="$LD_LIBRARY_PATH:$OPENVINO_PATH/bin/mkltiny_lnx_20180510/lib"
+export LD_LIBRARY_PATH="$LD_LIBRARY_PATH:$OPENVINO_PATH/bin/clDNN"
 ```
 Don't leave empty entries on `LD_LIBRARY_PATH` variable.
 
 If you would like to build some new plugin with dependencies on inference engine:
 
 ```shell
-export InferenceEngine_DIR=$OPENVINO_PATH/inference_engine/share
+export InferenceEngine_DIR=$OPENVINO_PATH/bin/inference_engine/share
 ```
 
 ### 2.2. Run pipeline
@@ -103,7 +104,7 @@ gst-launch-1.0 \
 To above exports you should add one more to make able cmake to find inference engine:
 
 ```shell
-export InferenceEngine_DIR=$OPENVINO_PATH/inference_engine/share
+export InferenceEngine_DIR=$OPENVINO_PATH/bin/inference_engine/share
 ```
 
 ## 3. GPU support
