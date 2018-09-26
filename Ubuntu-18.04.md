@@ -79,7 +79,7 @@ export OPENVINO_PATH=/opt/intel/openvino
 export GST_PLUGIN_PATH=$OPENVINO_PATH/bin/gst_plugins
 
 export LD_LIBRARY_PATH="$GST_PLUGIN_PATH"
-export LD_LIBRARY_PATH="$LD_LIBRARY_PATH:$OPENVINO_PATH/bin/inference_engine/lib/ubuntu_18.04/intel64/lib"
+export LD_LIBRARY_PATH="$LD_LIBRARY_PATH:$OPENVINO_PATH/bin/inference_engine/lib/ubuntu_18.04/intel64"
 export LD_LIBRARY_PATH="$LD_LIBRARY_PATH:$OPENVINO_PATH/bin/mkltiny_lnx_20180510/lib"
 export LD_LIBRARY_PATH="$LD_LIBRARY_PATH:$OPENVINO_PATH/bin/clDNN/Release"
 ```
