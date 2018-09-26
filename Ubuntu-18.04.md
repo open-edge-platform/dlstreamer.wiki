@@ -111,7 +111,7 @@ export LD_LIBRARY_PATH="$LD_LIBRARY_PATH:$OPENVINO_PATH/bin/mkltiny_lnx_20180510
 export LD_LIBRARY_PATH="$LD_LIBRARY_PATH:$OPENVINO_PATH/bin/clDNN/Release"
 ```
 
-Won't forget to add your plugin path to `LD_LIBRARY_PATH` when you will run your plugins.
+Won't forget to add your plugin path to `LD_LIBRARY_PATH` when you will run own plugins.
 
 ## 4. GPU support
 
