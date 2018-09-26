@@ -103,7 +103,7 @@ gst-launch-1.0 \
     batch-size=1 every-nth-frame=1 device=CPU ! queue ! videoconvert ! fpsdisplaysink sync=false
 ```
 
-### 2.3. Building something
+## 3. Building own plugins
 
 Exports will look like this:
 
@@ -119,7 +119,7 @@ export LD_LIBRARY_PATH="$LD_LIBRARY_PATH:$OPENVINO_PATH/bin/clDNN/Release"
 
 Won't forget to add your plugin path to `LD_LIBRARY_PATH` when you will run your plugins.
 
-## 3. GPU support
+## 4. GPU support
 
 Go to: https://github.com/intel/compute-runtime/releases Download deb package for latest release and run installation for file you just downloaded
 
@@ -127,7 +127,7 @@ Go to: https://github.com/intel/compute-runtime/releases Download deb package fo
 sudo dpkg -i intel-opencl*.deb
 ```
 
-## 4. VAAPI
+## 5. VAAPI
 
 gstreamer-vaapi works on Ubuntu 18.04 with iHD graphics driver out of the box. All you need to do is to set env variable
 
