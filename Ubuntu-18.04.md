@@ -8,13 +8,13 @@
 
 You should take all directories from here `/nfs/site/proj/sfp/sfp_automotive_users/Users/uabdumum/for-open-vino/kernel-4.16/bin` and put them to `/opt/intel/openvino`:
 
-> **Note:**
-> Above folders contains binaries for kernel 4.16.
-> You can find binaries for kernel 4.15 here: `/nfs/site/proj/sfp/sfp_automotive_users/Users/uabdumum/for-open-vino/bin`
-
 ```shell
 cp -r /nfs/site/proj/sfp/sfp_automotive_users/Users/uabdumum/for-open-vino/kernel-4.16/bin /opt/intel/openvino
 ```
+
+> **Note:**
+> Above folders contains binaries for kernel 4.16.
+> You can find binaries for kernel 4.15 here: `/nfs/site/proj/sfp/sfp_automotive_users/Users/uabdumum/for-open-vino/bin`
 
 ### 1.2. Models
 
