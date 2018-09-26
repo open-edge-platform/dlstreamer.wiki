@@ -1,4 +1,4 @@
-# How to run gstreamer plugins on Ubuntu 18.04
+# How to run gstreamer plugins on Ubuntu 18.04 with kernel 4.16
 
 [Using built openvino binaries](Using-built-openvino-binaries)
 
