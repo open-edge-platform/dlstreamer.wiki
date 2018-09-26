@@ -105,11 +105,19 @@ gst-launch-1.0 \
 
 ### 2.3. Building something
 
-To above exports you should add one more to make able cmake to find inference engine:
+Exports will look like this:
 
 ```shell
+export OPENVINO_PATH=/opt/intel/openvino
+
 export InferenceEngine_DIR=$OPENVINO_PATH/bin/inference_engine/share
+
+export LD_LIBRARY_PATH="$OPENVINO_PATH/bin/inference_engine/lib/ubuntu_18.04/intel64"
+export LD_LIBRARY_PATH="$LD_LIBRARY_PATH:$OPENVINO_PATH/bin/mkltiny_lnx_20180510/lib"
+export LD_LIBRARY_PATH="$LD_LIBRARY_PATH:$OPENVINO_PATH/bin/clDNN/Release"
 ```
+
+Won't forget to add your plugin path to `LD_LIBRARY_PATH` when you will run your plugins.
 
 ## 3. GPU support
 
