@@ -83,13 +83,7 @@ export LD_LIBRARY_PATH="$LD_LIBRARY_PATH:$OPENVINO_PATH/bin/inference_engine/lib
 export LD_LIBRARY_PATH="$LD_LIBRARY_PATH:$OPENVINO_PATH/bin/mkltiny_lnx_20180510/lib"
 export LD_LIBRARY_PATH="$LD_LIBRARY_PATH:$OPENVINO_PATH/bin/clDNN/Release"
 ```
-Don't leave empty entries on `LD_LIBRARY_PATH` variable.
-
-If you would like to build some new plugin with dependencies on inference engine:
-
-```shell
-export InferenceEngine_DIR=$OPENVINO_PATH/bin/inference_engine/share
-```
+**Don't leave empty entries on `LD_LIBRARY_PATH` variable.**
 
 ### 2.2. Run pipeline
 
