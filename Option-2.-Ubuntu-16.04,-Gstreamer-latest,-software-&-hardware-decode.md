@@ -13,6 +13,9 @@ cd install_dependencies
 sudo ./install_cv_sdk_dependencies.sh
 ```
 
+* Install OpenCL
+TODO
+
 * Install MediaSDK
 TODO
 
