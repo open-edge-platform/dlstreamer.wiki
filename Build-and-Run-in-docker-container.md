@@ -6,4 +6,6 @@ Choose one of the options below:
    Instruction is [here](Build-and-Run-in-docker-from-pre-built-image)
 
    
-2. [from image built from sources](Build-and-Run-in-docker-from-image-built-from-sources)
+2. Build an image from this repo sources by yourself. You may need this if you have problems with option 1, e.g. you can't pull image from registry.
+
+   Instruction is [here](Build-and-Run-in-docker-from-image-built-from-sources)
