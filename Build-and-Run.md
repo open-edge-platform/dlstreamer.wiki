@@ -1,6 +1,6 @@
 ## Build GVA plugins and samples
 First, you need to build GVA plugins and samples. Choose where do you want to do such:
-* [in docker container](Build-docker-image-and-prepare-docker-container);
+* [in docker container](Acquire-docker-image-and-run-docker-container);
 * [physically on your host machine](Build-and-Run-on-host-machine).
 
 ## Run samples
