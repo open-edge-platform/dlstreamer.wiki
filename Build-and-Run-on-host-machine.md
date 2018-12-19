@@ -44,24 +44,8 @@ After you went through one of above instructions and built dependencies, you mus
       cmake ..
       make
       ```
-## Run samples
-Full list of samples with descriptions can be found [here](https://github.intel.com/video-analytics/gstreamer-plugins/blob/master/samples/shell/Readme.md). This instruction is quite extensive, so if you just want a  quick and easy dive-in, you do following:
-* Get video files for samples (put it near gstreamer-plugins folder)
-   ```
-   cd $GVA_HOME
-   git clone https://github.intel.com/video-analytics/video-examples.git
-   ```
 
-* Run samples
-   ```
-   cd $GVA_HOME/gstreamer-plugins/samples/shell
-   ./face_attributes.sh
-   ```
-* Now you should see playing a video with object detection (boxes around faces are drawn on video frames)
-
-Learn from samples sources how GVA plugins should be used.
-
-## Run tests
+## Run tests [OPTIONAL]
 How to run (from build directory):
 1. Set env variables:
     * MODELS_DIR - path to intel models (usually it will be a folder inside OpenVINO installation path), e.g.:
@@ -87,3 +71,9 @@ How to run (from build directory):
     cd $GVA_HOME/gstreamer-plugins/build
     ctest
     ```
+## Prepare for samples run
+```
+cd $GVA_HOME
+git clone https://github.intel.com/video-analytics/video-examples.git
+cd $GVA_HOME/gstreamer-plugins/samples/shell
+```
