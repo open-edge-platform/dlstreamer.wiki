@@ -1,2 +1,2 @@
 * [Home](Home)
-  * [fsdf](Architecture Opens)
+  * [fsdf](Architecture-Opens)
