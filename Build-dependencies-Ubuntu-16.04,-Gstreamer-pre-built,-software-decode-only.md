@@ -14,6 +14,10 @@ After installation you should get root folder /opt/intel/computer_vision_sdk (if
    sudo ./install_cv_sdk_dependencies.sh
    ```
 
+* Install OpenCL
+
+   TODO
+
 * Setup OpenVINO environment variables into current shell:
    ```shell
    source /opt/intel/computer_vision_sdk/bin/setupvars.sh
