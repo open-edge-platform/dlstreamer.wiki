@@ -1,5 +1,3 @@
-What is docker container - [link](https://www.docker.com/resources/what-container).
-
 ## Prerequisites on host system
 * Install [Docker CE](https://docs.docker.com/install/)
 
