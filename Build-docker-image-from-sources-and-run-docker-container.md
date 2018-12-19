@@ -31,15 +31,7 @@ You can go and take a cup of coffee while it is being built. Above command will 
     ```sh
     ./docker/run_image_chain.sh
     ```
-
-## Run samples within docker container
-After running above command you will appear inside of container in interactive `/bin/bash` session in folder with shell samples. You will be able to run samples from current folder.
-
-For example:
-
-    ```sh
-    ./demo_vehicle_detection_2sources_cpu.sh
-    ```
+   After running above command you will appear inside of container in interactive `/bin/bash` session in folder with shell samples. You will be able to run samples from current folder.
 
 [openvino_link]: https://software.intel.com/en-us/openvino-toolkit/choose-download/free-download-linux
 [media_stack_link]: https://github.com/Intel-Media-SDK/MediaSDK/releases/tag/MediaSDK-2018-Q2.2
