@@ -12,4 +12,4 @@ Choose one of the options below:
    
 2. Build an image from this repo sources by yourself. You may need this if you have problems with option 1, e.g. you can't pull image from registry.
 
-   Instruction is [here](Build-and-Run-in-docker-from-image-built-from-sources)
+   Instruction is [here](Build-docker-image-from-sources-and-run-docker-container)
