@@ -1,6 +1,6 @@
 [Build and Run](Build-and-Run)
 * [in docker container](Acquire-docker-image-and-run-docker-container)
-  * [from pre-built image](Build-and-Run-in-docker-from-pre-built-image)
+  * [from pre-built image](Get-pre-built-docker-image-and-run-docker-container)
   * [from image built from sources](Build-and-Run-in-docker-from-image-built-from-sources)
 * [physically on your host machine](Build-on-host-machine)
   * [Ubuntu 16.04, Gstreamer pre-built, software decode only](Build-dependencies-Ubuntu-16.04,-Gstreamer-pre-built,-software-decode-only)
