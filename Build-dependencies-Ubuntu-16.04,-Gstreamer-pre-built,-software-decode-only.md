@@ -1,3 +1,4 @@
+## Build GVA plugins dependencies
 * Download and install OpenVINO R4
 Register and download from https://software.seek.intel.com/openvino-toolkit. Make sure you're downloading R4 version. Now you got an archive with OpenVINO installer. Extract it and run:
    ```shell
@@ -7,17 +8,18 @@ Register and download from https://software.seek.intel.com/openvino-toolkit. Mak
 
 * Install OpenVINO dependencies
 After installation you should get root folder /opt/intel/computer_vision_sdk (if you hadn't changed it during OpenVINO installation). Navigate to this folder and run:
-```shell
-cd install_dependencies
-sudo ./install_cv_sdk_dependencies.sh
-```
+   ```shell
+   cd install_dependencies
+   sudo ./install_cv_sdk_dependencies.sh
+   ```
 
 * Setup OpenVINO environment variables into current shell:
-```shell
-source /opt/intel/computer_vision_sdk/bin/setupvars.sh
-```
+   ```shell
+   source /opt/intel/computer_vision_sdk/bin/setupvars.sh
+   ```
 
 * Install GStreamer and libVA:
-```shell
-sudo apt-get install libgstreamer1.0* gstreamer1.0-plugins-* libgstreamer-plugins-* gstreamer1.0-tools gstreamer1.0-libav libva-dev	
-```
+   ```shell
+   sudo apt-get install libgstreamer1.0* gstreamer1.0-plugins-* libgstreamer-plugins-* gstreamer1.0-tools 
+   gstreamer1.0-libav libva-dev	
+   ```
