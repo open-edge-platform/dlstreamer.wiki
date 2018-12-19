@@ -1,45 +1,20 @@
-## Build docker image containing GVA plugins and dependencies
-
-* Download archive of [OpenVINO 2018 R4][openvino_link]
-* Download `MediaStack.tar.gz` archive of [MediaStack][media_stack_link]
-* Copy both archives from previous steps into `docker/OpenVINO` folder within current repository
-* Run from root folder of current repository the following command:
-
-    ```sh
-    ./docker/build_image_chains.sh
-    ```
-
-You can go and take a cup of coffee while it is being built. Above command will build docker image named `gstreamer-plugin:demo`.
- You will be able to run this via instructions below.
+## Prerequisites on host system
+* Add nnladtdocker-repo.inn.intel.com:5000 to docker insecure-registries, setup proxy and dns
+* If nnladtdocker-repo.inn.intel.com host is unreachable from  your network, you need to build docker image manually from this repo sources. For that please get back to [this](Build-and-Run-in-docker-container) instruction and choose another way to acquire docker image - [build it from this repo sources](Build-and-Run-in-docker-from-image-built-from-sources)
 
 ## Run docker container
-
-* Download video-examples and image datasets with the following commands:
-
-    ```sh
-    git clone https://github.intel.com/video-analytics/video-examples /tmp/video-examples
-    ```
-
-* Allow xhost connection to local family by root with following command:
-
-    ```sh
-    xhost local:root
-    ```
-
-* Run docker container from root of repository by running next script:
-
-    ```sh
-    ./docker/run_image_chain.sh
-    ```
-
-## Run samples within docker container
-After running above command you will appear inside of container in interactive `/bin/bash` session in folder with shell samples. You will be able to run samples from current folder.
-
-For example:
-
-    ```sh
-    ./demo_vehicle_detection_2sources_cpu.sh
-    ```
-
-[openvino_link]: https://software.intel.com/en-us/openvino-toolkit/choose-download/free-download-linux
-[media_stack_link]: https://github.com/Intel-Media-SDK/MediaSDK/releases/tag/MediaSDK-2018-Q2.2
+* Configure xhost for X forwarding:
+   ```shell
+   cp ~/.Xauthority /tmp/.Xauthority
+   export XAUTH=/tmp/.Xauthority
+   xhost local:root
+   ```
+* Prepare video examples:
+   ```shell
+   git clone https://github.intel.com/video-analytics/video-examples
+   export VIDEO_EXAMPLES_PATH=$PWD/video-examples
+   ```
+* Run container and start interactive bash session inside:
+   ```shell
+   docker run -it --network=host -e DISPLAY=$DISPLAY -v $XAUTH:/root/.Xauthority -v  $VIDEO_EXAMPLES_PATH:/root/video-examples --privileged nnladtdocker-repo.inn.intel.com:5000/video-analytics/gstreamer-plugins-u16-ihd
+   ```
