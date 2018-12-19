@@ -1,5 +1,5 @@
 [Build and Run](Build-and-Run)
-* [in docker container](Build-and-Run-in-docker)
+* [in docker container](Build-and-Run-in-docker-container)
   * [from pre-built image](Build-and-Run-in-docker-from-pre-built-image)
   * [from image built from sources](Build-and-Run-in-docker-from-image-built-from-sources)
 * [physically on your host machine](Build-and-Run-on-host-machine)
