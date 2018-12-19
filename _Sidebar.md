@@ -2,7 +2,7 @@
 * [in docker container](Acquire-docker-image-and-run-docker-container)
   * [from pre-built image](Build-and-Run-in-docker-from-pre-built-image)
   * [from image built from sources](Build-and-Run-in-docker-from-image-built-from-sources)
-* [physically on your host machine](Build-and-Run-on-host-machine)
+* [physically on your host machine](Build-on-host-machine)
   * [Ubuntu 16.04, Gstreamer pre-built, software decode only](Build-dependencies-Ubuntu-16.04,-Gstreamer-pre-built,-software-decode-only)
   * [Ubuntu 16.04, Gstreamer latest, software & hardware decode](Build-dependencies-Ubuntu-16.04,-Gstreamer-latest,-software-&-hardware-decode)
   * [Ubuntu 18.04, Gstreamer pre built, software & hardware decode](Build-dependencies-Ubuntu-18.04,-Gstreamer-pre-built,-software-&-hardware-decode)
