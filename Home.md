@@ -14,7 +14,7 @@ and additionally installs the following Deep Learning Inference plugins
 ## Prerequisites
 ### Hardware
 * Refer to OpenVINO SDK for [inference plugin requirements](https://software.intel.com/en-us/openvino-toolkit/hardware);
-* On platforms with Intel Gen graphic, refer to gstreamer-vaapi for [HW accelerated video decode and encode requirements](https://github.com/GStreamer/gstreamer-vaapi).
+* On platforms with Intel Gen graphics, refer to gstreamer-vaapi for [HW accelerated video decode and encode requirements](https://github.com/GStreamer/gstreamer-vaapi).
 ### Software
 * Linux* system with kernel >= 4.15
 * Windows* system supported only via [docker container] (Not validated, experimental support).
@@ -25,7 +25,7 @@ and additionally installs the following Deep Learning Inference plugins
 [docker container]: https://www.docker.com/resources/what-container
 
 ## Samples
-See [three command-line examples](https://github.intel.com/video-analytics/gstreamer-plugins/blob/master/samples/shell) and [one C++ example](https://github.intel.com/video-analytics/gstreamer-plugins/tree/master/samples/cpp/face_attributes)
+See [command-line examples](https://github.intel.com/video-analytics/gstreamer-plugins/blob/master/samples/shell) and [one C++ example](https://github.intel.com/video-analytics/gstreamer-plugins/tree/master/samples/cpp/face_attributes)
 
 ## Reporting Bugs and Feature Requests
 Bugs and requests can be reported on Issues page
