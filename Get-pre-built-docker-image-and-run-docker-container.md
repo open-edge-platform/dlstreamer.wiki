@@ -1,6 +1,6 @@
 ## Prerequisites on host system
 * Add nnladtdocker-repo.inn.intel.com:5905 to docker insecure-registries, setup proxy and dns
-* If nnladtdocker-repo.inn.intel.com host is unreachable from  your network, you need to build docker image manually from this repo sources. For that please get back to [this](Build-and-Run-in-docker-container) instruction and choose another way to acquire docker image - [build it from this repo sources](Build-and-Run-in-docker-from-image-built-from-sources)
+* If nnladtdocker-repo.inn.intel.com:5905 host is unreachable from  your network, you need to build docker image manually from this repo sources. For that please get back to [this](Build-and-Run-in-docker-container) instruction and choose another way to acquire docker image - [build it from this repo sources](Build-and-Run-in-docker-from-image-built-from-sources)
 
 ## Run docker container
 * Configure xhost for X forwarding:
