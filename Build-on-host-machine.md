@@ -71,9 +71,12 @@ How to run (from build directory):
     cd $GVA_HOME/gstreamer-plugins/build
     ctest
     ```
-## Prepare for samples run
+
+## Run samples
+Prepare video examples:
 ```
 cd $GVA_HOME
 git clone https://github.intel.com/video-analytics/video-examples.git
 cd $GVA_HOME/gstreamer-plugins/samples/shell
 ```
+Now you're able to [run samples](Build-and-Run#run-samples)
