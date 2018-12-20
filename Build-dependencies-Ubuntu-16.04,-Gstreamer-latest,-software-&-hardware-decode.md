@@ -36,6 +36,15 @@ clinfo
 This time it must have a solid output. If it's not - something went wrong and you've got to find another way to install OpenCL
 
 ### Install MediaSDK
+* Download `MediaStack.tar.gz` archive from [MediaStack][media_stack_link]
+* Install
+   ```shell
+   ARG MSDK=/opt/intel/mediasdk/lib64
+   tar xf MediaStack.tar.gz
+   cd MediaStack && ./install_media.sh && cd .. && rm -rf MediaStack
+   # Prepare MediaSDK env for VAAPI. Workaround for MSDK installation bugs.
+   ln -s ${MSDK}/libva.so.2.100.0 ${MSDK}/libva.so && ln -s ${MSDK}/libva-x11.so.2.100.0 ${MSDK}/libva-x11.so && ln -s ${MSDK}/libva-drm.so.2.100.0 ${MSDK}/libva-drm.so && sed -i 's/\/usr\/lib64/\/opt\/intel\/mediasdk\/lib64/g' ${MSDK}/libva.la ${MSDK}/libva-drm.la ${MSDK}/libva-x11.la
+   ```
 TODO
 
 ### Setup OpenVINO environment variables into current shell:
@@ -51,3 +60,5 @@ git clone https://github.intel.com/video-analytics/gstreamer-from-source
 
 ## Build GVA plugins
 Now you're able to continue and [build GVA plugins](Build-on-host-machine#build-gva-plugins)
+
+[media_stack_link]: https://github.com/Intel-Media-SDK/MediaSDK/releases/tag/MediaSDK-2018-Q2.2
