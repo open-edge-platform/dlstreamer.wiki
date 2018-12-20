@@ -5,7 +5,10 @@ Register and download from https://software.seek.intel.com/openvino-toolkit. Mak
 ```shell
 sudo ./install_GUI.sh
 ```
-Once you've done it and clicked "Next" button a few times you'll see prerequisites. Read it carefully, it can help you further. Click "Next", then choose to customize components. Exclude OpenVX and MediaSDK from installation, these components are not required for software decode scenario. Click "Next" and "Install", wait till setup is complete.
+Once you've done it and clicked "Next" button a few times you'll see prerequisites. Read it carefully, it can help you further. Click "Next", then choose to customize components ("Customize" button). In customize menu you do:
+* Set destination folder to "/opt/intel"
+* Exclude OpenVX and MediaSDK from installation, these components are not required for software decode scenario.
+Click "Next" and "Install", wait till setup is complete.
 
 ### Install OpenVINO dependencies
 After installation you should get root folder /opt/intel/computer_vision_sdk (if you hadn't changed it during OpenVINO installation). Navigate to this folder and run:
