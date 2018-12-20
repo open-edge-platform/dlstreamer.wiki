@@ -28,3 +28,6 @@ After installation you should get root folder /opt/intel/computer_vision_sdk (if
    sudo apt-get install libgstreamer1.0* gstreamer1.0-plugins-* libgstreamer-plugins-* gstreamer1.0-tools 
    gstreamer1.0-libav libva-dev	
    ```
+
+## Build GVA plugins
+Now you're able to continue and [build GVA plugins](Build-on-host-machine#build-gva-plugins)
