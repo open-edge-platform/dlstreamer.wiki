@@ -10,6 +10,6 @@ Full list of samples with descriptions can be found [here](https://github.intel.
 ```
 ./face_attributes.sh
 ```
-During execution you should see playing a video with object detection (boxes around faces are drawn on video frames)
+During execution you should see playing a video with object detection and attributes recognition (boxes around faces are drawn on video frames along with recognized attributes)
 
 Learn from samples sources how GVA plugins should be used.
