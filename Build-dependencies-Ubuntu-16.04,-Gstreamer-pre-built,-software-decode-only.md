@@ -44,8 +44,7 @@ source /opt/intel/computer_vision_sdk/bin/setupvars.sh
 
 ### Install GStreamer and libVA:
 ```shell
-sudo apt-get install libgstreamer1.0* gstreamer1.0-plugins-* libgstreamer-plugins-* gstreamer1.0-tools 
-gstreamer1.0-libav libva-dev	
+sudo apt-get install libgstreamer1.0* gstreamer1.0-plugins-* libgstreamer-plugins-* gstreamer1.0-tools gstreamer1.0-libav libva-dev	
 ```
 
 ## Build GVA plugins
