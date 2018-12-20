@@ -33,3 +33,6 @@
    git clone https://github.intel.com/video-analytics/gstreamer-from-source
    ./gstreamer-from-source/build_install_gstreamer.sh
    ```
+
+## Build GVA plugins
+Now you're able to continue and [build GVA plugins](Build-on-host-machine#build-gva-plugins)
