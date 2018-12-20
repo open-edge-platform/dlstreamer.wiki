@@ -16,3 +16,6 @@
    ```shell
    docker run -it --network=host -e DISPLAY=$DISPLAY -v /tmp/.X11-unix/:/tmp/.X11-unix/ -v  $VIDEO_EXAMPLES_PATH:/root/video-examples --privileged nnladtdocker-repo.inn.intel.com:5905/video-analytics/gstreamer-plugins-u16-ihd
    ```
+
+## Run samples
+Now you're able to [run samples](Build-and-Run#run-samples)
