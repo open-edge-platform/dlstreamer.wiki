@@ -1,10 +1,8 @@
-# How to run gstreamer plugins on Ubuntu 18.04
-
 [Using built openvino binaries](Using-built-openvino-binaries)
 
 ## 1. Prerequesits
 
-### 1.1. Pre-builded binaries
+### 1.1. Pre-built binaries
 
 You should take all directories from here `/nfs/site/proj/sfp/sfp_automotive_users/Users/uabdumum/for-open-vino/kernel-4.16/bin` and put them to `/opt/intel/openvino`:
 
@@ -128,3 +126,7 @@ gstreamer-vaapi works on Ubuntu 18.04 with iHD graphics driver out of the box. A
 ```shell
 export GST_VAAPI_ALL_DRIVERS=1
 ```
+
+
+## 6. Build GVA plugins
+Now you're able to continue and [build GVA plugins](Build-on-host-machine#build-gva-plugins)
