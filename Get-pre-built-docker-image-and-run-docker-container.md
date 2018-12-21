@@ -1,5 +1,26 @@
 ## Prerequisites on host system
-* Add nnladtdocker-repo.inn.intel.com:5905 to docker insecure-registries, setup proxy and dns
+* Add nnladtdocker-repo.inn.intel.com:5905 to docker [insecure-registries](https://docs.docker.com/registry/insecure/)
+  
+  *  Edit the `daemon.json` file, whose default location is
+      `/etc/docker/daemon.json` on Linux.
+  
+      If the `daemon.json` file does not exist, create it. Assuming there are no
+      other settings in the file, it should have the following contents:
+  
+      ```json
+      {
+        "insecure-registries" : ["nnladtdocker-repo.inn.intel.com:5905"]
+      }
+      ```  
+  
+  * Restart Docker for the changes to take effect.
+  
+  
+  Repeat these steps on every Engine host that wants to access your registry.
+
+
+
+
 * If nnladtdocker-repo.inn.intel.com:5905 host is unreachable from  your network, you need to build docker image manually from this repo sources. For that please use another way to acquire docker image - [build it from this repo sources](Build-docker-image-from-sources-and-run-docker-container)
 
 ## Run docker container
