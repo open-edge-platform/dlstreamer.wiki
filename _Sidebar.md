@@ -1,3 +1,12 @@
+[Video Analytics GStreamer Plugins]
+* [Data Flow](Data flow)
+* [Meta Data](Metadata)
+* [Gst Elements](Elements)
+  * [gvainference](properties gvainference)
+  * [gvadetect](properties gvadetect)
+  * [gvaclassify](properties gvaclassify)
+  * [gvametaconvert](properties gvametaconvert)
+  * [gvawatermark](properties gvawatermark)
 [Build and Run](Build-and-Run)
 * [Docker Container](Acquire-docker-image-and-run-docker-container)
   * [Pre-built Image](Get-pre-built-docker-image-and-run-docker-container)
