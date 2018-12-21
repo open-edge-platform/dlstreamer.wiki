@@ -20,7 +20,7 @@ and additionally installs the following Deep Learning Inference plugins
 * Windows* system supported only via [docker container] (Not validated, experimental support).
 
 ## Build and Run
-[This link](https://github.intel.com/video-analytics/gstreamer-plugins/wiki/Build-and-Run) provides extensive and detailed instructions how to build plugins and run samples in [docker container] and directly on host machine 
+[This link](https://github.intel.com/video-analytics/gstreamer-plugins/wiki/Build-and-Run) provides extensive and detailed instructions how to build plugins and run samples in [docker container] or directly on host machine 
 
 [docker container]: https://www.docker.com/resources/what-container
 
