@@ -13,8 +13,12 @@
       }
       ```  
   
-  * Restart Docker for the changes to take effect.
-  
+  * Restart Docker for the changes to take effect by these commands:
+      ```sh
+      sudo systemctl daemon-reload
+      sudo systemctl restart docker
+      ```
+
   
   Repeat these steps on every Engine host that wants to access your registry.
 
