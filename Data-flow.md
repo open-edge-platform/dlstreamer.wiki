@@ -1,0 +1,10 @@
+* The typical video analytics pipeline starts from source element (ex, filesrc) followed by 'decodebin' element.
+* The 'decodebin' automatically selects decoder according to input format, with HW decoding plugins (if available) having higher priority than CPU-only decoders. The 'decodebin' can also automatically insert video processing elements for color conversion or video to system memory copying.
+* The uncompressed video from 'decodebin' passed to inference elements in either 'video/x-raw' data type or 'video/x-raw(memory:VASurface)'. The later is video memory handle, the former is video frame in system memory.
+* Multiple inference elements can be chained together. For example, object detection, followed by object tracking, followed by object classification. The object classification element currently designed to support multiple models inference in single element, with optionally filtering by object class - for example single element can infer Model1 on all vehicle objects detected on the frame, and Model2 on all pedestrian objects detected on the frame.
+* A chain of metaconvert elements optionally inserted after inference elements to generate human readable labels from tensor metadata in binary form plus text files containing label strings.
+* The watermark element is optionally inserted into pipeline for visualization of known attributes (such as bounding boxes, text labels) on top of video stream.
+* The pipeline typically ended by 'appsink' element to pass video frame with all metadata to application level, or rendering to screen, or video encoding followed by writing into local file or remote streaming, or (not included yet) conversion into JSON format and transmission into message bus system such as MQTT, ZMQ, Kafka.
+
+See [command-line samples](https://github.intel.com/video-analytics/gstreamer-plugins/blob/master/samples/shell) and [C++ sample](https://github.intel.com/video-analytics/gstreamer-plugins/tree/master/samples/cpp/face_attributes)
+for real examples of video analytics pipelines.
