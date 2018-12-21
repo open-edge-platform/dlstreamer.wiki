@@ -44,6 +44,10 @@ After you went through one of above instructions and built dependencies, you mus
       cmake ..
       make
       ```
+      or just run script
+      ```
+      ./gstreamer-plugins/scripts/build.sh
+      ```
 
 ## Run tests [OPTIONAL]
 How to run (from build directory):
