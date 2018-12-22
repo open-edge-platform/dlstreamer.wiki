@@ -1,4 +1,5 @@
 Pad Templates:
+```
   SRC template: 'src'
     Availability: Always
     Capabilities:
@@ -26,17 +27,21 @@ Pad Templates:
                   width: [ 1, 2147483647 ]
                  height: [ 1, 2147483647 ]
               framerate: [ 0/1, 2147483647/1 ]
+```
 
 Element has no clocking capabilities.
 Element has no URI handling capabilities.
 
 Pads:
+```
   SINK: 'sink'
     Pad Template: 'sink'
   SRC: 'src'
     Pad Template: 'src'
+```
 
 Element Properties:
+```
   name                : The name of the object
                         flags: readable, writable
                         String. Default: "gvametaconvert0"
@@ -67,8 +72,11 @@ Element Properties:
   labels-file         : comma separated file with labels
                         flags: readable, writable
                         String. Default: null
+```
 
 Element Signals:
+```
   "handoff" :  void user_function (GstElement* object,
                                    GstBuffer* arg0,
                                    gpointer user_data);
+```
