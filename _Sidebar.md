@@ -13,8 +13,8 @@
   * [Pre-built Image](Get-pre-built-docker-image-and-run-docker-container)
   * [Build From Sources](Build-docker-image-from-sources-and-run-docker-container)
 * [Physical Machine](Build-on-host-machine)
-  * [Ubuntu 16.04, GStreamer pre-built, software decode only](Build-dependencies-Ubuntu-16.04,-Gstreamer-pre-built,-software-decode-only)
-  * [Ubuntu 16.04, GStreamer latest, software & hardware decode](Build-dependencies-Ubuntu-16.04,-Gstreamer-latest,-software-&-hardware-decode)
-  * [Ubuntu 18.04, GStreamer pre built, software & hardware decode](Build-dependencies-Ubuntu-18.04,-Gstreamer-pre-built,-software-&-hardware-decode)
+  * [Ubuntu 16.04, GStreamer pre-built, software decode only](Build-dependencies-Ubuntu-16.04-%7C-Gstreamer-pre-built-%7C-software-decode-only)
+  * [Ubuntu 16.04, GStreamer latest, software & hardware decode](Build-dependencies-Ubuntu-16.04-%7C-Gstreamer-latest-%7C-software-and-hardware-decode)
+  * [Ubuntu 18.04, GStreamer pre built, software & hardware decode](Build-dependencies-Ubuntu-18.04-%7C-Gstreamer-pre-built-%7C-software-and-hardware-decode)
 
 [Yocto Image | Raspberry Pi 3](Yocto-Image-64bit-for-Raspberry-Pi-3)
