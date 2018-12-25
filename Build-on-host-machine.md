@@ -11,13 +11,13 @@ Below you can find a set of possible ways to build plugins and run samples on ho
 
    This option allows you to get full GVA plugins experience on physical machine. It uses the latest Gstreamer version built from sources and iHD driver. These engage media acceleration for encode/decode operations.
 
-   Instruction is [here](Build-dependencies-Ubuntu-16.04,-Gstreamer-latest,-software-&-hardware-decode)
+   Instruction is [here](Build-dependencies-Ubuntu-16.04,-Gstreamer-latest,-software-and-hardware-decode)
 
 * **Option 3** Ubuntu 18.04, Gstreamer pre-built, software & hardware decode
 
    This option allows you to get full GVA plugins experience on physical machine with Ubuntu 18.04. It uses default Gstreamer version from Ubuntu repos (which is higher than the one for Ubuntu 16.04) and iHD driver. These engage media acceleration for encode/decode operations.
 
-   Instruction is [here](Build-dependencies-Ubuntu-18.04,-Gstreamer-pre-built,-software-&-hardware-decode)
+   Instruction is [here](Build-dependencies-Ubuntu-18.04,-Gstreamer-pre-built,-software-and-hardware-decode)
 
 ## Build GVA plugins
 After you went through one of above instructions and built dependencies, you must build GVA plugins:
