@@ -28,14 +28,6 @@ After you went through one of above instructions and built dependencies, you mus
    ```
 
 * Build
-   * Debug:
-      ```
-      cd $GVA_HOME/gstreamer-plugins
-      mkdir build
-      cd build
-      cmake -DCMAKE_BUILD_TYPE=Debug ..
-      make
-      ```
    * Release:
       ```
       cd $GVA_HOME/gstreamer-plugins
