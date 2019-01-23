@@ -51,6 +51,12 @@ This time it must have a solid output. If it's not - something went wrong and yo
 ```shell
 source /opt/intel/computer_vision_sdk/bin/setupvars.sh
 ```
+
+### Install GStreamer:
+```shell
+sudo apt-get install libgstreamer1.0* gstreamer1.0-plugins-* libgstreamer-plugins-* gstreamer1.0-tools gstreamer1.0-libav	
+```
+
 ### VAAPI
 
 gstreamer-vaapi works on Ubuntu 18.04 with iHD graphics driver out of the box. All you need to do is to set env variable
