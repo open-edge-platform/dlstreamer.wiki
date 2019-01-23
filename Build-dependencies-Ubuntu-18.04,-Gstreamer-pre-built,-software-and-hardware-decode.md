@@ -54,7 +54,7 @@ source /opt/intel/computer_vision_sdk/bin/setupvars.sh
 
 ### Install GStreamer:
 ```shell
-sudo apt-get install libgstreamer1.0* gstreamer1.0-plugins-* libgstreamer-plugins-* gstreamer1.0-tools gstreamer1.0-libav	
+sudo apt-get install libgstreamer1.0* gstreamer1.0-plugins-* libgstreamer-plugins-* gstreamer1.0-tools gstreamer1.0-libav gstreamer1.0-vaapi
 ```
 
 ### VAAPI
