@@ -57,11 +57,12 @@ source /opt/intel/computer_vision_sdk/bin/setupvars.sh
 sudo apt-get install libgstreamer1.0* gstreamer1.0-plugins-* libgstreamer-plugins-* gstreamer1.0-tools gstreamer1.0-libav gstreamer1.0-vaapi
 ```
 
-### VAAPI
+### VAAPI with iHD
 
-gstreamer-vaapi works on Ubuntu 18.04 with iHD graphics driver out of the box. All you need to do is to set env variable
+gstreamer-vaapi works on Ubuntu 18.04 with iHD graphics driver out of the box. All you need to do is to set env variables
 
 ```shell
+export LIBVA_DRIVER_NAME=iHD
 export GST_VAAPI_ALL_DRIVERS=1
 ```
 
