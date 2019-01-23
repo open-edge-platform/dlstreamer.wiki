@@ -1,7 +1,7 @@
 ## Build GVA plugins dependencies
-### Download and install OpenVINO R4
+### Download and install OpenVINO R5
 
-Register and download from https://software.seek.intel.com/openvino-toolkit. Make sure you're downloading R4 version. Now you got an archive with OpenVINO installer. Extract it and run:
+Register and download from https://software.seek.intel.com/openvino-toolkit. Make sure you're downloading R5 version. Now you got an archive with OpenVINO installer. Extract it and run:
 ```shell
 sudo ./install_GUI.sh
 ```
