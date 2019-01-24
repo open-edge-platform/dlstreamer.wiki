@@ -40,15 +40,13 @@ This time it must have a solid output. If it's not - something went wrong and yo
 source /opt/intel/computer_vision_sdk/bin/setupvars.sh
 ```
 
-### Install GStreamer from sources:
+### Install Media Driver and LibVA
+
+To use gstreamer vaapi plugins with Intel iHD driver:
+* Uninstall libva:
 ```shell
-git clone https://github.intel.com/video-analytics/gstreamer-from-source
-./gstreamer-from-source/build_install_gstreamer.sh
+apt-get remove libva*
 ```
-
-### VAAPI with iHD driver
-
-If you want to use gstreamer vaapi plugins with Intel iHD driver:
 * Install prerequisites
 ```shell
 apt install autoconf libtool libdrm-dev xorg xorg-dev openbox libx11-dev libgl1-mesa-glx libgl1-mesa-dev
@@ -75,6 +73,14 @@ vainfo
 If iHD driver is not found then try to set path variable:
 ```shell
 export LIBVA_DRIVERS_PATH=<path-to-iHD-driver-directory>
+```
+
+### Install GStreamer from sources:
+```shell
+apt-get install libpciaccess-dev libxml2-dev yasm wget libudev-dev gobject-introspection libgirepository1.0-dev libjpeg-dev
+git clone https://github.intel.com/video-analytics/gstreamer-from-source
+./gstreamer-from-source/build_install_gstreamer.sh /usr/local
+./gstreamer-from-source/build_install_gstreamer_vaapi.sh /usr/local
 ```
 
 ## 6. Build GVA plugins
