@@ -25,11 +25,11 @@ and additionally installs the following Deep Learning specific plugins from this
 [docker container]: https://www.docker.com/resources/what-container
 
 ## Samples
-See [command-line examples](https://github.intel.com/video-analytics/gstreamer-plugins/blob/master/samples/shell) and [C++ example](https://github.intel.com/video-analytics/gstreamer-plugins/tree/master/samples/cpp/face_attributes)
+See [command-line examples](https://gitlab.devtools.intel.com/video-analytics/gstreamer-plugins/tree/master/samples/shell) and [C++ example](https://gitlab.devtools.intel.com/video-analytics/gstreamer-plugins/tree/master/samples/cpp/face_attributes)
 
 ## Reporting Bugs and Feature Requests
 Bugs and requests can be reported on Issues page
-https://github.intel.com/video-analytics/gstreamer-plugins/issues
+https://gitlab.devtools.intel.com/video-analytics/gstreamer-plugins/issues
 
 ## Usage and integration into application
 ### Pipelining and data flow
