@@ -1,11 +1,11 @@
 Inference plugins utilize [standard GStreamer metadata **GstVideoRegionOfInterestMeta**](https://github.com/GStreamer/gst-plugins-base/blob/master/gst-libs/gst/video/gstvideometa.h#L275) for object detection, classification and recognition use cases, and define [custom metadata type **GstGVATensorMeta**](../../blob/master/gst/common/gva_tensor_meta.h) for generic inference with any tensor format on model output layer(s).
 
-The **gvadetect** element only supports object detection models and checks output layer to have known format convertable into bounding boxes list. The gvadetect element creates and attaches to output GstBuffer as many instances of GstVideoRegionOfInterestMeta as objects detected on the frame. The object bounding-box position and object label stored directly in GstVideoRegionOfInterestMeta fields 'x','y','w','h','roi_type', while additional detection information such as confidence (in range [0,1]), model name and output layer name stored together under GstStructure object and added into 'GList *params' list of the same GstVideoRegionOfInterestMeta.
+The **gvadetect** element supports only object detection models and checks model output layer to have known format convertable into bounding boxes list. The gvadetect element creates and attaches to output GstBuffer as many instances of GstVideoRegionOfInterestMeta as objects detected on the frame. The object bounding-box position and object label stored directly in GstVideoRegionOfInterestMeta fields 'x','y','w','h','roi_type', while additional detection information such as confidence (in range [0,1]), model name and output layer name stored together under GstStructure object and added into 'GList *params' list of the same GstVideoRegionOfInterestMeta.
 
-The **gvaclassify** element typically inserted into pipeline after gvadetect as it executes inference as many times as GstVideoRegionOfInterestMeta attached to input buffer (i.e. as many objects detected by gvadetect), each inference with input on different crop area according to bounding box position. Each inference output converted into as many GstStructure objects as output layers in the model and added into 'GList *params' list of the GstVideoRegionOfInterestMeta. Each GstStructure contains information such as tensor data and dimensions, model and layer names, and label in string format (if post-processing rules specified).
+The **gvaclassify** element typically inserted into pipeline after gvadetect and executes inference on all objects detected by gvadetect (i.e as many times as GstVideoRegionOfInterestMeta attached to input buffer) with input on crop area specified by GstVideoRegionOfInterestMeta. The inference output converted into as many GstStructure objects as number of output layers in the model and added into 'GList *params' list of the GstVideoRegionOfInterestMeta. Each GstStructure contains full inference results such as tensor data and dimensions, model and layer names, and label in string format (if post-processing rules specified).
 
 Taking the following pipeline as example
-``
+```
 MODEL1=face-detection-adas-0001
 MODEL2=age-gender-recognition-retail-0013
 MODEL3=emotions-recognition-retail-0003
@@ -16,42 +16,57 @@ gst-launch-1.0 --gst-plugin-path ${GST_PLUGIN_PATH} \
     gvaclassify model=$(MODEL_PATH $MODEL2) model-proc=$(PROC_PATH $MODEL2) ! queue ! \
     gvaclassify model=$(MODEL_PATH $MODEL3) model-proc=$(PROC_PATH $MODEL3) ! queue ! \
     gvawatermark ! videoconvert ! fpsdisplaysink sync=false
-``
-The gvadetect will attach three metadata objects each containing one GstStructure with detection results, the next gvaclassify will add two more GstStructure (age and gender output layers), and another gvaclassify will add more GstStructure, resulting in three metadata objects each containing four GstStructure in 'GList *params' field (detection, age, gender, emotions).
+```
+The gvadetect detected three faces, it will attach three metadata objects each containing one GstStructure with detection results, the next gvaclassify will add two more GstStructure (model contains two output layers, age and gender) into each meta, and another gvaclassify will add one more GstStructure (emotion), resulting in three metadata objects each containing four GstStructure in 'GList *params' field: detection, age, gender, emotions.
 
 "C"/C++ application can iterate objects and inference results using GStreamer API similar to code snapshot below
 ```
+#include <gst/video/video.h>
+void print_meta(GstBuffer *buffer) {
     gpointer state = NULL;
     GstMeta *meta = NULL;
-    while ((meta = gst_buffer_iterate_meta(buf, &state)) != NULL) {
+    while ((meta = gst_buffer_iterate_meta(buffer, &state)) != NULL) {
         if (meta->info->api != GST_VIDEO_REGION_OF_INTEREST_META_API_TYPE)
             continue;
         GstVideoRegionOfInterestMeta *roi_meta = (GstVideoRegionOfInterestMeta*)meta;
-        printf("Object position %d,%d,%d,%d\n", roi_meta->x, roi_meta->y, roi_meta->w, roi_meta->h);
+        printf("Object bounding box %d,%d,%d,%d\n", roi_meta->x, roi_meta->y, roi_meta->w, roi_meta->h);
         for (GList *l = roi_meta->params; l; l = g_list_next(l)) {
             GstStructure *structure = (GstStructure *) l->data;
             printf("  Attribute %s\n", gst_structure_get_name(structure));
             if (gst_structure_has_field(structure, "label")) {
-                printf("    label %s\n", gst_structure_get_string(structure, "label"));
+                printf("    label=%s\n", gst_structure_get_string(structure, "label"));
             }
             if (gst_structure_has_field(structure, "confidence")) {
                 double confidence;
                 gst_structure_get_double(structure, "confidence", &confidence);
-                printf("    confidence %.2f\n", confidence);
+                printf("    confidence=%.2f\n", confidence);
             }
         }
     }
+}
 ```
 
-Two custom Metadata types registered by Inference plugins
-1. [GstGVATensorMeta](https://github.intel.com/video-analytics/gstreamer-plugins/blob/master/gst/common/gva_tensor_meta.h)
-2. [GstGVADetectionMeta](https://github.intel.com/video-analytics/gstreamer-plugins/blob/master/gst/common/gva_detection_meta.h)
+For C++ application the the header-only C++ utility gva_roi_meta.h helps to simplify the code above by C++ classes with get/set functions and C++ iterators for GstVideoRegionOfInterestMeta.
+```
+#include "gva_roi_meta.h"
+void PrintMeta(GstBuffer *buffer) {
+    GVA::RegionOfInterestList roi_list(buffer);
+    for (GVA::RegionOfInterest &roi : roi_list) {
+        GstVideoRegionOfInterestMeta *meta = roi.meta();
+        std::cout << "Object bounding box " << meta->x << "," << meta->y << "," << meta->w << "," << meta->h << "," << std::endl;
+        for (GVA::Tensor &tensor : roi) {
+            std::cout << "  Attribute " << tensor.name() << std::endl;
+            std::string label = tensor.label();
+            if (!label.empty()) {
+                std::cout << "    label=" << label << std::endl;
+            }
+            std::cout << "    confidence=" << tensor.confidence() << std::endl;
+        }
+    }
+}
+```
 
 All Inference elements create one (or multiple, if model with multiple outputs) GstGVATensorMeta instances, copy binary data generated by Inference Engine on model output layers into metadata buffer, then attaches metadata(s) to video frame.
-
-The gvadetect element only supports object detection models and additionally converts the binary tensor GstGVATensorMeta into GstGVADetectionMeta with list of all detected objects and object attributes such as bounding box coordinates, object class, confidence.
-
-The gvametaconvert element used to convert binary GstGVATensorMeta into other formats. For example, having text file with label strings provided as additional parameter, this element is capable to convert binary tensor into human readable attributes in text form.
 
 The following table summarizes the input and output of various elements
 
