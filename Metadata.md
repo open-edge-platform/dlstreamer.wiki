@@ -56,10 +56,7 @@ void PrintMeta(GstBuffer *buffer) {
         std::cout << "Object bounding box " << meta->x << "," << meta->y << "," << meta->w << "," << meta->h << "," << std::endl;
         for (GVA::Tensor &tensor : roi) {
             std::cout << "  Attribute " << tensor.name() << std::endl;
-            std::string label = tensor.label();
-            if (!label.empty()) {
-                std::cout << "    label=" << label << std::endl;
-            }
+            std::cout << "    label=" << tensor.label() << std::endl;
             std::cout << "    confidence=" << tensor.confidence() << std::endl;
         }
     }
