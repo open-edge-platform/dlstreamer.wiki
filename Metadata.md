@@ -1,3 +1,48 @@
+Inference plugins utilize [standard GStreamer metadata **GstVideoRegionOfInterestMeta**](https://github.com/GStreamer/gst-plugins-base/blob/master/gst-libs/gst/video/gstvideometa.h#L275) for object detection, classification and recognition use cases, and define [custom metadata type **GstGVATensorMeta**](../../blob/master/gst/common/gva_tensor_meta.h) for generic inference with any tensor format on model output layer(s).
+
+The **gvadetect** element only supports object detection models and checks output layer to have known format convertable into bounding boxes list. The gvadetect element creates and attaches to output GstBuffer as many instances of GstVideoRegionOfInterestMeta as objects detected on the frame. The object bounding-box position and object label stored directly in GstVideoRegionOfInterestMeta fields 'x','y','w','h','roi_type', while additional detection information such as confidence (in range [0,1]), model name and output layer name stored together under GstStructure object and added into 'GList *params' list of the same GstVideoRegionOfInterestMeta.
+
+The **gvaclassify** element typically inserted into pipeline after gvadetect as it executes inference as many times as GstVideoRegionOfInterestMeta attached to input buffer (i.e. as many objects detected by gvadetect), each inference with input on different crop area according to bounding box position. Each inference output converted into as many GstStructure objects as output layers in the model and added into 'GList *params' list of the GstVideoRegionOfInterestMeta. Each GstStructure contains information such as tensor data and dimensions, model and layer names, and label in string format (if post-processing rules specified).
+
+Taking the following pipeline as example
+``
+MODEL1=face-detection-adas-0001
+MODEL2=age-gender-recognition-retail-0013
+MODEL3=emotions-recognition-retail-0003
+
+gst-launch-1.0 --gst-plugin-path ${GST_PLUGIN_PATH} \
+    filesrc location=${INPUT} ! decodebin ! video/x-raw ! videoconvert ! \
+    gvadetect   model=$(MODEL_PATH $MODEL1) ! queue ! \
+    gvaclassify model=$(MODEL_PATH $MODEL2) model-proc=$(PROC_PATH $MODEL2) ! queue ! \
+    gvaclassify model=$(MODEL_PATH $MODEL3) model-proc=$(PROC_PATH $MODEL3) ! queue ! \
+    gvawatermark ! videoconvert ! fpsdisplaysink sync=false
+``
+The gvadetect will attach three metadata objects each containing one GstStructure with detection results, the next gvaclassify will add two more GstStructure (age and gender output layers), and another gvaclassify will add more GstStructure, resulting in three metadata objects each containing four GstStructure in 'GList *params' field (detection, age, gender, emotions).
+
+"C"/C++ application can iterate objects and inference results using GStreamer API similar to code snapshot below
+```
+    gpointer state = NULL;
+    GstMeta *meta = NULL;
+    while ((meta = gst_buffer_iterate_meta(buf, &state)) != NULL) {
+        if (meta->info->api != GST_VIDEO_REGION_OF_INTEREST_META_API_TYPE)
+            continue;
+        GstVideoRegionOfInterestMeta *roi_meta = (GstVideoRegionOfInterestMeta*)meta;
+        printf("Object position %d,%d,%d,%d\n", roi_meta->x, roi_meta->y, roi_meta->w, roi_meta->h);
+        for (GList *l = roi_meta->params; l; l = g_list_next(l)) {
+            GstStructure *structure = (GstStructure *) l->data;
+            printf("  Attribute %s\n", gst_structure_get_name(structure));
+            if (gst_structure_has_field(structure, "label")) {
+                printf("    label %s\n", gst_structure_get_string(structure, "label"));
+            }
+            if (gst_structure_has_field(structure, "confidence")) {
+                double confidence;
+                gst_structure_get_double(structure, "confidence", &confidence);
+                printf("    confidence %.2f\n", confidence);
+            }
+        }
+    }
+```
+
 Two custom Metadata types registered by Inference plugins
 1. [GstGVATensorMeta](https://github.intel.com/video-analytics/gstreamer-plugins/blob/master/gst/common/gva_tensor_meta.h)
 2. [GstGVADetectionMeta](https://github.intel.com/video-analytics/gstreamer-plugins/blob/master/gst/common/gva_detection_meta.h)
