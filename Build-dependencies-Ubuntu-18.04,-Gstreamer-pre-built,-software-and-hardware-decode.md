@@ -48,7 +48,7 @@ sudo ./install_media.sh
 ```
 * Install prerequisites:
 ```shell
-apt install autoconf libtool libdrm-dev xorg xorg-dev openbox libx11-dev libgl1-mesa-glx libgl1-mesa-dev
+sudo apt install autoconf libtool libdrm-dev xorg xorg-dev openbox libx11-dev libgl1-mesa-glx libgl1-mesa-dev
 ```
 * Install Gstreamer from PPA:
 ```shell
