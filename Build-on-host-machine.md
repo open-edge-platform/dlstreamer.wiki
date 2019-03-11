@@ -40,6 +40,10 @@ After you went through one of above instructions and built dependencies, you mus
       ```
       ./gstreamer-plugins/scripts/build.sh
       ```
+If any errors occur, try the following command:
+```shell
+source /opt/intel/computer_vision_sdk_2018.5.445/bin/setupvars.sh
+```
 
 ## Run tests [OPTIONAL]
 How to run (from build directory):
