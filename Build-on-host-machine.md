@@ -40,23 +40,25 @@ After you went through one of above instructions and built dependencies, you mus
       ```
       ./gstreamer-plugins/scripts/build.sh
       ```
-If any errors occur, try the following commands:
-```shell
-source /opt/intel/computer_vision_sdk_2018.5.445/bin/setupvars.sh
-```
 
-* MODELS_DIR - path to intel models (usually it will be a folder inside OpenVINO installation path), e.g.:
-```shell
-export MODELS_DIR=/opt/intel/computer_vision_sdk/deployment_tools/intel_models
-```
-* GST_PLUGIN_PATH - path to GVA plugins, e.g.:
-```shell
-export GST_PLUGIN_PATH=$GST_PLUGIN_PATH:$GVA_HOME/gstreamer-plugins/build/intel64/Release/lib
-```
-* (optional) CK_TIMEOUT_MULTIPLIER - test timeout multiplier, e.g.:
-```shell
-export CK_TIMEOUT_MULTIPLIER=20
-```
+* Set environment variables:
+
+    ```shell
+    source /opt/intel/computer_vision_sdk_2018.5.445/bin/setupvars.sh
+    ```
+
+    * MODELS_DIR - path to intel models (usually it will be a folder inside OpenVINO installation path), e.g.:
+    ```shell
+    export MODELS_DIR=/opt/intel/computer_vision_sdk/deployment_tools/intel_models
+    ```
+    * GST_PLUGIN_PATH - path to GVA plugins, e.g.:
+    ```shell
+    export GST_PLUGIN_PATH=$GST_PLUGIN_PATH:$GVA_HOME/gstreamer-plugins/build/intel64/Release/lib
+    ```
+    * (optional) CK_TIMEOUT_MULTIPLIER - test timeout multiplier, e.g.:
+    ```shell
+    export CK_TIMEOUT_MULTIPLIER=20
+    ```
 By default timeout is about 4 seconds.
 ## Run tests [OPTIONAL]
 
