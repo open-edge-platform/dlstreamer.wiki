@@ -88,4 +88,5 @@ rsync -r /nfs/site/proj/sfp/sfp_automotive/common/models/ common_models
 git clone https://gitlab.devtools.intel.com/video-analytics/video-examples.git video-examples
 ```
 
+## Run samples
 Now you're able to [run samples](Build-and-Run#run-samples)
