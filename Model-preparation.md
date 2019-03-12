@@ -1,4 +1,4 @@
-Video Analytics GStreamer plugins utilize [Intel OpenVINO(tm)](https://software.intel.com/en-us/openvino-toolkit) as back-end for high efficiency inference on Intel CPU and accelerators (GPU, VPU, FPGA) and requires CNN model to be converted from training framework format (ex, Tensorflow or Caffe) into format optimized for inference on target device. Please refer to [Intel OpenVINO(tm) Model Optimizer] for installation and model optimization instructions. The Model Optimizer generates two files for each model:
+Video Analytics GStreamer plugins utilize [Intel OpenVINO™](https://software.intel.com/en-us/openvino-toolkit) as back-end for high efficiency inference on Intel CPU and accelerators (GPU, VPU, FPGA) and requires CNN model to be converted from training framework format (ex, Tensorflow or Caffe) into format optimized for inference on target device. Please refer to [Intel OpenVINO™ Model Optimizer] for installation and model optimization instructions. The Model Optimizer generates two files for each model:
 * .xml: Describes the network topology
 * .bin: Contains the weights and biases binary data
 
