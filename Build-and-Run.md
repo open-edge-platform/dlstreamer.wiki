@@ -4,11 +4,14 @@ The fastest way to try GVA plugins and samples is to get it in pre-built docker 
 * [physically on your host machine](Build-on-host-machine).
 
 ## Run samples
-Assuming that you fully completed one of the paths above, you must be in samples folder.
+Let's jump to shell samples folder if you're not in it already.
+```sh
+cd gstreamer-plugins/samples/shell
+```
 
 Full list of samples with descriptions can be found [here](https://github.intel.com/video-analytics/gstreamer-plugins/blob/master/samples/shell/Readme.md). This instruction is quite extensive, so if you just want a  quick and easy dive-in, you do following:
 ```
-./face_attributes.sh
+./face_detection_and_classification.sh
 ```
 **Note:** Before running samples make sure you have sourced OpenVINO environment variables (if you chose to build and run in docker, it will be already sourced when the container starts):
 ```
