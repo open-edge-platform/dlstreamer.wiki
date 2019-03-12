@@ -44,6 +44,7 @@ After you went through one of above instructions and built dependencies, you mus
     export CK_TIMEOUT_MULTIPLIER=20
     ```
 By default timeout is about 4 seconds.
+
 ## Run tests [OPTIONAL]
 
 Run tests:
@@ -57,11 +58,34 @@ cd $GVA_HOME/gstreamer-plugins/build
 ctest
 ```
 
-## Run samples
-Prepare video examples:
+## Acquire datasets, models and more
+Before running samples, you should make sure you have video files, models, etc. which are needed:
+
+1.  Create folders next to gstreamer-plugins:
+```sh
+cd gstreamer-plugins/..
+mkdir intel_models
+mkdir common_models
+mkdir video-examples
+mkdir datasets
 ```
-cd $GVA_HOME
-git clone https://github.intel.com/video-analytics/video-examples.git
-cd $GVA_HOME/gstreamer-plugins/samples/shell
+
+2. Copy from the share OpenVINO models (I like to call them `intel_models`, let's keep doing this through this how-to)
+>  slash at the end of path is required
+```sh
+rsync -r /nfs/site/proj/sfp/sfp_automotive/va/models/openVINO/2018.5.445/ intel_models
 ```
+
+3. Copy from the share **NON**-`intel_models` (This one I like to call `common_models`, you know what we are going to do with this naming :wink:)
+
+```sh
+rsync -r /nfs/site/proj/sfp/sfp_automotive/common/models/ common_models
+```
+
+4. Now, the most programmer step. We will use `git` to copy our video examples, but like a true-programmers we won't use `git-lfs`:
+
+```sh
+git clone https://gitlab.devtools.intel.com/video-analytics/video-examples.git video-examples
+```
+
 Now you're able to [run samples](Build-and-Run#run-samples)
