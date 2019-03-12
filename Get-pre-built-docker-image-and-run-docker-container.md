@@ -35,19 +35,4 @@
       ```
 
 ## Run docker container
-* Configure xhost for X forwarding:
-   ```shell
-   xhost local:root
-   ```
-* Prepare video examples:
-   ```shell
-   git clone https://github.intel.com/video-analytics/video-examples
-   export VIDEO_EXAMPLES_PATH=$PWD/video-examples
-   ```
-* Run container and start interactive bash session inside:
-   ```shell
-   docker run -it --network=host -e DISPLAY=$DISPLAY -v /tmp/.X11-unix/:/tmp/.X11-unix/ -v  $VIDEO_EXAMPLES_PATH:/root/video-examples --privileged nnladtdocker-repo.inn.intel.com:5905/video-analytics/gstreamer-plugins-u16-ihd
-   ```
-
-## Run samples
-Now you're able to [run samples](Build-and-Run#run-samples)
+Next steps are to prepare models, datasets, etc. and then run container. See instructions [here](https://gitlab.devtools.intel.com/video-analytics/gstreamer-plugins/wikis/Container-Prerequisites) 
