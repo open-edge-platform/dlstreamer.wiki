@@ -6,7 +6,7 @@ cd gstreamer-plugins/docker
 ./build_gstreamer_plugin_image.sh
 ```
 
-You can go and take a cup of coffee while it is being built. Above command will build docker image named `gstreamer-plugin:latest`.
+You can go and take a cup of coffee while it is being built. Above command will build docker image named `gstreamer-plugins:latest`.
  You will be able to run this via instructions below.
 
 ## Run docker container
