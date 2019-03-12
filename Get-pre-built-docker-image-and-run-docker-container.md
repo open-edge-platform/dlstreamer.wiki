@@ -1,5 +1,5 @@
 ## Prerequisites on host system
-* Add nnladtdocker-repo.inn.intel.com:5905 to docker [insecure-registries](https://docs.docker.com/registry/insecure/)
+* Add nnlsdpdocker-repo.inn.intel.com to docker [insecure-registries](https://docs.docker.com/registry/insecure/)
   
   *  Edit the `daemon.json` file, whose default location is
       `/etc/docker/daemon.json` on Linux.
@@ -9,7 +9,7 @@
   
       ```json
       {
-        "insecure-registries" : ["nnladtdocker-repo.inn.intel.com:5905"]
+        "insecure-registries" : ["nnlsdpdocker-repo.inn.intel.com"]
       }
       ```  
   
@@ -25,7 +25,7 @@
 
 
 
-* If nnladtdocker-repo.inn.intel.com:5905 host is unreachable from  your network, you need to build docker image manually from this repo sources. For that please use another way to acquire docker image - [build it from this repo sources](Build-docker-image-from-sources-and-run-docker-container)
+* If nnlsdpdocker-repo.inn.intel.com host is unreachable from  your network, you need to build docker image manually from this repo sources. For that please use another way to acquire docker image - [build it from this repo sources](Build-docker-image-from-sources-and-run-docker-container)
 
 ## Run docker container
 * Configure xhost for X forwarding:
