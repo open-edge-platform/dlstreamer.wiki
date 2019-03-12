@@ -1,3 +1,4 @@
+## Run container
 1. Our image is very difficult system and to work properly you need to let it use your X server, but image would like to have full access if you understand me
 
 ```sh
@@ -64,3 +65,6 @@ docker run -it --privileged --net=host \
 gstreamer-plugins:latest
 bash
 ```
+
+## Run samples
+Now you're able to [run samples](Build-and-Run#run-samples)
