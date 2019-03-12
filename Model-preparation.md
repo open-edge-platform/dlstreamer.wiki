@@ -17,8 +17,9 @@ gvadetect model=MODEL1_FILE_PATH.xml model-proc=MODEL1_FILE_PATH.json ! gvaclass
 If model-proc file provided, the GStreamer element performs pre-processing such as
 * Color conversion into RGB or BGR format
 * Image alignment, specifically face alignment according to face landmarks points
+
 and post-processing such as
-* for object detection models: extract bounding box and confidence data from the model output layer and attach to GstBuffer as GstVideoRegionOfInterestMeta
+* for object detection models: extract bounding box and confidence data from the model output layer and attach to GstBuffer as [GstVideoRegionOfInterestMeta](https://github.com/GStreamer/gst-plugins-base/blob/master/gst-libs/gst/video/gstvideometa.h#L275)
 * for object classification models: extract classification confidence data from the model output layer and find highest confidence, add classification label (ex, "Cat" or "Dog") to GstVideoRegionOfInterestMeta
 * for other models: keep data from all output layers in raw format but mark it as specific format, for example "format=landmark_points" or "format=cosine_distance", so elements downstream in the pipeline can find and interpret correctly inference results.
 
