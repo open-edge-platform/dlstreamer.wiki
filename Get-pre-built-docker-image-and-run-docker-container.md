@@ -31,6 +31,7 @@
       ```sh
       docker login nnlsdpdocker-repo.inn.intel.com
       docker pull nnlsdpdocker-repo.inn.intel.com/va/gstreamer-plugins:latest
+      docker tag nnlsdpdocker-repo.inn.intel.com/va/gstreamer-plugins:latest gstreamer-plugins:latest
       ```
 
 ## Run docker container
