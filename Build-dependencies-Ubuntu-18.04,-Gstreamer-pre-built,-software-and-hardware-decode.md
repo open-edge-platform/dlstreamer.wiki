@@ -75,52 +75,5 @@ If iHD driver is not found then try to set path variable:
 export LIBVA_DRIVERS_PATH=<path-to-iHD-driver-directory>
 ```
 
-### Install Media Driver, GStreamer, GStramer VA-API from sources:
-To use gstreamer vaapi plugins with Intel iHD driver:
-* Uninstall libva:
-```shell
-apt-get remove libva*
-```
-* Install prerequisites:
-```shell
-apt install autoconf libtool libdrm-dev xorg xorg-dev openbox libx11-dev libgl1-mesa-glx libgl1-mesa-dev
-```
-
-* Build and install [media driver](https://github.com/intel/media-driver) and its dependencies manually...
-  * Clone, build and install [GmmLib](https://github.com/intel/gmmlib.git) (git tag _intel-gmmlib-18.4.1_)
-  * Clone, build and install [LibVA](https://github.com/intel/libva.git) (git commit _382acf177ce18c069e0293408afa34c5875296ff_)
-  * Clone, build and install [LibVA Tools](https://github.com/intel/libva-utils.git) (git tag 2.3.0)
-  * Clone, build and install [media-driver](https://github.com/intel/media-driver) (git tag _intel-media-18.4.pre5_)
-
-...or just run this script:
-```shell
-./{path_to_gstreamer-plugins}/scripts/build_install_libva_u18.sh
-```
-
-* Enable iHD driver for LibVA and GStreamer:
-```shell
-export LIBVA_DRIVER_NAME=iHD
-export GST_VAAPI_ALL_DRIVERS=1
-```
-
-* Check VAAPI
-
-Run vainfo and check that iHD driver is found and initialized successfully
-```shell
-vainfo
-```
-If iHD driver is not found then try to set path variable:
-```shell
-export LIBVA_DRIVERS_PATH=<path-to-iHD-driver-directory>
-```
-
-* Install GStreamer from sources:
-```shell
-apt-get install libpciaccess-dev libxml2-dev yasm wget libudev-dev gobject-introspection libgirepository1.0-dev libjpeg-dev
-git clone https://github.intel.com/video-analytics/gstreamer-from-source
-./gstreamer-from-source/build_install_gstreamer.sh /usr/local
-./gstreamer-from-source/build_install_gstreamer_vaapi.sh /usr/local
-```
-
 ## Build GVA plugins
 Now you're able to continue and [build GVA plugins](Build-on-host-machine#build-gva-plugins)
