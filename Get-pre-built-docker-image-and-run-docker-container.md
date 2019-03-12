@@ -25,9 +25,9 @@
 
 
 
-* If nnlsdpdocker-repo.inn.intel.com host is unreachable from  your network, you need to build docker image manually from this repo sources. For that please use another way to acquire docker image - [build it from this repo sources](Build-docker-image-from-sources-and-run-docker-container)
+  * If nnlsdpdocker-repo.inn.intel.com host is unreachable from  your network, you need to build docker image manually from this repo sources. For that please use another way to acquire docker image - [build it from this repo sources](Build-docker-image-from-sources-and-run-docker-container)
 
-* Pull image from registry
+  * Pull image from registry
       ```sh
       docker login nnlsdpdocker-repo.inn.intel.com
       docker pull nnlsdpdocker-repo.inn.intel.com/va/gstreamer-plugins:latest
