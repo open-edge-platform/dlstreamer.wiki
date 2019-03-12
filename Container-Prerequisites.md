@@ -1,3 +1,4 @@
+## Acquire datasets, models and more
 Now, after you acquired `gstreamer-plugins` image, you are ready to run container. But before doing such, you should do some pre-actions to be able to mount video files, models, etc. to container:
 
 1.  Create temporary folder somewhere you would like to work (e.g. `~`) and few more for models and datasets
@@ -34,6 +35,7 @@ git clone https://gitlab.devtools.intel.com/video-analytics/video-examples.git g
 
 *Actually, as you have noticed author of this how-to is not native English user. So, is anyone use pluralism for video word like video`s`?*
 
-6. Now you're all set and ready to run container. You can do it two ways:
+## Run docker container
+Now you're all set and ready to run container. You can do it two ways:
  * [With plain `docker run` command](https://gitlab.devtools.intel.com/video-analytics/gstreamer-plugins/wikis/Docker-Run)
  * [With user-friendly shell script that hides details of `docker run`](https://gitlab.devtools.intel.com/video-analytics/gstreamer-plugins/wikis/Docker-Run-Script)
