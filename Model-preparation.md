@@ -1,4 +1,4 @@
-Video Analytics GStreamer plugins utilize [Intel OpenVINO™](https://software.intel.com/en-us/openvino-toolkit) as back-end for high efficiency inference on Intel CPU and accelerators (GPU, VPU, FPGA) and requires CNN model to be converted from training framework format (ex, Tensorflow or Caffe) into format optimized for inference on target device. Please refer to [Intel OpenVINO™ Model Optimizer] for installation and model optimization instructions. The Model Optimizer generates two files for each model:
+Video Analytics GStreamer plugins utilize [Intel OpenVINO™](https://software.intel.com/en-us/openvino-toolkit) as back-end for high efficiency inference on Intel CPU and accelerators (GPU, VPU, FPGA) and requires CNN model to be converted from training framework format (ex, Tensorflow or Caffe) into format optimized for inference on target device. Please refer to [Intel OpenVINO Model Optimizer] for installation and model optimization instructions. The Model Optimizer generates two files for each model:
 * .xml: Describes the network topology
 * .bin: Contains the weights and biases binary data
 
@@ -8,8 +8,9 @@ gvadetect model=MODEL1_FILE_PATH.xml ! gvaclassify model=MODEL1_FILE_PATH.xml
 ```
 and expect .bin file available for each model under same folder and same filename.
 
-Inference elements also accept optional parameter 'model_proc' with reference to manually created .json file to describe model input and output layers format and rules for data pre-processing and post-processing, see [This folder](https://gitlab.devtools.intel.com/video-analytics/gstreamer-plugins/tree/master/samples/model_proc) for examples of .json files  for models from [Intel Model Zoo](https://github.com/opencv/open_model_zoo)
-Example of gvadetect and gvaclassify pipeline with pre-processing/post-processing rules may look like
+Inference elements also accept optional parameter 'model_proc' with reference to manually created .json file to describe model input and output layers format and rules for data pre-processing and post-processing, see [this folder](https://gitlab.devtools.intel.com/video-analytics/gstreamer-plugins/tree/master/samples/model_proc) for examples of .json files for models from [Intel Model Zoo](https://github.com/opencv/open_model_zoo)
+
+Pipeline example including gvadetect and gvaclassify with pre-processing/post-processing rules may look like
 ```
 gvadetect model=MODEL1_FILE_PATH.xml model-proc=MODEL1_FILE_PATH.json ! gvaclassify model=MODEL2_FILE_PATH.xml model-proc=MODEL2_FILE_PATH.json
 ```
@@ -19,4 +20,7 @@ If model-proc file provided, the GStreamer element performs pre-processing such 
 and post-processing such as
 * for object detection models: extract bounding box and confidence data from the model output layer and attach to GstBuffer as GstVideoRegionOfInterestMeta
 * for object classification models: extract classification confidence data from the model output layer and find highest confidence, add classification label (ex, "Cat" or "Dog") to GstVideoRegionOfInterestMeta
-* for other models: keep data from all output layers in raw format but mark it as specific format, for example "format=landmark_points" or "format=cosine_distance", so elements downstream the pipeline can find and interpret correctly inference results.
+* for other models: keep data from all output layers in raw format but mark it as specific format, for example "format=landmark_points" or "format=cosine_distance", so elements downstream in the pipeline can find and interpret correctly inference results.
+
+The following diagram illustrates overall workflow
+![gst_va_developer_flow](uploads/a444847895bd4855571cc951974fb53d/gst_va_developer_flow.png)
