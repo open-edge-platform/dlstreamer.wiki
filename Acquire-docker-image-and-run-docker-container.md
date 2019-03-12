@@ -3,7 +3,7 @@
 
 ## Acquire docker image and run a container
 Choose one of the options below:
-1. Get and play with pre-built docker image. This is the recommended way if you want to use plugins in docker container. You download pre-built docker image based on Ubuntu 16.04 with fully prepared environment and run the container.
+1. [INTERNAL ONLY] Get and play with pre-built docker image. This is the recommended way if you want to use plugins in docker container. You download pre-built docker image based on Ubuntu 16.04 with fully prepared environment and run the container.
 
    Instruction is [here](Get-pre-built-docker-image-and-run-docker-container)
 
