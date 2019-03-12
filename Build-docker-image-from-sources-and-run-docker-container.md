@@ -1,10 +1,10 @@
 ## Build docker image containing GVA plugins and dependencies
 
-    ```
-    git clone https://gitlab.devtools.intel.com/video-analytics/gstreamer-plugins.git
-    cd gstreamer-plugins/docker
-    ./build_gstreamer_plugin_image.sh
-    ```
+```
+git clone https://gitlab.devtools.intel.com/video-analytics/gstreamer-plugins.git
+cd gstreamer-plugins/docker
+./build_gstreamer_plugin_image.sh
+```
 
 You can go and take a cup of coffee while it is being built. Above command will build docker image named `gstreamer-plugin:latest`.
  You will be able to run this via instructions below.
