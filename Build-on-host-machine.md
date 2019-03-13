@@ -33,7 +33,7 @@ After you went through one of above instructions and built dependencies, you mus
 
     * MODELS_DIR - path to intel models (usually it will be a folder inside OpenVINO installation path), e.g.:
     ```shell
-    export MODELS_DIR=/opt/intel/computer_vision_sdk/deployment_tools/intel_models
+    export MODELS_PATH=/opt/intel/computer_vision_sdk/deployment_tools/intel_models
     ```
     * GST_PLUGIN_PATH - path to GVA plugins, e.g.:
     ```shell
