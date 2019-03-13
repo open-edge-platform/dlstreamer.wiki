@@ -1,6 +1,6 @@
 # Overview of supported models
 
-Here is a set of pre-trained models that we use for testing.
+Here is a set of pre-trained models from [Open Model Zoo](https://github.com/opencv/open_model_zoo) and the public that we use for testing. Model Proc is a `.json` file for describing model input and output layers format and rules for data pre-processing and post-processing.
 
 ## Object Detection Models (Open Model Zoo)
 
@@ -20,7 +20,7 @@ Here is a set of pre-trained models that we use for testing.
 
 | Model Name                                                                                                                                                                          | Model Proc |
 |------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |--------------------- |
-| ssd300 | -                |
+| ssd300 | [pascal.json](https://gitlab.devtools.intel.com/video-analytics/gstreamer-plugins/blob/master/samples/model_proc/pascal.json)                |
 | yolov3 | [coco.json](https://gitlab.devtools.intel.com/video-analytics/gstreamer-plugins/blob/master/samples/model_proc/coco.json)
 
 ## Object Recognition Models (Open Model Zoo)
