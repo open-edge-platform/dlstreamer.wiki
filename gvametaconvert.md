@@ -42,36 +42,45 @@ Pads:
 
 Element Properties:
 ```
-  name                : The name of the object
-                        flags: readable, writable
-                        String. Default: "gvametaconvert0"
-  parent              : The parent of the object
-                        flags: readable, writable
-                        Object of type "GstObject"
-  qos                 : Handle Quality-of-Service events
-                        flags: readable, writable
-                        Boolean. Default: false
-  converter           : Conversion group
-                        flags: readable, writable
-                        String. Default: "json"
-  method              : Conversion method
-                        flags: readable, writable
-                        String. Default: null
-  model               : Select/filter tensor to be converted by model name
-                        flags: readable, writable
-                        String. Default: null
-  layer-name          : Select/filter tensor to be converted by output layer name
-                        flags: readable, writable
-                        String. Default: null
-  inference-id        : Select/filter tensor to be converted by GStreamer element name
-                        flags: readable, writable
-                        String. Default: null
-  signal-handoffs     : Send signal before pushing the buffer
-                        flags: readable, writable
-                        Boolean. Default: false
-  labels-file         : comma separated file with labels
-                        flags: readable, writable
-                        String. Default: null
+  name                 : The name of the object
+                         flags: readable, writable
+                         String. Default: "gvametaconvert0"
+  parent               : The parent of the object
+                         flags: readable, writable
+                         Object of type "GstObject"
+  qos                  : Handle Quality-of-Service events
+                         flags: readable, writable
+                         Boolean. Default: false
+  converter            : Conversion group
+                         flags: readable, writable
+                         String. Default: "json"
+  method               : Conversion method
+                         flags: readable, writable
+                         String. Default: null
+  model                : Select/filter tensor to be converted by model name
+                         flags: readable, writable
+                         String. Default: null
+  layer-name           : Select/filter tensor to be converted by output layer name
+                         flags: readable, writable
+                         String. Default: null
+  inference-id         : Select/filter tensor to be converted by GStreamer element name
+                         flags: readable, writable
+                         String. Default: null
+  signal-handoffs      : Send signal before pushing the buffer
+                         flags: readable, writable
+                         Boolean. Default: false
+  source               : Source URI
+                         flags: readable, writable
+                         String. Default: null
+  tags                 : JSON object of custom values added to json message
+                         flags: readable, writable
+                         String. Default: null
+  include-no-detections: Convert a JSON message with no detections
+                         flags: readable, writable
+                         Boolean. Default: false
+  location             : Path to folder
+                         flags: readable, writable
+                         String. Default: "."
 ```
 
 Element Signals:
