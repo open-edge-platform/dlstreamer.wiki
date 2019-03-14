@@ -36,16 +36,17 @@ python3 downloader.py --name face-detection-adas-0001 -o ~/open_model_zoo/intel_
  * Convert arbitrary model to IR format with [Model Optimizer](https://software.intel.com/en-us/articles/OpenVINO-ModelOptimizer)
 
 When you have models prepared (from one or multiple sources), copy them to our working directory for convenience:
-```
+```sh
 # uncomment one or more below depending on how you got models
 # cp -r /opt/intel/computer_vision_sdk/deployment_tools/intel_models/* ~/gstva/models/
 # cp -r ~/open_model_zoo/intel_models/* ~/gstva/models/
 # cp -r <path/to/your/IR/models/folder>/* ~/gstva/models/
 ```
 
-3. Prepare videos
+3. Prepare videos.
+
 Download any .h264/.mp4 videos. Copy them to our working directory for convenience:
-```
+```sh
 # uncomment below and use with appropriate videos path
 # cp <path/to/your/videos/folder>/* ~/gstva/video
 ```
