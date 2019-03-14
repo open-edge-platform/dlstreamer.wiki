@@ -16,6 +16,8 @@ Now, after you acquired `gstreamer-plugins` image, you are ready to run containe
    ```sh
    mkdir ~/gstva
    mkdir ~/gstva/models
+   mkdir ~/gstva/models/intel
+   mkdir ~/gstva/models/common
    mkdir ~/gstva/video
    ```
 
