@@ -45,11 +45,11 @@ When you have models prepared (from one or multiple sources), copy them to our w
 
 3. Prepare videos.
 
-Download any .h264/.mp4 videos. Copy them to our working directory for convenience:
-```sh
-# uncomment below and use with appropriate videos path
-# cp <path/to/your/videos/folder>/* ~/gstva/video
-```
+   Download any .h264/.mp4 videos. Copy them to our working directory for convenience:
+   ```sh
+   # uncomment below and use with appropriate videos path
+   # cp <path/to/your/videos/folder>/* ~/gstva/video
+   ```
 
 ## Run docker container
 Now you're all set and ready to run container. You can do it two ways:
