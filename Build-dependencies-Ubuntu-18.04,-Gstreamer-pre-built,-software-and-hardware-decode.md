@@ -24,7 +24,7 @@ clinfo
 Output should be like: "Number of platforms: 0". If it's not 0, you have OpenCL driver already. You can either skip this step or reinstall it as described below, it's up to you. To install it, run:
 ```shell
 cd /opt/intel/computer_vision_sdk/install_dependencies
-sudo ./install_NEO_OCL_driver.sh
+sudo -E ./install_NEO_OCL_driver.sh
 ```
 If it ends with an error while installing debian packages (you'll see it in terminal output), manually remove them (sudo dpkg -P <package_name>), and then fix install_NEO_OCL_driver.sh, so that it will install not all packages (*.deb), but only one deb package - something like intel-opencl_18.28.11080_amd64.deb. Try to run it once more and check if it have ended successfully.
 Reboot machine.
