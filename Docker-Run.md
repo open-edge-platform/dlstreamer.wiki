@@ -27,12 +27,10 @@ docker run -it --privileged --net=host \
 -v <common_models_path>:/root/common_models:ro \
 -e MODELS_PATH=/root/intel_models:/root/common_models \
 \
--v <image_datasets_path>:/datasets:ro \
 -v <video_datasets_path>:/root/video-examples:ro \
 -e VIDEO_EXAMPLES_DIR=/root/video-examples \
 \
 gstreamer-plugins:latest
-bash
 ```
 
 For those who won't get the idea you should do these changes:
@@ -41,8 +39,7 @@ For those who won't get the idea you should do these changes:
 
 *  *<intel_models_path>* -> `~/gstva/models/intel`
 *  *<common_models_path>* -> `~/gstva/models/common`
-*  *<image_datasets_path>* -> `~/gstva/datasets/images`
-*  *<video_datasets_path>* -> `~/gstva/datasets/videos`
+*  *<video_datasets_path>* -> `~/gstva/video`
 
 
 And the final command for our how-to is:
@@ -58,12 +55,10 @@ docker run -it --privileged --net=host \
 -v ~/gstva/models/common:/root/common_models:ro \
 -e MODELS_PATH=/root/intel_models:/root/common_models \
 \
--v ~/gstva/datasets/images:/datasets:ro \
--v ~/gstva/datasets/videos:/root/video-examples:ro \
+-v ~/gstva/video:/root/video-examples:ro \
 -e VIDEO_EXAMPLES_DIR=/root/video-examples \
 \
 gstreamer-plugins:latest
-bash
 ```
 
 ## Run samples
