@@ -49,8 +49,8 @@ By default timeout is about 4 seconds.
 
 Run tests:
 ```shell
-cd $GVA_HOME/gstreamer-plugins/build
-make test
+cd $GVA_HOME/gstreamer-plugins/scripts/
+./run_tests.sh ../build/ false ./ctest_results/
 ```
 or
 ```shell
