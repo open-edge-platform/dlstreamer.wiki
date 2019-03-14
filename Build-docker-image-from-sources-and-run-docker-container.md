@@ -12,39 +12,38 @@ You can go and take a cup of coffee while it is being built. Above command will 
 ## Acquire datasets, models and more
 Now, after you acquired `gstreamer-plugins` image, you are ready to run container. But before doing such, you should do some pre-actions to be able to mount video files, models, etc. to container:
 
-1.  Create temporary folder somewhere you would like to work (e.g. `~`) and few more for models and datasets
+1.  Create temporary folder somewhere you would like to work (e.g. `~`) and a few more for models and datasets:
 
 ```sh
-mkdir gstva
-mkdir gstva/models
-mkdir gstva/datasets
+mkdir ~/gstva
+mkdir ~/gstva/models
+mkdir ~/gstva/video
 ```
 
-2. Copy from the share OpenVINO models (I like to call them `intel_models`, let's keep doing this through this how-to)
->  slash at the end of path is required
+2. Prepare ready-for-use models in IR (Intermediate Representation, .xml + .bin) format. You can do it many ways. The most simple ones:
+ * Download and install [OpenVINO](https://software.intel.com/en-us/openvino-toolkit). You will find models in `/opt/intel/computer_vision_sdk/deployment_tools/intel_models`
+ * Get [OpenModelZoo repo](https://github.com/opencv/open_model_zoo) and download models that you want with python script:
 ```sh
-rsync -r /nfs/site/proj/sfp/sfp_automotive/va/models/openVINO/2018.5.445/ gstva/models/intel
+git clone https://github.com/opencv/open_model_zoo.git ~/open_model_zoo
+cd ~/open_model_zoo/model_downloader
+python3 downloader.py --name face-detection-adas-0001 -o ~/open_model_zoo/intel_models/face-detection-adas-0001/FP32 # for instance, if you want face-detection-adas-0001 model
+```
+ * Convert arbitrary model to IR format with [Model Optimizer](https://software.intel.com/en-us/articles/OpenVINO-ModelOptimizer)
+
+When you have models prepared (from one or multiple sources), copy them to our working directory for convenience:
+```
+# uncomment one or more below depending on how you got models
+# cp -r /opt/intel/computer_vision_sdk/deployment_tools/intel_models/* ~/gstva/models/
+# cp -r ~/open_model_zoo/intel_models/* ~/gstva/models/
+# cp -r <path/to/your/IR/models/folder>/* ~/gstva/models/
 ```
 
-3. Copy from the share **NON**-`intel_models` (This one I like to call `common_models`, you know what we are going to do with this naming :wink:)
-
-```sh
-rsync -r /nfs/site/proj/sfp/sfp_automotive/common/models/ gstva/models/common
+3. Prepare videos
+Download any .h264/.mp4 videos. Copy them to our working directory for convenience:
 ```
-
-4. OK, if you are here, you definitely would like to check out this release, but it is the most difficult part of this how-to: we are going to copy OpenCV datasets into the `gstva/datasets`, but to avoid misleading let's call them `images` and put them under this name
-
-```sh
-rsync -r /nfs/site/proj/sfp/sfp_automotive/va/datasets/ gstva/datasets/images
+# uncomment below and use with appropriate videos path
+# cp <path/to/your/videos/folder>/* ~/gstva/video
 ```
-
-5. Now, the most programmer step. We will use `git` to copy our video examples, but like a true-programmers we won't use `git-lfs`:
-
-```sh
-git clone https://gitlab.devtools.intel.com/video-analytics/video-examples.git gstva/datasets/videos
-```
-
-*Actually, as you have noticed author of this how-to is not native English user. So, is anyone use pluralism for video word like video`s`?*
 
 ## Run docker container
 Now you're all set and ready to run container. You can do it two ways:
