@@ -52,11 +52,11 @@ sudo apt install autoconf libtool libdrm-dev xorg xorg-dev openbox libx11-dev li
 ```
 * Install Gstreamer from PPA:
 ```shell
-sudo apt-get update && sudo apt-get install -y --no-install-recommends libgstreamer1.0-0 gstreamer1.0-plugins-base libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev gstreamer1.0-plugins-bad gstreamer1.0-libav gstreamer1.0-plugins-good gstreamer1.0-plugins-ugly gstreamer1.0-tools libgstreamer-plugins-bad1.0-dev 
+sudo apt update && sudo apt install -y --no-install-recommends libgstreamer1.0-0 gstreamer1.0-plugins-base libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev gstreamer1.0-plugins-bad gstreamer1.0-libav gstreamer1.0-plugins-good gstreamer1.0-plugins-ugly gstreamer1.0-tools libgstreamer-plugins-bad1.0-dev 
 ```
 * Install Gstreamer VA-API:
 ```shell
-sudo apt-get install libva-dev gstreamer1.0-vaapi
+sudo apt install libva-dev gstreamer1.0-vaapi
 ```
 
 * Enable iHD driver for LibVA and GStreamer:
