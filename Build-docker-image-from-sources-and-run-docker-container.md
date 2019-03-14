@@ -13,7 +13,6 @@ You can go and take a cup of coffee while it is being built. Above command will 
 Now, after you acquired `gstreamer-plugins` image, you are ready to run container. But before doing such, you should do some pre-actions to be able to mount video files, models, etc. to container:
 
 1.  Create temporary folder somewhere you would like to work (e.g. `~`) and a few more for models and datasets:
-
    ```sh
    mkdir ~/gstva
    mkdir ~/gstva/models
