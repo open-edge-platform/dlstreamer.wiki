@@ -39,37 +39,38 @@ Now, after you acquired `gstreamer-plugins` image, you are ready to run containe
 
 1.  Create temporary folder somewhere you would like to work (e.g. `~`) and few more for models and datasets
 
-```sh
-mkdir gstva
-mkdir gstva/models
-mkdir gstva/datasets
-```
+   ```sh
+   mkdir ~/gstva
+   mkdir ~/gstva/models
+   mkdir ~/gstva/models/intel
+   mkdir ~/gstva/models/common
+   mkdir ~/gstva/video
+   mkdir ~/gstva/datasets
+   ```
 
 2. Copy from the share OpenVINO models (I like to call them `intel_models`, let's keep doing this through this how-to)
->  slash at the end of path is required
-```sh
-rsync -r /nfs/site/proj/sfp/sfp_automotive/va/models/openVINO/2018.5.445/ gstva/models/intel
-```
+   >  slash at the end of path is required
+   ```sh
+   rsync -r /nfs/site/proj/sfp/sfp_automotive/va/models/openVINO/2018.5.445/ ~/gstva/models/intel
+   ```
 
 3. Copy from the share **NON**-`intel_models` (This one I like to call `common_models`, you know what we are going to do with this naming :wink:)
 
-```sh
-rsync -r /nfs/site/proj/sfp/sfp_automotive/common/models/ gstva/models/common
-```
+   ```sh
+   rsync -r /nfs/site/proj/sfp/sfp_automotive/common/models/ ~/gstva/models/common
+   ```
 
 4. OK, if you are here, you definitely would like to check out this release, but it is the most difficult part of this how-to: we are going to copy OpenCV datasets into the `gstva/datasets`, but to avoid misleading let's call them `images` and put them under this name
 
-```sh
-rsync -r /nfs/site/proj/sfp/sfp_automotive/va/datasets/ gstva/datasets/images
-```
+   ```sh
+   rsync -r /nfs/site/proj/sfp/sfp_automotive/va/datasets/ ~/gstva/datasets/images
+   ```
 
 5. Now, the most programmer step. We will use `git` to copy our video examples, but like a true-programmers we won't use `git-lfs`:
 
-```sh
-git clone https://gitlab.devtools.intel.com/video-analytics/video-examples.git gstva/datasets/videos
-```
-
-*Actually, as you have noticed author of this how-to is not native English user. So, is anyone use pluralism for video word like video`s`?*
+   ```sh
+   git clone https://gitlab.devtools.intel.com/video-analytics/video-examples.git ~/gstva/video
+   ```
 
 ## Run docker container
 Now you're all set and ready to run container. You can do it two ways:
