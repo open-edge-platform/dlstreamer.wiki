@@ -12,7 +12,7 @@ Once you've done it and clicked "Next" button a few times you'll see prerequisit
 After installation you should get root folder /opt/intel/computer_vision_sdk (if you hadn't changed it during OpenVINO installation). Navigate to this folder and run:
 ```shell
 cd install_dependencies
-sudo ./install_cv_sdk_dependencies.sh
+sudo -E ./install_cv_sdk_dependencies.sh
 ```
 
 ### Install OpenCL
