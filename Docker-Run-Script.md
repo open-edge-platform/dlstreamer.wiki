@@ -12,7 +12,7 @@ usage: sudo ./run_gstreamer_plugins_container.sh [--video-examples-path=<path>]
 ```
 Example of usage aligned with previous steps of downloading models, video-examples, etc.:
 ```sh
-sudo ./run_gstreamer_plugins_container.sh --video-examples-path=~/gstva/datasets/videos --intel-models-path=~/gstva/models/intel --models-path=~/gstva/models/common --image-name=gstreamer-plugins:latest
+sudo ./run_gstreamer_plugins_container.sh --video-examples-path=~/gstva/video --intel-models-path=~/gstva/models/intel --models-path=~/gstva/models/common --image-name=gstreamer-plugins:latest
 ```
 
 ## Run samples
