@@ -1,8 +1,9 @@
 ## Run container
-You can run container `gstreamer-plugins` via shell script. The script [`run_docker_container.sh`](https://gitlab.devtools.intel.com/video-analytics/gstreamer-plugins/blob/master/docker/run_gstreamer_plugins_container.sh) can be found in `docker` folder of 'gstreamer-plugins` [repository](https://gitlab.devtools.intel.com/video-analytics/gstreamer-plugins).
+You can run container `gstreamer-plugins` via shell script. The script [`run_docker_container.sh`](https://gitlab.devtools.intel.com/video-analytics/gstreamer-plugins/blob/master/docker/run_gstreamer_plugins_container.sh) can be found in `docker` folder of 'gstreamer-plugins` [repository](https://gitlab.devtools.intel.com/video-analytics/gstreamer-plugins). Download this script to your home (~) directory.
 
 Once you've got the script, you can see its interface. Run:
 ```sh
+cd ~
 ./run_docker_container.sh -h
 ```
 Example of output:
