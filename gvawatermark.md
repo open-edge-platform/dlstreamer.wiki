@@ -1,14 +1,6 @@
 Draw detection/classification/recognition results on top of video data
 
 ```
-
-GObject
- +----GInitiallyUnowned
-       +----GstObject
-             +----GstElement
-                   +----GstBaseTransform
-                         +----GstGvaWatermark
-
 Pad Templates:
   SRC template: 'src'
     Availability: Always
