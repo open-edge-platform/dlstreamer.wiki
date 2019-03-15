@@ -1,7 +1,7 @@
 Object classification (requires GstVideoRegionOfInterestMeta on input)
 
-Pad Templates:
 ```
+Pad Templates:
   SRC template: 'src'
     Availability: Always
     Capabilities:
