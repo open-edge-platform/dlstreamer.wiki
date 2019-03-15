@@ -5,6 +5,7 @@
   * [gvainference](gvainference)
   * [gvadetect](gvadetect)
   * [gvaclassify](gvaclassify)
+  * [gvaidentify](gvaidentify)
   * [gvametaconvert](gvametaconvert)
   * [gvawatermark](gvawatermark)
 
