@@ -1,13 +1,18 @@
-Pad Templates:
+Draw detection/classification/recognition results on top of video data
+
 ```
+
+GObject
+ +----GInitiallyUnowned
+       +----GstObject
+             +----GstElement
+                   +----GstBaseTransform
+                         +----GstGvaWatermark
+
+Pad Templates:
   SRC template: 'src'
     Availability: Always
     Capabilities:
-      video/x-raw(memory:VASurface)
-                 format: { (string)NV12 }
-                  width: [ 1, 2147483647 ]
-                 height: [ 1, 2147483647 ]
-              framerate: [ 0/1, 2147483647/1 ]
       video/x-raw
                  format: { (string)BGRx, (string)BGRA }
                   width: [ 1, 2147483647 ]
@@ -17,31 +22,22 @@ Pad Templates:
   SINK template: 'sink'
     Availability: Always
     Capabilities:
-      video/x-raw(memory:VASurface)
-                 format: { (string)NV12 }
-                  width: [ 1, 2147483647 ]
-                 height: [ 1, 2147483647 ]
-              framerate: [ 0/1, 2147483647/1 ]
       video/x-raw
                  format: { (string)BGRx, (string)BGRA }
                   width: [ 1, 2147483647 ]
                  height: [ 1, 2147483647 ]
               framerate: [ 0/1, 2147483647/1 ]
-```
 
 Element has no clocking capabilities.
 Element has no URI handling capabilities.
 
 Pads:
-```
   SINK: 'sink'
     Pad Template: 'sink'
   SRC: 'src'
     Pad Template: 'src'
-```
 
 Element Properties:
-```
   name                : The name of the object
                         flags: readable, writable
                         String. Default: "gvawatermark0"
@@ -51,4 +47,5 @@ Element Properties:
   qos                 : Handle Quality-of-Service events
                         flags: readable, writable
                         Boolean. Default: false
+
 ```
