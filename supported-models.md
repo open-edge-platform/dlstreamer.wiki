@@ -1,6 +1,6 @@
 # Overview of supported models
 
-Here is a set of pre-trained models from [Open Model Zoo](https://github.com/opencv/open_model_zoo) and the public that we use for testing. Model Proc is a `.json` file for describing model input and output layers format and rules for data pre-processing and post-processing.
+Here is a set of pre-trained models from [Open Model Zoo](https://github.com/opencv/open_model_zoo)(OMZ) and the public that we use for testing. You can use the following or other models with one input from OMZ. Model Proc is a `.json` file for describing model input and output layers format and rules for data pre-processing and post-processing.
 
 ## Object Detection Models (Open Model Zoo)
 
