@@ -1,13 +1,7 @@
 Generic full-frame inference / object detection (generates GstGVATensorMeta / GstVideoRegionOfInterestMeta)
-```
-GObject
- +----GInitiallyUnowned
-       +----GstObject
-             +----GstElement
-                   +----GstBaseTransform
-                         +----GstGvaInference
 
 Pad Templates:
+```
   SRC template: 'src'
     Availability: Always
     Capabilities:
