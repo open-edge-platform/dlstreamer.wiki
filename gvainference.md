@@ -1,13 +1,16 @@
-Pad Templates:
+Generic full-frame inference / object detection (generates GstGVATensorMeta / GstVideoRegionOfInterestMeta)
 ```
+GObject
+ +----GInitiallyUnowned
+       +----GstObject
+             +----GstElement
+                   +----GstBaseTransform
+                         +----GstGvaInference
+
+Pad Templates:
   SRC template: 'src'
     Availability: Always
     Capabilities:
-      video/x-raw(memory:VASurface)
-                 format: { (string)NV12 }
-                  width: [ 1, 2147483647 ]
-                 height: [ 1, 2147483647 ]
-              framerate: [ 0/1, 2147483647/1 ]
       video/x-raw
                  format: { (string)BGRx, (string)BGRA }
                   width: [ 1, 2147483647 ]
@@ -17,31 +20,22 @@ Pad Templates:
   SINK template: 'sink'
     Availability: Always
     Capabilities:
-      video/x-raw(memory:VASurface)
-                 format: { (string)NV12 }
-                  width: [ 1, 2147483647 ]
-                 height: [ 1, 2147483647 ]
-              framerate: [ 0/1, 2147483647/1 ]
       video/x-raw
                  format: { (string)BGRx, (string)BGRA }
                   width: [ 1, 2147483647 ]
                  height: [ 1, 2147483647 ]
               framerate: [ 0/1, 2147483647/1 ]
-```
 
 Element has no clocking capabilities.
 Element has no URI handling capabilities.
 
 Pads:
-```
   SINK: 'sink'
     Pad Template: 'sink'
   SRC: 'src'
     Pad Template: 'src'
-```
 
 Element Properties:
-```
   name                : The name of the object
                         flags: readable, writable
                         String. Default: "gvainference0"
@@ -57,7 +51,7 @@ Element Properties:
   device              : Inference device plugin CPU or GPU
                         flags: readable, writable
                         String. Default: "CPU"
-  labels-file         : File with comma separated labels
+  model-proc          : JSON file with description of input/output layers pre-processing/post-processing
                         flags: readable, writable
                         String. Default: null
   batch-size          : number frames for batching
@@ -72,9 +66,9 @@ Element Properties:
   every-nth-frame     : Every Nth frame
                         flags: readable, writable
                         Unsigned Integer. Range: 0 - 4294967295 Default: 1 
-  queue-size          : Depth of inference queue
+  nireq               : Number of inference requests
                         flags: readable, writable
-                        Unsigned Integer. Range: 0 - 64 Default: 0 
+                        Unsigned Integer. Range: 1 - 64 Default: 2 
   cpu-extension       : Inference CPU extension
                         flags: readable, writable
                         String. Default: ""
@@ -84,4 +78,10 @@ Element Properties:
   inference-id        : Id for the inference engine to be shared between gvainference plugin instances
                         flags: readable, writable
                         String. Default: null
+  cpu-streams         : Use multiple inference streams/instances for better parallelization and affinity on CPU
+                        flags: readable, writable
+                        String. Default: ""
+  infer-config        : Comma separated list of KEY=VALUE parameters for Inference Engine configuration
+                        flags: readable, writable
+                        String. Default: ""
 ```
