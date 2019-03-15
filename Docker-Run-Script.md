@@ -12,7 +12,8 @@ usage: sudo ./run_docker_container.sh [--video-examples-path=<path>]
 ```
 Example of usage aligned with previous steps of downloading models, video-examples, etc.:
 ```sh
-sudo ./run_docker_container.sh --video-examples-path=~/gstva/video --intel-models-path=~/gstva/models/intel --models-path=~/gstva/models/common --image-name=gstreamer-plugins:latest
+cd ~
+sudo ./run_docker_container.sh --video-examples-path=$PWD/gstva/video --intel-models-path=$PWD/gstva/models/intel --models-path=$PWD/gstva/models/common --image-name=gstreamer-plugins:latest
 ```
 
 ## Run samples
