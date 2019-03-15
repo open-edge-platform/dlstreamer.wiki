@@ -3,7 +3,7 @@
 ```
 git clone https://gitlab.devtools.intel.com/video-analytics/gstreamer-plugins.git
 cd gstreamer-plugins/docker
-./build_gstreamer_plugin_image.sh
+./build_docker_image.sh
 ```
 
 You can go and take a cup of coffee while it is being built. Above command will build docker image named `gstreamer-plugins:latest`.
@@ -39,9 +39,9 @@ Now, after you acquired `gstreamer-plugins` image, you are ready to run containe
    When you have models prepared (from one or multiple sources), copy them to our working directory for convenience:
    ```sh
    # uncomment one or more below depending on how you got models
-   # cp -r /opt/intel/computer_vision_sdk/deployment_tools/intel_models/* ~/gstva/models/
-   # cp -r ~/open_model_zoo/intel_models/* ~/gstva/models/
-   # cp -r <path/to/your/IR/models/folder>/* ~/gstva/models/
+   # cp -r /opt/intel/computer_vision_sdk/deployment_tools/intel_models/* ~/gstva/models/intel/
+   # cp -r ~/open_model_zoo/intel_models/* ~/gstva/models/intel/
+   # cp -r <path/to/your/IR/models/folder>/* ~/gstva/models/common/
    ```
 
 3. Prepare videos.
