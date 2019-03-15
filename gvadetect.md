@@ -1,7 +1,7 @@
 Full-frame object detection (generates GstGVATensorMeta / GstVideoRegionOfInterestMeta)
 
-Pad Templates:
 ```
+Pad Templates:
   SRC template: 'src'
     Availability: Always
     Capabilities:
