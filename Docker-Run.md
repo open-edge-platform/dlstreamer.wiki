@@ -1,18 +1,20 @@
 ## Run container
-1. Our image is very difficult system and to work properly you need to let it use your X server, but image would like to have full access if you understand me
+1. Some samples from GStreamer Video Analytics image use GUI, that is why access to X server is needed. In order to allow connection to the host's system X server from docker container - issue following command to modify access list for your X server.
 
 ```sh
 xhost local:root
 ```
 
-2. This is the end (like the song from Skyfall movie, you know agent 007 and so on). You need the below command to run docker container. But it need access to following:
-
+2. GStreamer Video Analytics docker container requires following to be fully operational
 *  datasets
 *  models
 *  GPU
 *  mapping to host network (to access X server)
 
-In the command below you will find some variables you need to replace by path to the datasets and models it is the way you provide access to them and `--privileged` with `--net=host` for the GPU access and host network access and for correct interaction with X server it requires to be mapped `~/Xauthority` and `/tmp/.X11-unix`.
+In the command below you will find some variables you need to replace by path to the datasets and models. 
+Option `--privileged` required to allow docker container access host system's GPU. 
+Option `--net=host` provides to container host network access needed for correct interaction with X server
+Files `~/Xauthority` and `/tmp/.X11-unix` mapped to the container are needed to ensure smooth authentication with X server
 
 The template of the command to run container is:
 
@@ -33,9 +35,7 @@ docker run -it --privileged --net=host \
 gstreamer-plugins:latest
 ```
 
-For those who won't get the idea you should do these changes:
-
-> For this how-to we are working under home directory as you remember 
+> If you are working under home directory, example below demonstrates how to run container
 
 *  *<intel_models_path>* -> `~/gstva/models/intel`
 *  *<common_models_path>* -> `~/gstva/models/common`
