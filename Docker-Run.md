@@ -1,18 +1,20 @@
 ## Run container
-1. Some samples from GStreamer Video Analytics image use GUI, that is why access to X server is needed. In order to allow connection to the host's system X server from docker container - issue following command to modify access list for your X server.
+
+### Configure X server access
+Some samples from GStreamer Video Analytics image use GUI, that is why access to X server is needed. In order to allow connection to the host's system X server from docker container - issue following command to modify access list for your X server.
 
 ```sh
 xhost local:root
 ```
 
-2. GStreamer Video Analytics docker container requires following to be fully operational
+### Docker run parameters
+GStreamer Video Analytics docker container requires following to be fully operational
 *  datasets
-*  models
-*  GPU
-*  mapping to host network (to access X server)
-
+*  models  
 In the command below you will find some variables you need to replace by path to the datasets and models. 
+*  GPU  
 Option `--privileged` required to allow docker container access host system's GPU. 
+*  mapping to host network (to access X server)  
 Option `--net=host` provides to container host network access needed for correct interaction with X server
 Files `~/Xauthority` and `/tmp/.X11-unix` mapped to the container are needed to ensure smooth authentication with X server
 
