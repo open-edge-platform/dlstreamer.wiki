@@ -13,6 +13,8 @@
 * [Docker Container](Acquire-docker-image-and-run-docker-container)
   * [[INTERNAL ONLY] Pre-built Image](%5BINTERNAL-ONLY%5D-Get-pre-built-docker-image-and-run-docker-container)
   * [Build From Sources](Build-docker-image-from-sources-and-run-docker-container)
+    * [Run container manually](Docker-Run)
+    * [Run container using script](Docker-Run-Script)
 * [Physical Machine](Build-on-host-machine)
   * [Ubuntu 18.04, GStreamer pre built, software & hardware decode](Build-dependencies-Ubuntu-18.04,-Gstreamer-pre-built,-software-and-hardware-decode)
 
