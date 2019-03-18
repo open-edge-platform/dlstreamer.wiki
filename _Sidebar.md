@@ -1,5 +1,6 @@
 [Video Analytics GStreamer Plugins](Home)
 * [Data Flow](Data-flow)
+* [Model Preparation](Model-preparation)
 * [Meta Data](Metadata)
 * [Gst Elements](Elements)
   * [gvainference](gvainference)
