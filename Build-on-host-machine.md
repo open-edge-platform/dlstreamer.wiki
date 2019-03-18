@@ -29,7 +29,7 @@ After you went through one of above instructions and built dependencies, you mus
     ```shell
     export CK_TIMEOUT_MULTIPLIER=20
     ```
-By default timeout is about 4 seconds.
+    By default timeout is about 4 seconds.
 
 * Build
    * Release:
