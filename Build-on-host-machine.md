@@ -11,20 +11,6 @@ After you went through one of above instructions and built dependencies, you mus
    git clone https://github.intel.com/video-analytics/gstreamer-plugins.git
    ```
 
-* Build
-   * Release:
-      ```
-      cd $GVA_HOME/gstreamer-plugins
-      mkdir build
-      cd build
-      cmake ..
-      make
-      ```
-      or just run script
-      ```
-      ./gstreamer-plugins/scripts/build.sh
-      ```
-
 * Set environment variables:
 
     ```shell
@@ -44,6 +30,20 @@ After you went through one of above instructions and built dependencies, you mus
     export CK_TIMEOUT_MULTIPLIER=20
     ```
 By default timeout is about 4 seconds.
+
+* Build
+   * Release:
+      ```
+      cd $GVA_HOME/gstreamer-plugins
+      mkdir build
+      cd build
+      cmake ..
+      make
+      ```
+      or just run script
+      ```
+      ./gstreamer-plugins/scripts/build.sh
+      ```
 
 ## Run tests [OPTIONAL]
 
