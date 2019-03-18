@@ -5,9 +5,9 @@ Currently we support building on Ubuntu 18.04. It allows you to get full GVA plu
 
 ## Build GVA plugins
 After you went through one of above instructions and built dependencies, you must build GVA plugins:
-* Clone this repo
+* Clone this repo, if you haven't done this yet:
    ```
-   export GVA_HOME=$PWD
+   cd ~
    git clone https://github.intel.com/video-analytics/gstreamer-plugins.git
    ```
 
@@ -23,7 +23,7 @@ After you went through one of above instructions and built dependencies, you mus
     ```
     * GST_PLUGIN_PATH - path to GVA plugins, e.g.:
     ```shell
-    export GST_PLUGIN_PATH=$GST_PLUGIN_PATH:$GVA_HOME/gstreamer-plugins/build/intel64/Release/lib
+    export GST_PLUGIN_PATH=$GST_PLUGIN_PATH:~/gstreamer-plugins/build/intel64/Release/lib
     ```
     * (optional) CK_TIMEOUT_MULTIPLIER - test timeout multiplier, e.g.:
     ```shell
@@ -34,27 +34,28 @@ After you went through one of above instructions and built dependencies, you mus
 * Build
    * Release:
       ```
-      cd $GVA_HOME/gstreamer-plugins
+      cd ~/gstreamer-plugins
       mkdir build
       cd build
       cmake ..
-      make
+      make -j8
       ```
       or just run script
       ```
-      ./gstreamer-plugins/scripts/build.sh
+      cd ~/gstreamer-plugins/scripts/
+      ./build.sh
       ```
 
 ## Run tests [OPTIONAL]
 
 Run tests:
 ```shell
-cd $GVA_HOME/gstreamer-plugins/scripts/
+cd ~/gstreamer-plugins/scripts/
 ./run_tests.sh ../build/ false ./ctest_results/
 ```
 or
 ```shell
-cd $GVA_HOME/gstreamer-plugins/build
+cd ~/gstreamer-plugins/build
 ctest
 ```
 
@@ -63,7 +64,7 @@ Before running samples, you should make sure you have video files, models, etc. 
 
 1.  Create folders next to gstreamer-plugins:
 ```sh
-cd gstreamer-plugins/..
+cd ~
 mkdir intel_models
 mkdir common_models
 mkdir video-examples
