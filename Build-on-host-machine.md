@@ -28,7 +28,7 @@ After you went through one of above instructions and built dependencies, you mus
 * Set environment variables:
 
     ```shell
-    source /opt/intel/computer_vision_sdk_2018.5.445/bin/setupvars.sh
+    source /opt/intel/computer_vision_sdk/bin/setupvars.sh
     ```
 
     * MODELS_DIR - path to intel models (usually it will be a folder inside OpenVINO installation path), e.g.:
