@@ -58,7 +58,7 @@ source /opt/intel/computer_vision_sdk/bin/setupvars.sh
 ```
 
 ### Install Media Driver, GStreamer, GStramer VA-API from PPA
-* Install dependencies:
+* Install dependencies:  
    To install these dependencies you should use script [install_dependencies.sh](https://gitlab.devtools.intel.com/video-analytics/gstreamer-plugins/blob/master/scripts/install_dependencies.sh):
    ```shell
    cd ~
@@ -67,7 +67,7 @@ source /opt/intel/computer_vision_sdk/bin/setupvars.sh
    ./install_dependencies.sh
    ```
 
-* Check VA-API:
+* Check VA-API:  
    Run vainfo and check that iHD driver is found and initialized successfully
    ```shell
    sudo apt-get install vainfo
