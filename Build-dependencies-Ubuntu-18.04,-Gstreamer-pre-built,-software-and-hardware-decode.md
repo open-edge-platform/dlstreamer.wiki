@@ -1,7 +1,7 @@
 ## Build GVA plugins dependencies
 First, install some of the basic packages that may be already pre-installed on your Ubuntu distribution:
 ```sh
-apt-get update && apt-get install -y --no-install-recommends \
+sudo apt update && sudo apt install -y --no-install-recommends \
        wget \
        cpio \
        cmake \
