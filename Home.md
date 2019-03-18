@@ -1,28 +1,28 @@
-# Gstreamer Plugins
+# GStreamer* Video Analytics Plugins
 
 ## Overview
-This repository contains a collection of GStreamer plugins (GVA plugins, Gstreamer Video Analytics plugins) to enable video analytics applications on Intel hardware.
+This repository contains a collection of GStreamer* plugins (GVA plugins, GStreamer* Video Analytics plugins) to enable video analytics applications on Intel hardware.
 The complete solution leverages
-* Open source GStreamer framework for pipeline management
-* GStreamer plugins for input and output such as media files and real-time streaming from camera or network
+* Open source GStreamer* framework for pipeline management
+* GStreamer* plugins for input and output such as media files and real-time streaming from camera or network
 * Video decode and encode plugins, either CPU optimized plugins or GPU-accelerated plugins [based on VAAPI](https://github.com/GStreamer/gstreamer-vaapi)
 
 and additionally installs the following Deep Learning specific plugins from this repository
-* Inference plugins based on [Intel OpenVINO](https://software.intel.com/en-us/openvino-toolkit) for CNN models inference targeting various computer vision tasks such as object detection, recognition, tracking, classification, super-resolution and others
+* Inference plugins based on [Intel&reg; OpenVINO&trade; Toolkit](https://software.intel.com/en-us/openvino-toolkit) for CNN models inference targeting various computer vision tasks such as object detection, recognition, tracking, classification, super-resolution and others
 * Visualization of computer vision results (such as bounding boxes and labels of detected objects) on top of video stream
 
 ## Prerequisites
 ### Hardware
-* Refer to OpenVINO SDK for [inference plugin requirements](https://software.intel.com/en-us/openvino-toolkit/hardware);
-* On platforms with Intel Gen graphics, refer to gstreamer-vaapi for [HW accelerated video decode and encode requirements](https://github.com/GStreamer/gstreamer-vaapi).
+* Refer to Intel&reg; OpenVINO&trade; Toolkit for [inference plugin requirements](https://software.intel.com/en-us/openvino-toolkit/hardware);
+* On platforms with Intel&reg; Gen graphics, refer to gstreamer-vaapi for [HW accelerated video decode and encode requirements](https://github.com/GStreamer/gstreamer-vaapi).
 ### Software
 * Linux* system with kernel >= 4.15
-* Windows* system supported only via [docker container] (Not validated, experimental support).
+* Other operating systems supported only via [docker container] (Not validated, experimental support).
 
 ## Build and Run
 [This link](Build-and-Run) provides extensive and detailed instructions how to build plugins and run samples in [docker container] or directly on host machine 
 
-[docker container]: https://www.docker.com/resources/what-container
+[Docker* container]: https://www.docker.com/resources/what-container
 
 ## Samples
 See [command-line examples](https://github.com/opencv/gst-video-analytics/tree/master/samples/shell) and [C++ example](https://github.com/opencv/gst-video-analytics/tree/master/samples/cpp/face_attributes)
