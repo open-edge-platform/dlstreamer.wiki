@@ -1,4 +1,4 @@
-[Video Analytics GStreamer Plugins](Home)
+[GStreamer Video Analytics Plugins](Home)
 * [Data Flow](Data-flow)
 * [Model Preparation](Model-preparation)
 * [Meta Data](Metadata)
