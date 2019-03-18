@@ -58,39 +58,27 @@ source /opt/intel/computer_vision_sdk/bin/setupvars.sh
 ```
 
 ### Install Media Driver, GStreamer, GStramer VA-API from PPA
-* Download and unpack [MediaStack archive](https://github.com/Intel-Media-SDK/MediaSDK/releases/download/MediaSDK-2018-Q2.2/MediaStack.tar.gz).
-Go to unpacked path and install MediaSDK:
-```shell
-sudo ./install_media.sh
-```
-* Install prerequisites:
-```shell
-sudo apt install autoconf libtool libdrm-dev xorg xorg-dev openbox libx11-dev libgl1-mesa-glx libgl1-mesa-dev
-```
-* Install Gstreamer from PPA:
-```shell
-sudo apt update && sudo apt install -y --no-install-recommends libgstreamer1.0-0 gstreamer1.0-plugins-base libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev gstreamer1.0-plugins-bad gstreamer1.0-libav gstreamer1.0-plugins-good gstreamer1.0-plugins-ugly gstreamer1.0-tools libgstreamer-plugins-bad1.0-dev 
-```
-* Install Gstreamer VA-API:
-```shell
-sudo apt install libva-dev gstreamer1.0-vaapi
-```
-
-* Enable iHD driver for LibVA and GStreamer:
-```shell
-export LIBVA_DRIVER_NAME=iHD
-export GST_VAAPI_ALL_DRIVERS=1
-```
+* Install dependencies:
+   To install these dependencies you should use script [install_dependencies.sh](https://gitlab.devtools.intel.com/video-analytics/gstreamer-plugins/blob/master/scripts/install_dependencies.sh):
+   ```shell
+   cd ~
+   git clone https://gitlab.devtools.intel.com/video-analytics/gstreamer-plugins.git
+   cd ~/gstreamer-plugins/scripts
+   ./install_dependencies.sh
+   ```
 
 * Check VA-API:
-Run vainfo and check that iHD driver is found and initialized successfully
-```shell
-vainfo
-```
-If iHD driver is not found then try to set path variable:
-```shell
-export LIBVA_DRIVERS_PATH=<path-to-iHD-driver-directory>
-```
+   Run vainfo and check that iHD driver is found and initialized successfully
+   ```shell
+   sudo apt-get install vainfo
+   vainfo
+   ```
+   It's OK, if iHD driver is not found. Source [setup_env.sh](https://gitlab.devtools.intel.com/video-analytics/gstreamer-plugins/blob/master/scripts/setup_env.sh) script:
+   ```shell
+   cd ~/gstreamer-plugins/scripts
+   source ./setup_env.sh
+   ```
+   Now `vainfo` should have clear output
 
 ## Build GVA plugins
 Now you're able to continue and [build GVA plugins](Build-on-host-machine#build-gva-plugins)
