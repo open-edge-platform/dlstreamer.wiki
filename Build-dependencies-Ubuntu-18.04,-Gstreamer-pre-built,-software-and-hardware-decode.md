@@ -1,4 +1,21 @@
 ## Build GVA plugins dependencies
+First, install some of the basic packages that may be already pre-installed on your Ubuntu distribution:
+```sh
+apt-get update && apt-get install -y --no-install-recommends \
+       wget \
+       cpio \
+       cmake \
+       sudo \
+       lsb-release \
+       gcc \
+       g++ \
+       make \
+       mesa-utils \
+       gdb \
+       vim \
+       mc \
+       ocl-icd-libopencl1
+```
 ### Download and install OpenVINO R5
 
 Register and download [OpenVINO R5-version toolkit for Linux](https://software.seek.intel.com/openvino-toolkit). Make sure you're downloading R5 version. Now you got an archive with OpenVINO installer. Extract it and run:
