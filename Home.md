@@ -18,7 +18,7 @@ GStreamer* Video Analytics Plugins are licensed under [MIT license](LICENSE).
 ## Prerequisites
 ### Hardware
 * Refer to Intel&reg; OpenVINO&trade; Toolkit for [hardware requirements for inference elements](https://software.intel.com/en-us/openvino-toolkit/hardware);
-* On platforms with Intel Gen graphics, refer to gstreamer-vaapi for [HW accelerated video decode and encode requirements](https://github.com/GStreamer/gstreamer-vaapi).
+* On platforms with Intel&reg; Gen graphics, refer to gstreamer-vaapi for [HW accelerated video decode and encode requirements](https://github.com/GStreamer/gstreamer-vaapi).
 ### Software
 * Linux* system with kernel >= 4.15
 * GStreamer framework >= 1.14
