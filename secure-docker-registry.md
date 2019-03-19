@@ -68,3 +68,7 @@ ll /etc/ssl/certs/Intel*
 ```sh
 sudo service docker restart
 ```
+
+## Done, test registry again
+
+
