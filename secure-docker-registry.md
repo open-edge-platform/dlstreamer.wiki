@@ -6,7 +6,7 @@ Error response from daemon: Get https://nnlsdpdocker-repo.inn.intel.com/v2/: x50
 
 This means that Intel Root CA are not installed on your machine. From this point you have **two** options described below:
 
-### (Option 1) Adding Harbor* registry to insecure registries (Simple, but NOT reccomended)
+## (Option 1) Adding Harbor* registry to insecure registries (Simple, but NOT reccomended)
 If for some reasons you don't want to install Intel Root CA on your system, you still have option to use internal docker registry by adding nnlsdpdocker-repo.inn.intel.com to docker [insecure-registries](https://docs.docker.com/registry/insecure/)
   
   *  Edit the `daemon.json` file, whose default location is
@@ -28,7 +28,7 @@ If for some reasons you don't want to install Intel Root CA on your system, you 
 
 
 
-### (Option 2) Installing Intel Root CA (Recommended)
+## (Option 2) Installing Intel Root CA (Recommended)
 
 * Check that you have Base Intel Certs on your systems:
 
