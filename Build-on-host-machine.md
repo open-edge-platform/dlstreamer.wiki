@@ -34,7 +34,7 @@ After you went through one of above instructions and built dependencies, you mus
 * Build
    * Release:
       ```
-      cd ~/gstreamer-plugins
+      cd ~/gst-video-analytics
       mkdir build
       cd build
       cmake ..
@@ -42,27 +42,14 @@ After you went through one of above instructions and built dependencies, you mus
       ```
       or just run script
       ```
-      cd ~/gstreamer-plugins/scripts/
+      cd ~/gst-video-analytics/scripts/
       ./build.sh
       ```
-
-## Run tests [OPTIONAL]
-
-Run tests:
-```shell
-cd ~/gstreamer-plugins/scripts/
-./run_tests.sh ../build/ false ./ctest_results/
-```
-or
-```shell
-cd ~/gstreamer-plugins/build
-ctest
-```
 
 ## Acquire datasets, models and more
 Before running samples, you should make sure you have video files, models, etc. which are needed:
 
-1.  Create folders next to gstreamer-plugins:
+1.  Create folders next to gst-video-analytics:
 ```sh
 cd ~
 mkdir intel_models
@@ -71,17 +58,7 @@ mkdir video-examples
 mkdir datasets
 ```
 
-2. Copy from the share OpenVINO models (I like to call them `intel_models`, let's keep doing this through this how-to)
->  slash at the end of path is required
-```sh
-rsync -r /nfs/site/proj/sfp/sfp_automotive/va/models/openVINO/2018.5.445/ intel_models
-```
-
-3. Copy from the share **NON**-`intel_models` (This one I like to call `common_models`, you know what we are going to do with this naming :wink:)
-
-```sh
-rsync -r /nfs/site/proj/sfp/sfp_automotive/common/models/ common_models
-```
+> NOTE: These folders are used by script to start docker container as default paths where to look for mounted volumes
 
 ## Run samples
 Now you're able to [run samples](Build-and-Run#run-samples)
