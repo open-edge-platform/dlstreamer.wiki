@@ -1,5 +1,52 @@
 ## Prerequisites on host system
-* Add nnlsdpdocker-repo.inn.intel.com to docker [insecure-registries](https://docs.docker.com/registry/insecure/)
+Docker images are hosted on secured Harbor* docker repository which is visible to Intel Internal network. Server have secured certificate valid in the Intel network. 
+
+
+Your system need to have Intel Root CA installed to trust internal websites (usually this is done by IT for your laptop, but on some lab machines you have to do it manually.
+
+### (Option 1) Installing Intel Root CA
+
+* Check that you have Base Intel Certs on your systems:
+
+```sh
+ll /etc/ssl/certs/Intel*
+```
+
+If there are no certs follow instruction below to install it
+
+* Download the certificate in /usr/local/share/ca-certificates
+
+```sh
+cd /usr/local/share/ca-certificates
+sudo wget -O "IntelSHA2RootChain-Base64.zip" http://certificates.intel.com/repository/certificates/IntelSHA2RootChain-Base64.zip
+sudo unzip IntelSHA2RootChain-Base64.zip
+sudo rm IntelSHA2RootChain-Base64.zip
+
+sudo wget -O "IntelRootChain-Base64.zip" http://certificates.intel.com/repository/certificates/Intel%20Root%20Certificate%20Chain%20Base64.zip
+sudo unzip IntelRootChain-Base64.zip
+sudo rm IntelRootChain-Base64.zip
+```
+ 
+* Refresh the certificate list
+
+```sh
+sudo update-ca-certificates --fresh
+```
+ 
+* Verify they are installed
+
+```sh
+ll /etc/ssl/certs/Intel*
+```
+
+* Restart docker:
+
+```sh
+sudo service docker restart
+```
+
+### (Option 2) Adding Harbor* registry to insecure registries (Alterinative)
+If for some reasons you don't want to install Intel Root CA, you still have option to use internal docker registry by adding nnlsdpdocker-repo.inn.intel.com to docker [insecure-registries](https://docs.docker.com/registry/insecure/)
   
   *  Edit the `daemon.json` file, whose default location is
       `/etc/docker/daemon.json` on Linux.
@@ -15,19 +62,13 @@
   
   * Restart Docker for the changes to take effect by these commands:
       ```sh
-      sudo systemctl daemon-reload
-      sudo systemctl restart docker
+      sudo service docker restart
       ```
 
   
-  Repeat these steps on every Engine host that wants to access your registry.
+> If https://nnlsdpdocker-repo.inn.intel.com host is unreachable from  your network, you need to build docker image manually from this repo sources. For that please use another way to acquire docker image - [build it from this repo sources](Build-docker-image-from-sources-and-run-docker-container)
 
-
-
-
-  * If nnlsdpdocker-repo.inn.intel.com host is unreachable from  your network, you need to build docker image manually from this repo sources. For that please use another way to acquire docker image - [build it from this repo sources](Build-docker-image-from-sources-and-run-docker-container)
-
-  * Pull image from registry
+  ## Pull image from registry
       ```sh
       docker login nnlsdpdocker-repo.inn.intel.com
       docker pull nnlsdpdocker-repo.inn.intel.com/va/gstreamer-plugins:latest
