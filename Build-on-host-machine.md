@@ -23,7 +23,7 @@ After you went through one of above instructions and built dependencies, you mus
     ```
     * GST_PLUGIN_PATH - path to GVA plugins, e.g.:
     ```shell
-    export GST_PLUGIN_PATH=$GST_PLUGIN_PATH:~/gstreamer-plugins/build/intel64/Release/lib
+    export GST_PLUGIN_PATH=$GST_PLUGIN_PATH:~/gst-video-analytics/build/intel64/Release/lib
     ```
     * (optional) CK_TIMEOUT_MULTIPLIER - test timeout multiplier, e.g.:
     ```shell
