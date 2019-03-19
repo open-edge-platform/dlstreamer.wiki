@@ -1,3 +1,8 @@
+If you observe following error during docker pull or docker login commands against nnlsdpdocker-repo.inn.intel.com repository:
+
+```
+Error response from daemon: Get https://nnlsdpdocker-repo.inn.intel.com/v2/: x509: certificate signed by unknown authority
+```
 
 This means that Intel Root CA are not installed on your machine. From this point you have **two** options described below:
 
