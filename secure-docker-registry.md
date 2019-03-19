@@ -70,5 +70,9 @@ sudo service docker restart
 ```
 
 ## Done, test registry again
+ ```sh
+  docker login nnlsdpdocker-repo.inn.intel.com
+  docker pull nnlsdpdocker-repo.inn.intel.com/va/gstreamer-plugins:latest
+  ```
 
 
