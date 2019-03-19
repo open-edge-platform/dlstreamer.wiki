@@ -1,10 +1,46 @@
 ## Prerequisites on host system
-Docker images are hosted on secured Harbor* docker repository which is visible to Intel Internal network. Server have secured certificate valid in the Intel network. 
+Your system should have installed docker client in order to pull docker images.  
+Docker images are hosted on secured Harbor* docker repository https://nnlsdpdocker-repo.inn.intel.com which is visible to Intel Internal network. Server have secured certificate valid in the Intel network. 
+
+## Pulling image from registry
+      ```sh
+      docker login nnlsdpdocker-repo.inn.intel.com
+      docker pull nnlsdpdocker-repo.inn.intel.com/va/gstreamer-plugins:latest
+      docker tag nnlsdpdocker-repo.inn.intel.com/va/gstreamer-plugins:latest gstreamer-plugins:latest
+      ```
+> Login to the registry can be performed using your IDSID and password.
+
+If you observe following error:
+
+```
+Error response from daemon: Get https://nnlsdpdocker-repo.inn.intel.com/v2/: x509: certificate signed by unknown authority
+```
+
+This means that Intel Root CA are not installed on your machine. From this point you have **two** options described below:
+
+### (Option 1) Adding Harbor* registry to insecure registries (Simple, but NOT reccomended)
+If for some reasons you don't want to install Intel Root CA on your system, you still have option to use internal docker registry by adding nnlsdpdocker-repo.inn.intel.com to docker [insecure-registries](https://docs.docker.com/registry/insecure/)
+  
+  *  Edit the `daemon.json` file, whose default location is
+      `/etc/docker/daemon.json` on Linux.
+  
+      If the `daemon.json` file does not exist, create it. Assuming there are no
+      other settings in the file, it should have the following contents:
+  
+      ```json
+      {
+        "insecure-registries" : ["nnlsdpdocker-repo.inn.intel.com"]
+      }
+      ```  
+  
+  * Restart Docker for the changes to take effect by these commands:
+      ```sh
+      sudo service docker restart
+      ```
 
 
-Your system need to have Intel Root CA installed to trust internal websites (usually this is done by IT for your laptop, but on some lab machines you have to do it manually.
 
-### (Option 1) Installing Intel Root CA
+### (Option 2) Installing Intel Root CA (Recommended)
 
 * Check that you have Base Intel Certs on your systems:
 
@@ -44,36 +80,9 @@ ll /etc/ssl/certs/Intel*
 ```sh
 sudo service docker restart
 ```
-
-### (Option 2) Adding Harbor* registry to insecure registries (Alterinative)
-If for some reasons you don't want to install Intel Root CA, you still have option to use internal docker registry by adding nnlsdpdocker-repo.inn.intel.com to docker [insecure-registries](https://docs.docker.com/registry/insecure/)
-  
-  *  Edit the `daemon.json` file, whose default location is
-      `/etc/docker/daemon.json` on Linux.
-  
-      If the `daemon.json` file does not exist, create it. Assuming there are no
-      other settings in the file, it should have the following contents:
-  
-      ```json
-      {
-        "insecure-registries" : ["nnlsdpdocker-repo.inn.intel.com"]
-      }
-      ```  
-  
-  * Restart Docker for the changes to take effect by these commands:
-      ```sh
-      sudo service docker restart
-      ```
-
-  
+ 
 > If https://nnlsdpdocker-repo.inn.intel.com host is unreachable from  your network, you need to build docker image manually from this repo sources. For that please use another way to acquire docker image - [build it from this repo sources](Build-docker-image-from-sources-and-run-docker-container)
 
-  ## Pull image from registry
-      ```sh
-      docker login nnlsdpdocker-repo.inn.intel.com
-      docker pull nnlsdpdocker-repo.inn.intel.com/va/gstreamer-plugins:latest
-      docker tag nnlsdpdocker-repo.inn.intel.com/va/gstreamer-plugins:latest gstreamer-plugins:latest
-      ```
 
 ## Acquire datasets, models and more
 Now, after you acquired `gstreamer-plugins` image, you are ready to run container. But before doing such, you should do some pre-actions to be able to mount video files, models, etc. to container:
