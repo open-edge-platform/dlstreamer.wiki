@@ -18,4 +18,7 @@
 * [Physical Machine](Build-on-host-machine)
   * [Ubuntu 18.04, GStreamer pre built, software & hardware decode](Build-dependencies-Ubuntu-18.04,-Gstreamer-pre-built,-software-and-hardware-decode)
 
+[Contribute](contribute)
+* [Coding style](coding-style)
+
 [Yocto Image | Raspberry Pi 3](Yocto-Image-64bit-for-Raspberry-Pi-3)
