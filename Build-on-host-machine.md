@@ -8,7 +8,7 @@ After you went through one of above instructions and built dependencies, you mus
 * Clone this repo, if you haven't done this yet:
    ```
    cd ~
-   git clone https://github.intel.com/video-analytics/gstreamer-plugins.git
+   git clone https://gitlab.devtools.intel.com/video-analytics/gstreamer-plugins.git
    ```
 
 * Set environment variables:
