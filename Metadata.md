@@ -1,5 +1,5 @@
 Inference plugins utilize [standard GStreamer metadata **GstVideoRegionOfInterestMeta**](https://github.com/GStreamer/gst-plugins-base/blob/master/gst-libs/gst/video/gstvideometa.h#L275) for object detection, classification and recognition use cases (elements **gvadetect, gvaclassify, gvaidentify**), and define two custom metadata types
-https://github.com/opencv/gst-video-analytics/blob/master/gst-libs/gst/videoanalytics/gva_tensor_meta.h
+
 * [**GstGVATensorMeta**](../blob/master/gst-libs/gst/videoanalytics/gva_tensor_meta.h) for output of **gvainference** element performing generic inference on any model with image-compatible input layer and any format of output layer(s)
 * **GstGVAJSONMeta** for output of **gvametaconvert** element performing **GstVideoRegionOfInterestMeta** conversion into JSON format
 
