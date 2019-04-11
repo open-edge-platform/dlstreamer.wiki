@@ -3,11 +3,11 @@ Your system should have installed docker client in order to pull docker images.
 Docker images are hosted on secured Harbor* docker repository https://nnlsdpdocker-repo.inn.intel.com which is visible to Intel Internal network. Server have secured certificate valid in the Intel network. 
 
 ## Pulling image from registry
-      ```sh
-      docker login nnlsdpdocker-repo.inn.intel.com
-      docker pull nnlsdpdocker-repo.inn.intel.com/va/gstreamer-plugins:latest
-      docker tag nnlsdpdocker-repo.inn.intel.com/va/gstreamer-plugins:latest gstreamer-plugins:latest
-      ```
+```sh
+docker login nnlsdpdocker-repo.inn.intel.com
+docker pull nnlsdpdocker-repo.inn.intel.com/va/gstreamer-plugins:latest
+docker tag nnlsdpdocker-repo.inn.intel.com/va/gstreamer-plugins:latest gstreamer-plugins:latest
+```
 > Login to the registry can be performed using your IDSID and password.
 
 If you observe following error:
