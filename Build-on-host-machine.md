@@ -71,19 +71,81 @@ mkdir video-examples
 mkdir datasets
 ```
 
-2. Copy from the share OpenVINO models (I like to call them `intel_models`, let's keep doing this through this how-to)
->  slash at the end of path is required
-```sh
-rsync -r /nfs/site/proj/sfp/sfp_automotive/va/models/openVINO/2018.5.445/ intel_models
-```
+2. Get models:
+ * Use model_downloader from installed openvino package. More information about model_downloader [here](https://github.com/opencv/open_model_zoo).
+   ```sh
+   # Navigate to model_downloader.py
+   cd /opt/intel/openvino/deployment_tools/tools/model_downloader/
+   
+   # common template for downloading FP32 model below
+   # python3 downloader.py --name <model-name> -o ~/open_model_zoo/intel_models/<model-name>/FP32
+   
+   # run python3 downloader.py --print_all to see available models. Run command below to download
+   python3 downloader.py -c ~/gstreamer-plugins/samples/model_downloader_configs/gst_samples_intel_models.yml --all -o ~/gstva/models/intel
+   python3 downloader.py -c ~/gstreamer-plugins/samples/model_downloader_configs/gst_samples_raw_models.yml --all -o ~/gstva/raw_models
+   ```
+   Intel models can be used without convertation.
 
-3. Copy from the share **NON**-`intel_models` (This one I like to call `common_models`, you know what we are going to do with this naming :wink:)
+ * Convert arbitrary model to IR format with model-optimizer from installed openvino package. More information about model_optimizer [here](https://software.intel.com/en-us/articles/OpenVINO-ModelOptimizer).
+   ```sh
+   # Navigate to model_optimizer
+   cd /opt/intel/openvino/deployment_tools/model_optimizer/
+   ```
+   Setup environment using [Installation instructions](https://github.com/opencv/dldt/blob/2018/model-optimizer/README.md).
 
-```sh
-rsync -r /nfs/site/proj/sfp/sfp_automotive/common/models/ common_models
-```
+   Convert ssd300 model:
+   ```sh
+   # Move files
+   mv ~/gstva/raw_models/ssd300/models/VGGNet/VOC0712Plus/SSD_300x300_ft/deploy.prototxt ~/gstva/raw_models/ssd300/deploy.prototxt
+   mv ~/gstva/raw_models/ssd300/models/VGGNet/VOC0712Plus/SSD_300x300_ft/VGG_VOC0712Plus_SSD_300x300_ft_iter_160000.caffemodel ~/gstva/raw_models/ssd300/ssd300.caffemodel
+   # Optimize model
+   python mo.py --framework caffe --input_model  ~/gstva/raw_models/ssd300/ssd300.caffemodel --input_proto ~/gstva/raw_models/ssd300/deploy.prototxt --data_type FP32 --mean_values data[104.0,117.0,123.0] --output_dir ~/gstva/models/common/ssd300-fp32/
+   ```
+   Convert mobilenet-ssd model:
+   ```sh
+   # Optimize model
+   python mo.py --framework caffe --input_model  ~/gstva/raw_models/mobilenet-ssd/mobilenet-ssd.caffemodel --input_proto ~/gstva/raw_models/mobilenet-ssd/mobilenet-ssd.prototxt --data_type FP32 --mean_values data[127.5,127.5,127.5] --scale_values data[127.50223128904757] --output_dir ~/gstva/models/common/mobilenet-ssd-fp32/
+   ```
+    Get and convert yolov3 model. More detailed instructions [here](https://docs.openvinotoolkit.org/2019_R1/_docs_MO_DG_prepare_model_convert_model_tf_specific_Convert_YOLO_From_Tensorflow.html).
+    
+    Use model optimizer virtualenv.
+    ```sh
+    cd ~/gstva/raw_models
+    git clone https://github.com/mystic123/tensorflow-yolo-v3.git
+    cd tensorflow-yolo-v3
+    git checkout ed60b90
+    # Download coco labels 
+    wget https://raw.githubusercontent.com/pjreddie/darknet/master/data/coco.names
+    # Download weights
+    wget https://pjreddie.com/media/files/yolov3.weights
 
-4. Now, the most programmer step. We will use `git` to copy our video examples, but like a true-programmers we won't use `git-lfs`:
+    # Run convert
+    python convert_weights_pb.py --class_names coco.names --data_format NHWC --weights_file yolov3.weights --size 416
+    ```
+    To generate the IR of the YOLOv3 TensorFlow model, run:
+    ```sh
+    # Optimize model
+    python mo.py --framework tf --input_model ~/gstva/raw_models/tensorflow-yolo-v3/frozen_darknet_yolov3_model.pb --tensorflow_use_custom_operations_config ~/gstva/raw_models/tensorflow-yolo-v3/yolo_v3.json --input_shape [1,416,416,3] --data_type=FP32 -o ~/gstva/models/common/yolov3-fp32
+    ```
+
+    If there is a problem like this:
+    ```
+    ...
+    ...
+    ...
+    [ ERROR ]  List of operations that cannot be converted to IE IR:
+    [ ERROR ]      LeakyRelu (72)
+    [ ERROR ]          detector/darknet-53/Conv/LeakyRelu
+    ...
+    ...
+    ...
+    ```
+    Install the following version of tensorflow:
+    ```
+    pip install tensorflow==1.12.0 --upgrade
+    ```
+
+3. Now, the most programmer step. We will use `git` to copy our video examples, but like a true-programmers we won't use `git-lfs`:
 
 ```sh
 git clone https://gitlab.devtools.intel.com/video-analytics/video-examples.git video-examples
