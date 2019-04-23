@@ -58,7 +58,7 @@ Now, after you acquired `gstreamer-plugins` image, you are ready to run containe
    # Optimize model
    python mo.py --framework caffe --input_model  ~/gstva/raw_models/mobilenet-ssd/mobilenet-ssd.caffemodel --input_proto ~/gstva/raw_models/mobilenet-ssd/mobilenet-ssd.prototxt --data_type FP32 --mean_values data[127.5,127.5,127.5] --scale_values data[127.50223128904757] --output_dir ~/gstva/models/common/mobilenet-ssd-fp32/
    ```
-    Getting and convert yolov3 model. More detailed instructions [here](https://docs.openvinotoolkit.org/2019_R1/_docs_MO_DG_prepare_model_convert_model_tf_specific_Convert_YOLO_From_Tensorflow.html).
+    Get and convert yolov3 model. More detailed instructions [here](https://docs.openvinotoolkit.org/2019_R1/_docs_MO_DG_prepare_model_convert_model_tf_specific_Convert_YOLO_From_Tensorflow.html).
     
     Use model optimizer virtualenv.
     ```sh
@@ -77,7 +77,7 @@ Now, after you acquired `gstreamer-plugins` image, you are ready to run containe
     To generate the IR of the YOLOv3 TensorFlow model, run:
     ```sh
     # Optimize model
-    python mo.py --framework tf --input_model ~/gstva/raw_models/tensorflow-yolo-v3/frozen_darknet_yolov3_model.pb --tensorflow_use_custom_operations_config ~/gstva/raw_models/tensorflow-yolo-v3/yolo_v3.json --input_shape [1,416,416,3] --data_type=FP32 -o ~/gstva/models/common/yolov3-fp32
+    python mo.py --framework tf --input_model ~/gstva/raw_models/tensorflow-yolo-v3/frozen_darknet_yolov3_model.pb --tensorflow_use_custom_operations_config ~/gstreamer-plugins/samples/model_optimizer_configs/yolo_v3.jsonyolo_v3.json --input_shape [1,416,416,3] --data_type=FP32 -o ~/gstva/models/common/yolov3-fp32
     ```
 
     If there is a problem like this:
