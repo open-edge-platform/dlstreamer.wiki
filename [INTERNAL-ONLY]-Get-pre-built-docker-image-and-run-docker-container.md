@@ -111,13 +111,13 @@ Now, after you acquired `gstreamer-plugins` image, you are ready to run containe
     ```
 
 
-4. OK, if you are here, you definitely would like to check out this release, but it is the most difficult part of this how-to: we are going to copy OpenCV datasets into the `gstva/datasets`, but to avoid misleading let's call them `images` and put them under this name
+3. OK, if you are here, you definitely would like to check out this release, but it is the most difficult part of this how-to: we are going to copy OpenCV datasets into the `gstva/datasets`, but to avoid misleading let's call them `images` and put them under this name
 
    ```sh
    rsync -r /nfs/site/proj/sfp/sfp_automotive/va/datasets/ ~/gstva/datasets/images
    ```
 
-5. Now, the most programmer step. We will use `git` to copy our video examples, but like a true-programmers we won't use `git-lfs`:
+4. Now, the most programmer step. We will use `git` to copy our video examples, but like a true-programmers we won't use `git-lfs`:
 
    ```sh
    git clone https://gitlab.devtools.intel.com/video-analytics/video-examples.git ~/gstva/video
