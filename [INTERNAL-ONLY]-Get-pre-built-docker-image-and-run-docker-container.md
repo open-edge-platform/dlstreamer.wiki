@@ -48,7 +48,11 @@ Now, after you acquired `gstreamer-plugins` image, you are ready to run containe
    python3 downloader.py -c ~/gstreamer-plugins/samples/model_downloader_configs/gst_samples_raw_models.yml --all -o ~/gstva/raw_models
    ```
    Intel models can be used without convertation.
-
+   
+   For download other models use:
+   ```sh
+   python3 downloader.py --name <model-name>
+   ```
  * Convert arbitrary model to IR format with [Model Optimizer](https://software.intel.com/en-us/articles/OpenVINO-ModelOptimizer).
    Use model-optimizer from https://github.com/opencv/dldt.
    ```sh
