@@ -51,7 +51,7 @@ Now, after you acquired `gstreamer-plugins` image, you are ready to run containe
    
    For download other models use:
    ```sh
-   python3 downloader.py --name <model-name>
+   python3 downloader.py --name <model-name> -o <output_models_dir>
    ```
  * Convert arbitrary model to IR format with [Model Optimizer](https://software.intel.com/en-us/articles/OpenVINO-ModelOptimizer).
    Use model-optimizer from https://github.com/opencv/dldt.
