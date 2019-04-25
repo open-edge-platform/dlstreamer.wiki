@@ -85,7 +85,11 @@ mkdir datasets
    python3 downloader.py -c ~/gstreamer-plugins/samples/model_downloader_configs/gst_samples_raw_models.yml --all -o ~/gstva/raw_models
    ```
    Intel models can be used without convertation.
-
+   
+   For download other models use:
+   ```sh
+   python3 downloader.py --name <model-name> -o <output_models_dir>
+   ```
  * Convert arbitrary model to IR format with model-optimizer from installed openvino package. More information about model_optimizer [here](https://software.intel.com/en-us/articles/OpenVINO-ModelOptimizer).
    ```sh
    # Navigate to model_optimizer
