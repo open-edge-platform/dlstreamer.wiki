@@ -34,9 +34,9 @@ wget -O - ${RDKAFKA_REPO} | tar -xz; \
       make install;
 ```
 
-### Download and install OpenVINO R5
+### Download and install OpenVINO R1
 
-Register and download [OpenVINO R5-version toolkit for Linux](https://software.seek.intel.com/openvino-toolkit). Make sure you're downloading R5 version. Now you got an archive with OpenVINO installer. Extract it and run:
+Register and download [OpenVINO R1-version toolkit for Linux](https://software.seek.intel.com/openvino-toolkit). Make sure you're downloading R5 version. Now you got an archive with OpenVINO installer. Extract it and run:
 ```shell
 sudo ./install_GUI.sh
 ```
