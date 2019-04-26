@@ -31,8 +31,8 @@ Now, after you acquired `gstreamer-plugins` image, you are ready to run containe
    # python3 downloader.py --name <model-name> -o ~/open_model_zoo/intel_models/<model-name>/FP32
    
    # run python3 downloader.py --print_all to see available models. Run command below to download
-   python3 downloader.py -c ~/gstreamer-plugins/samples/model_downloader_configs/gst_samples_intel_models.yml --all -o ~/gstva/models/intel
-   python3 downloader.py -c ~/gstreamer-plugins/samples/model_downloader_configs/gst_samples_raw_models.yml --all -o ~/gstva/raw_models
+   python3 downloader.py -c ~/gstreamer-plugins/samples/model_downloader_configs/intel_models.yml --all -o ~/gstva/models/intel
+   python3 downloader.py -c ~/gstreamer-plugins/samples/model_downloader_configs/raw_models.yml --all -o ~/gstva/raw_models
    ```
    Intel models can be used without convertation.
    
