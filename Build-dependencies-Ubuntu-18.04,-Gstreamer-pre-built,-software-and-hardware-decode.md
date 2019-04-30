@@ -46,7 +46,7 @@ Once you've done it and clicked "Next" button a few times you'll see prerequisit
 
 After installation you should get root folder /opt/intel/computer_vision_sdk (if you hadn't changed it during OpenVINO installation). Navigate to this folder and run:
 ```shell
-cd /opt/intel/computer_vision_sdk/install_dependencies
+cd /opt/intel/openvino/install_dependencies/
 sudo -E ./install_cv_sdk_dependencies.sh
 ```
 
