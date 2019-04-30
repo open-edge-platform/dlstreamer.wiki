@@ -72,7 +72,7 @@ This time it must have a solid output. If it's not - something went wrong and yo
 
 ### Setup OpenVINO environment variables into current shell:
 ```shell
-source /opt/intel/computer_vision_sdk/bin/setupvars.sh
+source /opt/intel/openvino/bin/setupvars.sh
 ```
 
 ### Install Media Driver, GStreamer, GStramer VA-API from PPA
