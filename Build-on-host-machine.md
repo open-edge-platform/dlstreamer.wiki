@@ -14,22 +14,19 @@ After you went through one of above instructions and built dependencies, you mus
 * Set environment variables:
 
     ```shell
-    source /opt/intel/computer_vision_sdk/bin/setupvars.sh
-    ```
-
-    * MODELS_DIR - path to intel models (usually it will be a folder inside OpenVINO installation path), e.g.:
-    ```shell
-    export MODELS_PATH=/opt/intel/computer_vision_sdk/deployment_tools/intel_models
-    ```
-    * GST_PLUGIN_PATH - path to GVA plugins, e.g.:
-    ```shell
     export GST_PLUGIN_PATH=$GST_PLUGIN_PATH:~/gstreamer-plugins/build/intel64/Release/lib
     ```
-    * (optional) CK_TIMEOUT_MULTIPLIER - test timeout multiplier, e.g.:
-    ```shell
-    export CK_TIMEOUT_MULTIPLIER=20
-    ```
-    By default timeout is about 4 seconds.
+
+*  Before you start building a project, you need:
+    * to download the gtest submodule for testing. To do this, go to the project folder and execute the following commands:
+      ```sh
+      git submodule init
+      git submodule update
+      ```
+    * and to set the environment variables needed for IE OpenVINO:
+      ```sh
+      source /opt/intel/computer_vision_sdk/bin/setupvars.sh
+      ```
 
 * Build
    * Release:
@@ -45,19 +42,6 @@ After you went through one of above instructions and built dependencies, you mus
       cd ~/gstreamer-plugins/scripts/
       ./build.sh
       ```
-
-## Run tests [OPTIONAL]
-
-Run tests:
-```shell
-cd ~/gstreamer-plugins/scripts/
-./run_tests.sh ../build/ false ./ctest_results/
-```
-or
-```shell
-cd ~/gstreamer-plugins/build
-ctest
-```
 
 ## Acquire datasets, models and more
 Before running samples, you should make sure you have video files, models, etc. which are needed:
@@ -154,6 +138,43 @@ mkdir datasets
 ```sh
 git clone https://gitlab.devtools.intel.com/video-analytics/video-examples.git video-examples
 ```
+## Run tests [OPTIONAL]
+For testing, the set environment variables are required:
+* MODELS_PATH - folder or their set, which contains the models obtained using model_downloader or your own, converted using model_optimizer.
+* VIDEO_EXAMPLES_DIR - a folder with videos in which you want to test the operation of our plugin.
+* MODELS_PROC_PATH:
+  ```sh
+  export MODELS_PROC_PATH=~/gstreamer-plugins/samples/model_proc
+  ```
+
+A detailed description can be found below.
+
+Run tests:
+```shell
+cd ~/gstreamer-plugins/scripts/
+./run_tests.sh ../build/ false ./ctest_results/
+```
+or
+```shell
+cd ~/gstreamer-plugins/build
+ctest
+```
 
 ## Run samples
+### Setup environment 
+**Before you run the examples, you must properly configure the environment variables.**
+To do this, you must define the following variables:
+* MODELS_PATH - folder or their set, which contains the models obtained using model_downloader or your own, converted using model_optimizer. For example:
+  ```sh
+  export MODELS_PATH=~/intel_models:~/common_models
+  ```
+* VIDEO_EXAMPLES_DIR - a folder with videos in which you want to test the operation of our plugin. For example:
+  ```sh
+  export VIDEO_EXAMPLES_DIR=~/video-examples
+  ```
+* GST_PLUGIN_PATH - folder with previously built dynamic libraries. For example:
+  ```sh
+  export GST_PLUGIN_PATH=$GST_PLUGIN_PATH:~/gstreamer-plugins/build/intel64/Release/lib
+  ```
+
 Now you're able to [run samples](Build-and-Run#run-samples)
