@@ -40,7 +40,7 @@ Register and download [OpenVINO R1-version toolkit for Linux](https://software.s
 ```shell
 sudo ./install_GUI.sh
 ```
-Once you've done it and clicked "Next" button a few times you'll see prerequisites. Read it carefully, it can help you further. Click "Next", then choose to customize components. Exclude OpenVX and MediaSDK from installation. Click "Next" and "Install", wait till setup is complete.
+Once you've done it and clicked "Next" button a few times you'll see prerequisites. Read it carefully, it can help you further. Click "Next", then choose to customize components. **Exclude** Models, OpenVX and MediaSDK from installation. Click "Next" and "Install", wait till setup is complete.
 
 ### Install OpenVINO dependencies
 
