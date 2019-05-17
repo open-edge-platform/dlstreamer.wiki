@@ -1,3 +1,7 @@
+**Read the instructions carefully!**
+
+**Do not neglect any of the items to work correctly!**
+
 ## Get GVA plugins and samples
 The fastest way to try GVA plugins and samples is to get it in pre-built docker image (go through instructions [there](Acquire-docker-image-and-run-docker-container) and choose appropriate option). In this case you don't need to build anything. If this way doesn't suit you for any reason, you have to build GVA plugins and samples by yourself. Choose where do you want to do such:
 * [in docker container](Acquire-docker-image-and-run-docker-container) (what is docker container - [link](https://www.docker.com/resources/what-container));
