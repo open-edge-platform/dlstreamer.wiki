@@ -45,7 +45,7 @@ Now, after you acquired `gstreamer-plugins` image, you are ready to run containe
    
    # run python3 downloader.py --print_all to see available models. Run command below to download
    python3 downloader.py --list ~/gstreamer-plugins/samples/model_downloader_configs/intel_models.LST -o ~/gstva/models/intel
-   python3 downloader.py --list ~/gstreamer-plugins/samples/model_downloader_configs/raw_models.LST --all -o ~/gstva/raw_models
+   python3 downloader.py --list ~/gstreamer-plugins/samples/model_downloader_configs/raw_models.LST -o ~/gstva/raw_models
    ```
    Intel models can be used without convertation.
    
