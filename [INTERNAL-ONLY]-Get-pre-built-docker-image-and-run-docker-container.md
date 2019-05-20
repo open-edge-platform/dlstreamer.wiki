@@ -75,7 +75,7 @@ Now, after you acquired `gstreamer-plugins` image, you are ready to run containe
    Convert mobilenet-ssd model:
    ```sh
    # Optimize model
-   python3 mo.py --framework caffe --input_model  ~/gstva/raw_models/object_detection/common/mobilenet-ssd/caffemobilenet-ssd.caffemodel --input_proto ~/gstva/raw_models/object_detection/common/mobilenet-ssd/caffe/mobilenet-ssd.prototxt --data_type FP32 --mean_values data[127.5,127.5,127.5] --scale_values data[127.50223128904757] --output_dir ~/gstva/models/common/mobilenet-ssd-fp32/
+   python3 mo.py --framework caffe --input_model  ~/gstva/raw_models/object_detection/common/mobilenet-ssd/caffe/mobilenet-ssd.caffemodel --input_proto ~/gstva/raw_models/object_detection/common/mobilenet-ssd/caffe/mobilenet-ssd.prototxt --data_type FP32 --mean_values data[127.5,127.5,127.5] --scale_values data[127.50223128904757] --output_dir ~/gstva/models/common/mobilenet-ssd-fp32/
    ```
     Getting and convert yolov3 model. More detailed instructions [here](https://docs.openvinotoolkit.org/2019_R1/_docs_MO_DG_prepare_model_convert_model_tf_specific_Convert_YOLO_From_Tensorflow.html).
     
