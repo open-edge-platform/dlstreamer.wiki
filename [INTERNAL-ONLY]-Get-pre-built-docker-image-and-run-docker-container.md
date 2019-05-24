@@ -25,14 +25,14 @@ Now, after you acquired `gstreamer-plugins` image, you are ready to run containe
 
 1.  Create temporary folder somewhere you would like to work (e.g. `~`) and few more for models and datasets
 
-   ```sh
-   mkdir ~/gstva
-   mkdir ~/gstva/models
-   mkdir ~/gstva/models/intel
-   mkdir ~/gstva/models/common
-   mkdir ~/gstva/video
-   mkdir ~/gstva/datasets
-   ```
+    ```sh
+    mkdir ~/gstva
+    mkdir ~/gstva/models
+    mkdir ~/gstva/models/intel
+    mkdir ~/gstva/models/common
+    mkdir ~/gstva/video
+    mkdir ~/gstva/datasets
+    ```
 
 2. Get models
  * Get [OpenModelZoo repo](https://github.com/opencv/open_model_zoo) and download models that you want with python script:
@@ -47,9 +47,9 @@ Now, after you acquired `gstreamer-plugins` image, you are ready to run containe
    python3 downloader.py --list ~/gstreamer-plugins/samples/model_downloader_configs/intel_models.LST -o ~/gstva/models/intel
    python3 downloader.py --list ~/gstreamer-plugins/samples/model_downloader_configs/raw_models.LST -o ~/gstva/raw_models
    ```
-   Intel models can be used without convertation.
+   Intel models can be used without conversion.
    
-   For download other models use:
+   To download additional models use:
    ```sh
    python3 downloader.py --name <model-name> -o <output_models_dir>
    ```
