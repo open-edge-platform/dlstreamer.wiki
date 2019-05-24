@@ -13,13 +13,13 @@ You can go and take a cup of coffee while it is being built. Above command will 
 Now, after you acquired `gstreamer-plugins` image, you are ready to run container. But before doing such, you should do some pre-actions to be able to mount video files, models, etc. to container:
 
 1.  Create temporary folder somewhere you would like to work (e.g. `~`) and a few more for models and datasets:
-   ```sh
-   mkdir ~/gstva
-   mkdir ~/gstva/models
-   mkdir ~/gstva/models/intel
-   mkdir ~/gstva/models/common
-   mkdir ~/gstva/video
-   ```
+    ```sh
+    mkdir ~/gstva
+    mkdir ~/gstva/models
+    mkdir ~/gstva/models/intel
+    mkdir ~/gstva/models/common
+    mkdir ~/gstva/video
+    ```
 
 2. Prepare ready-for-use models in IR (Intermediate Representation, .xml + .bin) format.
  * Get [OpenModelZoo repo](https://github.com/opencv/open_model_zoo) and download models that you want with python script:
@@ -34,13 +34,13 @@ Now, after you acquired `gstreamer-plugins` image, you are ready to run containe
    python3 downloader.py --list ~/gstreamer-plugins/samples/model_downloader_configs/intel_models.LST -o ~/gstva/models/intel
    python3 downloader.py --list ~/gstreamer-plugins/samples/model_downloader_configs/raw_models.LST -o ~/gstva/raw_models
    ```
-   Intel models can be used without convertation.
+   Intel models can be used without conversion.
    
-   For download other models use:
+   To download individual models use:
    ```sh
    python3 downloader.py --name <model-name> -o <output_models_dir>
    ```
- * Convert arbitrary model to IR format with [Model Optimizer](https://software.intel.com/en-us/articles/OpenVINO-ModelOptimizer).
+ * Convert arbitrary models to IR format using [Model Optimizer](https://software.intel.com/en-us/articles/OpenVINO-ModelOptimizer).
    Use model-optimizer from https://github.com/opencv/dldt.
    ```sh
    # Clone repository
