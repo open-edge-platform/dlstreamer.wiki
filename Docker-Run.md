@@ -15,8 +15,8 @@ In the command below you will find some variables you need to replace by path to
 *  GPU  
 Option `--privileged` required to allow docker container access host system's GPU. 
 *  mapping to host network (to access X server)  
-Option `--net=host` provides to container host network access needed for correct interaction with X server
-Files `~/Xauthority` and `/tmp/.X11-unix` mapped to the container are needed to ensure smooth authentication with X server
+Option `--net=host` provides to container host network access needed for correct interaction with X server.
+* Files `~/Xauthority` and `/tmp/.X11-unix` mapped to the container are needed to ensure smooth authentication with X server
 
 The template of the command to run container is:
 
