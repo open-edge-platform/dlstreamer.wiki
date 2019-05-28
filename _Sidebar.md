@@ -9,7 +9,7 @@
   * [gvametaconvert](gvametaconvert)
   * [gvawatermark](gvawatermark)
 
-[Getting Started Guide [R2]](Getting-started-guide-%5Br2%5D)  
+[Getting Started Guide [R2]](Getting-started-guide-%5Br2%5D)
 1.&nbsp;&nbsp;[Introduction](Getting-Started-Guide-%5BR2%5D#introduction)  
 2.&nbsp;&nbsp;[Acquire data and sources](Getting-Started-Guide-%5BR2%5D#acquire-data-and-sources)  
 3.&nbsp;&nbsp;[Install Gstreamer Video Analytics plugin](Getting-Started-Guide-%5BR2%5D#install-gstreamer-video-analytics-plugin)  
