@@ -50,6 +50,7 @@ mkdir ~/gva/data/video
 ```sh
 # Download GVA repository
 git clone https://gitlab.devtools.intel.com/video-analytics/gstreamer-plugins.git ~/gva/gstreamer-plugins
+cd ~/gva/gstreamer-plugins
 git submodule init
 git submodule update
 ```
