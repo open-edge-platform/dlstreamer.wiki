@@ -9,7 +9,7 @@
   * [gvametaconvert](gvametaconvert)
   * [gvawatermark](gvawatermark)
 
-[Build and Run](Build-and-Run)
+[Getting Started Guide [R1]](Getting-started-guide-%5Br1%5D)
 * [Docker Container](Acquire-docker-image-and-run-docker-container)
   * [[INTERNAL ONLY] Pre-built Image](%5BINTERNAL-ONLY%5D-Get-pre-built-docker-image-and-run-docker-container)
   * [Build From Sources](Build-docker-image-from-sources-and-run-docker-container)
