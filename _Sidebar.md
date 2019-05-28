@@ -10,11 +10,11 @@
   * [gvawatermark](gvawatermark)
 
 [Getting Started Guide [R2]](Getting-started-guide-%5Br2%5D)
-1.&nbsp;&nbsp;[Introduction](Getting-Started-Guide-%5BR2%5D#introduction)  
-2.&nbsp;&nbsp;[Acquire data and sources](Getting-Started-Guide-%5BR2%5D#acquire-data-and-sources)  
-3.&nbsp;&nbsp;[Install Gstreamer Video Analytics plugin](Getting-Started-Guide-%5BR2%5D#install-gstreamer-video-analytics-plugin)  
-4.&nbsp;&nbsp;[Run samples](Getting-Started-Guide-%5BR2%5D#run-samples)  
-5.&nbsp;&nbsp;[Advanced usage](Getting-Started-Guide-%5BR2%5D#advanced-usage)  
+1. [Introduction](Getting-Started-Guide-%5BR2%5D#introduction)  
+2. [Acquire data and sources](Getting-Started-Guide-%5BR2%5D#acquire-data-and-sources)  
+3. [Install Gstreamer Video Analytics plugin](Getting-Started-Guide-%5BR2%5D#install-gstreamer-video-analytics-plugin)  
+4. [Run samples](Getting-Started-Guide-%5BR2%5D#run-samples)  
+5. [Advanced usage](Getting-Started-Guide-%5BR2%5D#advanced-usage)  
 
 Old versions:
 1. [Getting Started Guide [R1]](Getting-started-guide-%5Br1%5D)
