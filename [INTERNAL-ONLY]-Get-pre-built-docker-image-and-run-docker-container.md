@@ -60,7 +60,11 @@ Now, after you acquired `gstreamer-plugins` image, you are ready to run containe
    git clone https://github.com/opencv/dldt.git ~/dldt
    cd ~/dldt/model-optimizer
    ```
-   Setup environment using [Installation instructions](https://github.com/opencv/dldt/blob/2018/model-optimizer/README.md).
+   **Setup environment** using [Installation instructions](https://github.com/opencv/dldt/blob/2018/model-optimizer/README.md).
+    Install the following version of tensorflow:
+    ```
+    pip install tensorflow==1.12.0 --upgrade
+    ```
 
    Convert ssd300 model:
    ```sh
@@ -112,11 +116,6 @@ Now, after you acquired `gstreamer-plugins` image, you are ready to run containe
     ...
     ...
     ```
-    Install the following version of tensorflow:
-    ```
-    pip install tensorflow==1.12.0 --upgrade
-    ```
-
 
 3. OK, if you are here, you definitely would like to check out this release, but it is the most difficult part of this how-to: we are going to copy OpenCV datasets into the `gstva/datasets`, but to avoid misleading let's call them `images` and put them under this name
 
