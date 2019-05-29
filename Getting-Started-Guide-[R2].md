@@ -306,14 +306,14 @@ source /opt/intel/openvino/bin/setupvars.sh
 
 # build GVA plugin
 mkdir ~/gva/gstreamer-plugins/build  # was cloned on step 2.1 of current instruction
-cd build
+cd ~/gva/gstreamer-plugins/build
 cmake ..  # if you skipped message brokers installation, use cmake -DDISABLE_METAPUBLISH=ON .. instead
 make -j8
 
 # export environment variables
 export MODELS_PATH=~/gva/data/models/intel:~/gva/data/models/common  # to run samples
 export VIDEO_EXAMPLES_DIR=~/gva/data/video  # to run samples
-export GST_PLUGIN_PATH=$GST_PLUGIN_PATH:~/gstreamer-plugins/build/intel64/Release/lib  # for GVA elements to be available system-wide
+export GST_PLUGIN_PATH=$GST_PLUGIN_PATH:~/gva/gstreamer-plugins/build/intel64/Release/lib  # for GVA elements to be available system-wide
 ```
 <b>Important:</b> you will have to `export` variables above in each terminal session to use GVA plugin and run samples. Consider alternatives, like putting these `export`s to `~/.bashrc` file, which automatically executes in background with new terminal session.
 
