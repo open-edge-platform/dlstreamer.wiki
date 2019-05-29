@@ -22,16 +22,16 @@ Consider a simple GStreamer pipeline:
 ```sh
 gst-launch-1.0 filesrc location=cut.mp4 ! decodebin ! videoconvert ! gvadetect model=face-detection-adas-0001.xml ! gvaclassify model=emotions-recognition-retail-0003.xml model-proc=emotions-recognition-retail-0003.json ! gvawatermark ! ximagesink sync=false
 ```
-This pipeline uses some of already available GStreamer plugins `filesrc`, `decodebin` and `videoconvert` to load, decode and convert video file `cut.mp4` to format suitable for GVA elements. GVA element `gvadetect` uses provided `model` to perform detection on each frame of video file `cut.mp4`. It generates regions of interest (ROIs) - list of regions where detection happened. This ROIs are used by next GVA element in pipeline provided above - `gvaclassify`. `gvaclassify` uses provided `model` and `model-proc` to perform classification on each of provided ROIs for each video frame. `model-proc` is a simple json file which sets things like output layer name and labels. These help `gvaclassify` to interpret results correctly. Third GVA element in this pipeline - `gvawatermark` - visualizes detection and classification results on top of playing video. Results can be observed on picture below.
+This pipeline uses some of already available GStreamer plugins `filesrc`, `decodebin` and `videoconvert` to load, decode and convert video file `cut.mp4` to format suitable for GVA elements. GVA element `gvadetect` uses provided `model` to perform detection on each frame of video file `cut.mp4`. It generates regions of interest (ROIs) - list of regions where detection happened. These ROIs are used by the next GVA element in the pipeline provided above - `gvaclassify`. `gvaclassify` uses provided `model` and `model-proc` to perform classification on each of provided ROIs for each video frame. `model-proc` is a simple json file which sets things like output layer name and labels. These help `gvaclassify` to interpret results correctly. Third GVA element in this pipeline - `gvawatermark` - visualizes detection and classification results on top of playing video. Results can be observed on picture below.
 <div align="center"><img src="https://user-images.githubusercontent.com/26006277/58331727-6d683d00-7e42-11e9-8659-76a1f4d1c8fa.png" width=900/></div>
 
-Paragraph 2 <b>[Acquire data and sources](#acquire-data-and-sources)</b> describes what data to prepare your host machine for running available samples and GStreamer pipelines with GVA elements like above. You will download CNN (Convolutional Neural Network) models in IR (Intermediate Representation) format used by OpenVINO and GVA elements. IR model is represented as pair of files: .xml for describing topology and .bin containing weights. Also you will prepare your video files for inference.
+Paragraph 2 <b>[Acquire data and sources](#acquire-data-and-sources)</b> describes what data to prepare on your host machine for running available samples and GStreamer pipelines with GVA elements like above. You will download CNN (Convolutional Neural Network) models in IR (Intermediate Representation) format used by OpenVINO and GVA elements. IR model is represented as pair of files: .xml for describing topology and .bin containing weights. Also you will prepare your video files for inference.
 
-Paragraph 3 <b>[Install Gstreamer Video Analytics plugin](#install-gstreamer-video-analytics-plugin)</b> guides you through a few ways of GVA plugin installation. You can either use GVA plugin in docker container or directly on your host machine. If you choose docker image, you can either build it yourself or download pre-built version. If you choose your host machine, you will need to build it from sources.
+Paragraph 3 <b>[Install Gstreamer Video Analytics plugin](#install-gstreamer-video-analytics-plugin)</b> guides you through a few ways of GVA plugin installation. You can either use GVA plugin in a docker container or directly on your host machine. If you choose docker image, you can either build it yourself or download pre-built version. If you choose host machine, you will need to build GVA from source.
 
-Paragraph 4 <b>[Run samples](#run-samples)</b> shows you how you can run samples. These samples are basically simple (but a bit more complicated) GStreamer pipelines constructed with GVA elements like the one presented above. To run samples you will need to enable data you prepared in paragraph 2. For docker installation this means mounting folders with models and video files inside container and setting docker container environment variables. For host installation this means setting host environment variables.
+Paragraph 4 <b>[Run samples](#run-samples)</b> shows you how you to run the included samples. These samples are basically simple (but a bit more complicated) GStreamer pipelines constructed with GVA elements like the one presented above. To run samples you will need to enable data you prepared in paragraph 2. For docker installation this means mounting folders with models and video files inside container and setting docker container environment variables. For host installation this means setting host environment variables.
 
-Paragraph 5 <b>[Advanced usage](#advanced-usage)</b> provides additional information on GVA plugin usage if you want to go deeper. It will show you examples how you can use models not only in IR format, but in Caffe and TensorFlow as well. To use such models you will employ OpenVINO method of dealing with models of different frameworks: models first converted into IR format and then can be passed to GVA inference elements as any other IR model.
+Paragraph 5 <b>[Advanced usage](#advanced-usage)</b> provides additional information on GVA plugin usage if you want to go deeper. It will show examples of how to use CNN models not only in IR format, but in Caffe and TensorFlow as well. To use such models you will employ OpenVINO's [Model Optimizer](https://docs.openvinotoolkit.org/latest/_docs_MO_DG_prepare_model_convert_model_Converting_Model.html) to convert models into IR format. The converted models can then be passed to GVA inference elements.
 
 Let's start with <b>[Acquire data and sources](#acquire-data-and-sources)</b>.
 
@@ -64,7 +64,7 @@ git clone https://github.com/opencv/open_model_zoo.git ~/gva/open_model_zoo
 cd ~/gva/open_model_zoo/model_downloader
 python3 downloader.py --list ~/gva/gstreamer-plugins/samples/model_downloader_configs/intel_models_for_samples.LST -o ~/gva/data/models/intel
 ```
-What you just have done is basically download a number models in IR format which are ready to be used with GVA elements and which are vital for samples to run. 
+The above commands will download several models in IR format which are ready to be used with GVA elements and which are required for samples to run. 
 
 ## 2.3. Prepare video files <a name="prepare-video-files"></a>
 GVA plugin is not distributed with any video files. For internal use we employ `video-examples` repository. You can clone it:
@@ -80,8 +80,8 @@ After you have h264/mp4 video files in `~/gva/data/video` folder we can go furth
 
 # 3. Install Gstreamer Video Analytics plugin <a name="install-gstreamer-video-analytics-plugin"></a>
 In this section you will install GVA plugin on your system. There are two distinct separate ways of doing it:
-* via docker container. All installation will happen on top of your host. This way is simpler for you, and your system will remain its current state after installation, but you'll be able to use GVA plugin only inside docker container. If you prefer this option, continue with <b>[Install in docker container](#install-in-docker-container)</b>
-* directly on host. All dependencies and GVA plugin will be installed directly on your host. This may be more familiar to you, but you will have to do changes on your system, plus installation path will take more of your time. If you prefer this option, continue with <b>[Install on host machine](#install-on-host-machine)</b>
+* Via docker container: All installation will happen in a docker image that is sandboxed on top of your host. This way is simpler for you, and your system will remain in its current state after installation, but you'll be able to use GVA plugin only inside docker container. If you prefer this option, continue with <b>[Install in docker container](#install-in-docker-container)</b>
+* Directly on host: All dependencies and GVA plugin will be installed directly on your host. This may be more familiar to you, but you will have to make changes to your system, plus installation path will take more time. If you prefer this option, continue with <b>[Install on host machine](#install-on-host-machine)</b>
 
 ## 3.1. Install in docker container <a name="install-in-docker-container"></a>
 ### Prerequisites
@@ -89,8 +89,8 @@ In this section you will install GVA plugin on your system. There are two distin
 
 ### Installlation
 To have GVA plugin installed in docker container, you need to acquire docker image that you will run. There are two ways to do that:
-* build from sources. You will run `docker build` command using provided Dockerfile. It will take awhile to complete and after that you'll have a docker image with installed GVA plugin and dependencies. If you prefer this option, continue with <b>[Build docker image from sources](#build-docker-image-from-sources)</b>
-* download pre-built image from docker registry. You will run `docker pull` command to download docker image which was already built for you. If you prefer this option, continue with <b>[Download pre-built docker image](#download-pre-built-docker-image)</b>
+* Build from source: You will run `docker build` command using provided Dockerfile. It will take awhile to complete and after that you'll have a docker image that includes GVA plugin and dependencies. If you prefer this option, continue with <b>[Build docker image from sources](#build-docker-image-from-sources)</b>
+* Download pre-built image from docker registry: You will run `docker pull` command to download docker image which was already built for you. If you prefer this option, continue with <b>[Download pre-built docker image](#download-pre-built-docker-image)</b>
 
 ### 3.1.1. Build docker image from sources <a name="build-docker-image-from-sources"></a>
 ```sh
@@ -115,11 +115,11 @@ Then follow [this steps](https://gitlab.devtools.intel.com/video-analytics/gstre
 If you've downloaded pre-built image successfully, continue with <b>[Run docker container](#run-docker-container)</b>
 
 ### 3.1.3. Run docker container <a name="run-docker-container"></a>
-If you completed steps above sucessfully, you should have docker image named `gstreamer-plugins:latest`. Let's check it:
+If you completed steps above successfully, you should have docker image named `gstreamer-plugins:latest`. Let's check it:
 ```sh
 docker images | grep gstreamer-plugins | grep latest
 ```
-Command above should return you a line with image `gstreamer-plugins:latest` description. If image is absent in your output, please take a step back at [Install in docker container](#install-in-docker-container).  
+Command above should return you a line with image `gstreamer-plugins:latest` description. If image is absent in your output, please take a step back to [Install in docker container](#install-in-docker-container).  
 After you confirmed that docker image exists, you can run it. As you remember, in step 2 we prepared data like models and videos for running samples. It's time to use it. For files to be available inside docker container, you can mount them from host filesystem. Also, samples must know where you put (mounted) these files, so a few environment variables must be set. We provide you with 2 ways of performing this simple enough:
 * With plain `docker run` command. If you prefer this option, continue with <b>[Run docker container with command](#run-docker-container-with-command)</b>
 * With handy shell script that hides `docker run` arguments. If you prefer this option, continue with <b>[Run docker container with script](#run-docker-container-with-script)</b>
