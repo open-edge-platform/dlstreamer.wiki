@@ -282,7 +282,7 @@ source /opt/intel/openvino/bin/setupvars.sh
    Now `vainfo` should have clear output
 
 ### Install message brokers [OPTIONAL]
-Installation of message brokers will enable `gvametapublish` element that is capable of publishing inference results to Kafka or MQTT.  
+Installation of message brokers will enable capability of `gvametapublish` element to publish inference results to Kafka or MQTT. Note that `gvametapublish` element will be able to publish inference results to file even if you skip this step.  
 ```sh
 cd ~/gva/gstreamer-plugins/scripts/  # was cloned on step 2.1 of current instruction
 ./install_metapublish_dependencies.sh
@@ -295,7 +295,7 @@ source /opt/intel/openvino/bin/setupvars.sh
 # build GVA plugin
 mkdir ~/gva/gstreamer-plugins/build  # was cloned on step 2.1 of current instruction
 cd ~/gva/gstreamer-plugins/build
-cmake ..  # if you skipped message brokers installation, use cmake -DDISABLE_METAPUBLISH=ON .. instead
+cmake ..
 make -j8
 
 # export environment variables
