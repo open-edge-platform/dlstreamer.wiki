@@ -284,20 +284,8 @@ source /opt/intel/openvino/bin/setupvars.sh
 ### Install message brokers [OPTIONAL]
 Installation of message brokers will enable `gvametapublish` element that is capable of publishing inference results to Kafka or MQTT.  
 ```sh
-export PAHO_VER=1.3.0
-export PAHO_REPO=https://github.com/eclipse/paho.mqtt.c/archive/v${PAHO_VER}.tar.gz
-wget -O - ${PAHO_REPO} | tar -xz; \
-      cd paho.mqtt.c-${PAHO_VER};  \
-      make;  \
-      make install;
-
-export RDKAFKA_VER=1.0.0-RC7
-export RDKAFKA_REPO=https://github.com/edenhill/librdkafka/archive/v${RDKAFKA_VER}.tar.gz
-wget -O - ${RDKAFKA_REPO} | tar -xz; \
-      cd librdkafka-${RDKAFKA_VER}; \
-      ./configure; \
-      make;  \
-      make install;
+cd ~/gva/gstreamer-plugins/scripts/  # was cloned on step 2.1 of current instruction
+./install_metapublish_dependencies.sh
 ```
 ### Build GVA plugin
 At this point, when all dependencies are installed, you can finally build GVA plugin
