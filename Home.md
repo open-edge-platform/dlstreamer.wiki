@@ -2,3 +2,4 @@
 Welcome to Gstreamer Video Analytics Plugin wiki pages! Here are some links you might consider useful:
 * [Repository README file](https://gitlab.devtools.intel.com/video-analytics/gstreamer-plugins/blob/master/README.md)
 * [Getting started Guide [R2]](Getting-started-guide-%5Br2%5D)
+* [API documentation](https://video-analytics.gitlab-pages.devtools.intel.com/gstreamer-plugins/)
