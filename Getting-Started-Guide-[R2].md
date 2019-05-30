@@ -356,7 +356,11 @@ Let's look at the process of converting arbitrary models to IR representation on
 ```sh
 git clone https://github.com/opencv/dldt.git ~/gva/dldt  # contains folder model-optimizer
 ```
-
+Then, setup environment using [Installation instructions](https://github.com/opencv/dldt/blob/2018/model-optimizer/README.md)  
+Then, install the following version of tensorflow:
+```sh
+pip install tensorflow==1.12.0 --upgrade
+```
 ## 5.1. Use Caffe models <a name="use-caffe-models"></a>
 ### Example 1. Convert ssd300 model
 ```sh
@@ -367,6 +371,10 @@ python3 downloader.py --name ssd300 -o ~/gva/data/models/non_ir/ssd300  # downlo
 # convert model
 cd ~/gva/dldt/model-optimizer  # was cloned on step 5.1 of current instruction
 python3 mo.py --framework caffe --input_model ~/gva/data/models/non_ir/ssd300/object_detection/common/ssd/300/caffe/models/VGGNet/VOC0712Plus/SSD_300x300_ft/VGG_VOC0712Plus_SSD_300x300_ft_iter_160000.caffemodel --input_proto ~/gva/data/models/non_ir/ssd300/object_detection/common/ssd/300/caffe/models/VGGNet/VOC0712Plus/SSD_300x300_ft/deploy.prototxt --data_type FP32 --mean_values data[104.0,117.0,123.0] --output_dir ~/gva/data/models/common/ssd300-fp32/
+
+# give handy names
+mv ~/gva/data/models/common/ssd300-fp32/VGG_VOC0712Plus_SSD_300x300_ft_iter_160000.xml ~/gva/data/models/common/ssd300-fp32/ssd300.xml
+mv ~/gva/data/models/common/ssd300-fp32/VGG_VOC0712Plus_SSD_300x300_ft_iter_160000.bin ~/gva/data/models/common/ssd300-fp32/ssd300.bin
 
 rm -rf ~/gva/data/models/non_ir/ssd300  # delete ssd300 in Caffe format
 ```
