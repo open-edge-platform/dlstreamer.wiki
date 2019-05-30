@@ -15,6 +15,7 @@
   * [gvaidentify](gvaidentify)
   * [gvametaconvert](gvametaconvert)
   * [gvawatermark](gvawatermark)
+  * [gvametapublish](gvametapublish)
 * [API reference](https://video-analytics.gitlab-pages.devtools.intel.com/gstreamer-plugins/)
 
 Getting Started Guides archive:
