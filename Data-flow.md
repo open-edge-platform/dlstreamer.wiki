@@ -5,7 +5,8 @@
 * Elements **gvametaconvert** and **gvametapublish** optionally inserted into pipeline for inference results conversion into JSON format and publishing message to bus system such as Kafka, MQTT.
 * The **appsink** element at the end of pipeline allows to pass video frame and all metadata to application for further processing
 * The **gvawatermark** element visualizes known attributes (such as bounding boxes, text labels) on top of video stream. It could be followed by video sink element (ex, **glimagesink**) for rendering to screen, or video encoder plus writing into local file or remote streaming.
-* Element **fpsdisplaysink** with the following properties `fpsdisplaysink video-sink=fakesink sync=false async-handling=true` could be used for measuring frames-per-second performance of the pipeline
+* Element **fpsdisplaysink** could be used for measuring average and current frames-per-second performance of the pipeline, with FPS visualization as overlay of another video sink element (`fpsdisplaysink video-sink=ximagesink sync=false`), or printing FPS to console without video display (`fpsdisplaysink video-sink=fakesink sync=false async-handling=true`)
+
 
 See [command-line samples](https://github.intel.com/video-analytics/gstreamer-plugins/blob/master/samples/shell) and [C++ samples](https://github.intel.com/video-analytics/gstreamer-plugins/tree/master/samples/cpp)
 for real examples of video analytics pipelines.
