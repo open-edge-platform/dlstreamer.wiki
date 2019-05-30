@@ -23,5 +23,3 @@ Getting Started Guides archive:
 
 [Contribute](contribute)
 * [Coding style](coding-style)
-
-[Yocto Image | Raspberry Pi 3](Yocto-Image-64bit-for-Raspberry-Pi-3)
