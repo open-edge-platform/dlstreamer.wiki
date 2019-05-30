@@ -1,4 +1,4 @@
-Generic full-frame inference / object detection (generates GstGVATensorMeta / GstVideoRegionOfInterestMeta)
+Generic full-frame inference (generates GstGVATensorMeta)
 
 ```
 Pad Templates:
@@ -42,9 +42,6 @@ Element Properties:
   model               : Inference model file path
                         flags: readable, writable
                         String. Default: null
-  object-class        : Object class
-                        flags: readable, writable
-                        String. Default: ""
   device              : Type of device for inference (CPU or GPU)
                         flags: readable, writable
                         String. Default: "CPU"
