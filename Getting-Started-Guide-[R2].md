@@ -360,7 +360,7 @@ git clone https://github.com/opencv/dldt.git ~/gva/dldt  # contains folder model
 ## 5.1. Use Caffe models <a name="use-caffe-models"></a>
 ### Example 1. Convert ssd300 model
 ```sh
-mkdir -r ~/gva/data/models/non_ir/ssd300  # to hold downloads
+mkdir -p ~/gva/data/models/non_ir/ssd300  # to hold downloads
 cd ~/gva/open_model_zoo/model_downloader  # was cloned on step 2.2 of current instruction
 python3 downloader.py --name ssd300 -o ~/gva/data/models/non_ir/ssd300  # download ssd300
 
@@ -374,7 +374,7 @@ This unblocks sample `samples/shell/object_detection_ssd.sh` (see [Run samples](
 
 ### Example 2. Convert mobilenet-ssd model
 ```sh
-mkdir -r ~/gva/data/models/non_ir/mobilenet-ssd  # to hold downloads
+mkdir -p ~/gva/data/models/non_ir/mobilenet-ssd  # to hold downloads
 cd ~/gva/open_model_zoo/model_downloader  # was cloned on step 2.2 of current instruction
 python3 downloader.py --name mobilenet-ssd -o ~/gva/data/models/non_ir/mobilenet-ssd  # download mobilenet-ssd
 
