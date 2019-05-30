@@ -32,7 +32,7 @@ Pads:
 Element Properties:
   name                : The name of the object
                         flags: readable, writable
-                        String. Default: "gvainference0"
+                        String. Default: "gvadetect0"
   parent              : The parent of the object
                         flags: readable, writable
                         Object of type "GstObject"
@@ -42,34 +42,25 @@ Element Properties:
   model               : Inference model file path
                         flags: readable, writable
                         String. Default: null
-  device              : Inference device plugin CPU or GPU
+  object-class        : Object class
+                        flags: readable, writable
+                        String. Default: ""
+  device              : Type of device for inference (CPU or GPU)
                         flags: readable, writable
                         String. Default: "CPU"
-  model-proc          : JSON file with description of input/output layers pre-processing/post-processing
-                        flags: readable, writable
-                        String. Default: null
   batch-size          : number frames for batching
                         flags: readable, writable
                         Unsigned Integer. Range: 1 - 1024 Default: 1 
-  threshold           : Threshold for inference
-                        flags: readable, writable
-                        Float. Range:               0 -               1 Default:             0.5 
-  resize-by-inference : OpenVINO does resizing
-                        flags: readable, writable
-                        Boolean. Default: false
   every-nth-frame     : Every Nth frame
                         flags: readable, writable
-                        Unsigned Integer. Range: 0 - 4294967295 Default: 1 
-  nireq               : Number of inference requests
+                        Unsigned Integer. Range: 1 - 4294967295 Default: 1 
+  nireq               : number of inference requests
                         flags: readable, writable
                         Unsigned Integer. Range: 1 - 64 Default: 2 
-  cpu-extension       : Inference CPU extension
+  inference-id        : Id for the inference engine to be shared between ovino plugin instances
                         flags: readable, writable
-                        String. Default: ""
-  gpu-extension       : Inference GPU extension
-                        flags: readable, writable
-                        String. Default: ""
-  inference-id        : Id for the inference engine to be shared between gvainference plugin instances
+                        String. Default: null
+  model-proc          : JSON file with description of input/output layers pre-processing/post-processing
                         flags: readable, writable
                         String. Default: null
   cpu-streams         : Use multiple inference streams/instances for better parallelization and affinity on CPU
@@ -78,5 +69,10 @@ Element Properties:
   infer-config        : Comma separated list of KEY=VALUE parameters for Inference Engine configuration
                         flags: readable, writable
                         String. Default: ""
-
+  allocator-name      : Registered allocator name to be used
+                        flags: readable, writable
+                        String. Default: null
+  threshold           : Threshold for inference
+                        flags: readable, writable
+                        Float. Range:               0 -               1 Default:             0.5 
 ```
