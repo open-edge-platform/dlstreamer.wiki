@@ -1,12 +1,4 @@
 Metadata converter - convert inference results into human readable labels or json string
-
-Available converters:
-* tensor2text
-* dump-detection
-* tensors-to-file
-* json
-* dump-tensors
-
 ```
 Pad Templates:
   SRC template: 'src'
@@ -48,10 +40,23 @@ Element Properties:
                         Boolean. Default: false
   converter           : Conversion group
                         flags: readable, writable
-                        String. Default: "json"
+                        Enum "GstGVAMetaconvertConverterType" Default: 1, "json"
+                           (0): tensor2text      - Tensor to text conversion
+                           (1): json             - Conversion to json file
+                           (2): dump-detection   - Dump detection
+                           (3): dump-classification - Dump classification
+                           (4): dump-tensors     - Dump tensors
+                           (5): tensors-to-file  - Tensors to file
+                           (6): add-fullframe-roi - Add fullframe ROI
   method              : Conversion method
                         flags: readable, writable
-                        String. Default: null
+                        Enum "GstGVAMetaconvertMethodType" Default: 0, "all"
+                           (0): all              - All conversion
+                           (1): detection        - Detection conversion
+                           (2): tensor           - Tensor conversion
+                           (3): max              - Max conversion
+                           (4): index            - Index conversion
+                           (5): compound         - Compound conversion
   model               : Select/filter tensor to be converted by model name
                         flags: readable, writable
                         String. Default: null
