@@ -413,3 +413,4 @@ python3 mo.py --framework tf --input_model ~/gva/data/models/non_ir/yolov3/froze
 
 rm -rf ~/gva/data/models/non_ir/yolov3  # delete yolov3 in TensorFlow format
 ```
+This unblocks sample `samples/cpp/object_detection_demo_yolov3_async` (see [Run samples](#run-samples) for details on how to run samples)
