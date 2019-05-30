@@ -413,19 +413,3 @@ python3 mo.py --framework tf --input_model ~/gva/data/models/non_ir/yolov3/froze
 
 rm -rf ~/gva/data/models/non_ir/yolov3  # delete yolov3 in TensorFlow format
 ```
-If there is a problem like this:
-```sh
-    ...
-    ...
-    ...
-    [ ERROR ]  List of operations that cannot be converted to IE IR:
-    [ ERROR ]      LeakyRelu (72)
-    [ ERROR ]          detector/darknet-53/Conv/LeakyRelu
-    ...
-    ...
-    ...
-```
-Install the following version of tensorflow:
-```sh
-    pip install tensorflow==1.12.0 --upgrade
-```
