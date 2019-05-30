@@ -74,6 +74,7 @@ The following table summarizes the input and output of various elements
 | gvainference | Generic inference| GstBuffer | INPUT + GvaTensorMeta |
 | gvadetect| Object detection| GstBuffer| INPUT + GstVideoRegionOfInterestMeta|
 | gvaclassify| Object classification| GstBuffer + GstVideoRegionOfInterestMeta | INPUT + extended GstVideoRegionOfInterestMeta |
+| gvaidentify| Object identification| GstBuffer + GstVideoRegionOfInterestMeta | INPUT + extended GstVideoRegionOfInterestMeta |
 | gvametaconvert| Metadata conversion | GstBuffer + GstVideoRegionOfInterestMeta | INPUT + GstGVAJSONMeta|
-| gvawatermark| Overlay| GstBuffer + GstVideoRegionOfInterestMeta | - |
+| gvawatermark| Overlay| GstBuffer + GstVideoRegionOfInterestMeta | GstBuffer with modified image |
 
