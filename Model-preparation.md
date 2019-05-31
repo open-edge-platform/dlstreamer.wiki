@@ -28,4 +28,4 @@ The following diagram illustrates overall workflow
 
 ![gst_va_developer_flow](uploads/a444847895bd4855571cc951974fb53d/gst_va_developer_flow.png)
 
-All samples and examples in this repository rely exclusively on models from [Intel Model Zoo](https://github.com/opencv/open_model_zoo) installed by OpenVINO distribution package, plus .json files provided in this repository, so don't require any preparation steps.
+All samples and examples in this repository rely exclusively on models from [Intel Model Zoo](https://github.com/opencv/open_model_zoo), plus .json files provided in this repository, so don't require any preparation steps.

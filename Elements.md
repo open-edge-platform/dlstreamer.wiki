@@ -2,5 +2,7 @@ Click to the following links for list and description of element properties, in 
 * [gvainference](gvainference)
 * [gvadetect](gvadetect)
 * [gvaclassify](gvaclassify)
+* [gvaidentify](gvaidentify)
 * [gvametaconvert](gvametaconvert)
+* [gvametapublish](gvametapublish)
 * [gvawatermark](gvawatermark)

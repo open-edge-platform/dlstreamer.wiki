@@ -45,7 +45,7 @@ Element Properties:
   object-class        : Object class
                         flags: readable, writable
                         String. Default: ""
-  device              : Inference device plugin CPU or GPU
+  device              : Type of device for inference (CPU or GPU)
                         flags: readable, writable
                         String. Default: "CPU"
   batch-size          : number frames for batching
@@ -57,12 +57,6 @@ Element Properties:
   nireq               : number of inference requests
                         flags: readable, writable
                         Unsigned Integer. Range: 1 - 64 Default: 2 
-  cpu-extension       : Inference CPU extension
-                        flags: readable, writable
-                        String. Default: ""
-  gpu-extension       : Inference GPU extension
-                        flags: readable, writable
-                        String. Default: ""
   inference-id        : Id for the inference engine to be shared between ovino plugin instances
                         flags: readable, writable
                         String. Default: null
@@ -72,4 +66,10 @@ Element Properties:
   cpu-streams         : Use multiple inference streams/instances for better parallelization and affinity on CPU
                         flags: readable, writable
                         String. Default: ""
+  infer-config        : Comma separated list of KEY=VALUE parameters for Inference Engine configuration
+                        flags: readable, writable
+                        String. Default: ""
+  allocator-name      : Registered allocator name to be used
+                        flags: readable, writable
+                        String. Default: null
 ```

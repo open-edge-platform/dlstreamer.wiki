@@ -1,6 +1,5 @@
 Inference plugins utilize [standard GStreamer metadata **GstVideoRegionOfInterestMeta**](https://github.com/GStreamer/gst-plugins-base/blob/master/gst-libs/gst/video/gstvideometa.h#L275) for object detection, classification and recognition use cases (elements **gvadetect, gvaclassify, gvaidentify**), and define two custom metadata types
-
-* [**GstGVATensorMeta**](../blob/master/gst-libs/gst/videoanalytics/gva_tensor_meta.h) for output of **gvainference** element performing generic inference on any model with image-compatible input layer and any format of output layer(s)
+* [**GstGVATensorMeta**](https://github.com/opencv/gst-video-analytics/tree/master/gst-libs/gst/videoanalytics/gva_tensor_meta.h) for output of **gvainference** element performing generic inference on any model with image-compatible input layer and any format of output layer(s)
 * **GstGVAJSONMeta** for output of **gvametaconvert** element performing **GstVideoRegionOfInterestMeta** conversion into JSON format
 
 The **gvadetect** element supports only object detection models and checks model output layer to have known format convertable into bounding boxes list. The gvadetect element creates and attaches to output GstBuffer as many instances of GstVideoRegionOfInterestMeta as objects detected on the frame. The object bounding-box position and object label stored directly in GstVideoRegionOfInterestMeta fields 'x','y','w','h','roi_type', while additional detection information such as confidence (in range [0,1]), model name and output layer name stored as GstStructure object and added into 'GList *params' list of the same GstVideoRegionOfInterestMeta.
@@ -75,6 +74,8 @@ The following table summarizes the input and output of various elements
 | gvainference | Generic inference| GstBuffer | INPUT + GvaTensorMeta |
 | gvadetect| Object detection| GstBuffer| INPUT + GstVideoRegionOfInterestMeta|
 | gvaclassify| Object classification| GstBuffer + GstVideoRegionOfInterestMeta | INPUT + extended GstVideoRegionOfInterestMeta |
+| gvaidentify| Object identification| GstBuffer + GstVideoRegionOfInterestMeta | INPUT + extended GstVideoRegionOfInterestMeta |
 | gvametaconvert| Metadata conversion | GstBuffer + GstVideoRegionOfInterestMeta | INPUT + GstGVAJSONMeta|
-| gvawatermark| Overlay| GstBuffer + GstVideoRegionOfInterestMeta | - |
+| gvametapublish| Metadata publishing to Kafka or MQTT | GstBuffer + GstGVAJSONMeta| INPUT |
+| gvawatermark| Overlay| GstBuffer + GstVideoRegionOfInterestMeta | GstBuffer with modified image |
 

@@ -1,6 +1,12 @@
-[GStreamer Video Analytics Plugins](Home)
+[Getting Started Guide [R1.2]](Getting-Started-Guide-%5BR1.2%5D)
+1. [Introduction](Getting-Started-Guide-%5BR1.2%5D#introduction)  
+2. [Acquire data and sources](Getting-Started-Guide-%5BR1.2%5D#acquire-data-and-sources)  
+3. [Install Gstreamer Video Analytics plugin](Getting-Started-Guide-%5BR1.2%5D#install-gstreamer-video-analytics-plugin)  
+4. [Run samples](Getting-Started-Guide-%5BR1.2%5D#run-samples)  
+5. [Advanced usage](Getting-Started-Guide-%5BR1.2%5D#advanced-usage)  
+
+[GStreamer Video Analytics Plugin](https://github.com/opencv/gst-video-analytics/blob/master/README.md)
 * [Data Flow](Data-flow)
-* [Model Preparation](Model-preparation)
 * [Meta Data](Metadata)
 * [Gst Elements](Elements)
   * [gvainference](gvainference)
@@ -9,12 +15,11 @@
   * [gvaidentify](gvaidentify)
   * [gvametaconvert](gvametaconvert)
   * [gvawatermark](gvawatermark)
+  * [gvametapublish](gvametapublish)
 
-[Build and Run](Build-and-Run)
-* [Docker Container](Acquire-docker-image-and-run-docker-container)
-  * [Build From Sources](Build-docker-image-from-sources-and-run-docker-container)
-    * [Run container manually](Docker-Run)
-    * [Run container using script](Docker-Run-Script)
-* [Physical Machine](Build-on-host-machine)
-  * [Ubuntu 18.04, GStreamer pre built, software & hardware decode](Build-dependencies-Ubuntu-18.04,-Gstreamer-pre-built,-software-and-hardware-decode)
+Getting Started Guides archive:
+1. [Getting Started Guide [R1]](Build-and-Run)
 
+
+[Contribute](contribute)
+* [Coding style](coding-style)
