@@ -266,7 +266,9 @@ source /opt/intel/openvino/bin/setupvars.sh
    To install these dependencies you should use script `install_dependencies.sh`:
    ```sh
    cd ~/gva/gstreamer-plugins/scripts  # was cloned on step 2.1 of current instruction
+   git checkout 4d85f9d6f3628ea616fca78173a22fc5c4c4e39c  # enable particular Media SDK version
    ./install_dependencies.sh
+   git checkout -  # back on the branch
    ```
 
 * Check VA-API:  
