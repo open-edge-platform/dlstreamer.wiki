@@ -328,7 +328,7 @@ Let's jump to repo folder:
 ```sh
 cd ~/gva/gstreamer-plugins  # was cloned on step 2.1 of current instruction
 ```
-Full list of shell samples with descriptions can be found [here](https://github.intel.com/video-analytics/gstreamer-plugins/blob/master/samples/shell/Readme.md). This instruction is quite extensive, so if you just want a  quick and easy dive-in, you do following:
+Full list of shell samples with descriptions can be found [here](https://gitlab.devtools.intel.com/video-analytics/gstreamer-plugins/blob/master/samples/shell/README.md). This instruction is quite extensive, so if you just want a  quick and easy dive-in, you do following:
 ```sh
 ./samples/shell/face_detection_and_classification.sh
 ```
