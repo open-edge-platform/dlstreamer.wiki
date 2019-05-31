@@ -36,7 +36,7 @@ Section 5 <b>[Advanced usage](#advanced-usage)</b> provides more information on 
 We will start with <b>[Acquire data and sources](#acquire-data-and-sources)</b>.
 
 # 2. Acquire data and sources <a name="acquire-data-and-sources"></a>
-First, let's create a folders in your home directory to put all necessary data in.
+Please create a folders in home directory to put all necessary data in.
 ```sh
 mkdir ~/gva
 mkdir ~/gva/data
@@ -55,7 +55,7 @@ git submodule init
 git submodule update
 ```
 ## 2.2. Download models in IR format <a name="download-models"></a>
-Models in IR format can be downloaded using [Open Model Zoo](https://github.com/opencv/open_model_zoo) (OMZ) Model Downloader tool. Model Downloader has many options to manage available models, but we will focus on downloading a concise set of models which are used by samples that we will run in the end.
+Models in IR format can be downloaded using [Open Model Zoo](https://github.com/opencv/open_model_zoo) (OMZ) Model Downloader tool. Please use following commands to downlad a set of models used by samples in section 4.
 ```sh
 # Download OMZ to have Model Downloader
 git clone https://github.com/opencv/open_model_zoo.git ~/gva/open_model_zoo
@@ -64,22 +64,15 @@ git clone https://github.com/opencv/open_model_zoo.git ~/gva/open_model_zoo
 cd ~/gva/open_model_zoo/model_downloader
 python3 downloader.py --list ~/gva/gstreamer-plugins/samples/model_downloader_configs/intel_models_for_samples.LST -o ~/gva/data/models/intel
 ```
-The above commands will download several models in IR format which are ready to be used with GVA elements and which are required for samples to run. 
-
 ## 2.3. Prepare video files <a name="prepare-video-files"></a>
-GVA plugin is not distributed with any video files. For internal use we employ `video-examples` repository. You can clone it:
-```sh
-git clone https://gitlab.devtools.intel.com/video-analytics/video-examples.git ~/gva/data/video
-```
-For external use we suggest to find video files by yourself. Any videos with cars, pedestrians, humans, human faces will fit perfectly fine. Make sure videos are in h264 or mp4 format. Just place it to where we agreed:
+GVA plugin doesn't include any video files because of license limit, please find and download from public website, for example, [Pexels](https://www.pexels.com/videos). Any video with cars, pedestrians, humans, human faces can be used. Please make sure videos are in h264. Please refer to following commands to copy downloaded video files to `~/gva/data/video` directory:
 ```sh
 # uncomment below and use with appropriate videos path
 # cp <path/to/your/videos/folder>/* ~/gva/data/video
 ```
-After you have h264/mp4 video files in `~/gva/data/video` folder we can go further - to <b>[Install Gstreamer Video Analytics plugin](#install-gstreamer-video-analytics-plugin)</b>
 
 # 3. Install Gstreamer Video Analytics plugin <a name="install-gstreamer-video-analytics-plugin"></a>
-In this section you will install GVA plugin on your system. There are two distinct separate ways of doing it:
+There are two distinct separate ways to install GVA plugin:
 * Via docker container: All installation will happen in a docker image that is sandboxed on top of your host. This way is simpler for you, and your system will remain in its current state after installation, but you'll be able to use GVA plugin only inside docker container. If you prefer this option, continue with <b>[Install in docker container](#install-in-docker-container)</b>
 * Directly on host: All dependencies and GVA plugin will be installed directly on your host. This may be more familiar to you, but you will have to make changes to your system, plus installation path will take more time. If you prefer this option, continue with <b>[Install on host machine](#install-on-host-machine)</b>
 
