@@ -72,17 +72,16 @@ GVA plugin doesn't include any video files because of license limit, please find
 ```
 # 3. Install Gstreamer Video Analytics plugin <a name="install-gstreamer-video-analytics-plugin"></a>
 There are two distinct separate ways to install GVA plugin:
-* On docker container: Installation will be run in a docker image of host. This way is simple and host environment will be kept; you will use GVA plugin in docker container. If you prefer this option, continue with <b>[Install in docker container](#install-in-docker-container)</b>
-* Directly on host: All dependent components and GVA plugin will be installed directly on your host. This will make changes to host system and time consuming for manual installation process. If you prefer this option, continue with <b>[Install on host machine](#install-on-host-machine)</b>
+* On docker container: Installation will be run in a docker image of host. This way is simple and host environment will be kept; you will use GVA plugin in docker container. Go to <b>[Install in docker container](#install-in-docker-container)</b> for this option.
+* Directly on host: All dependent components and GVA plugin will be installed directly on your host. This will change host system and manual installation process consumes more time. Go to <b>[Install on host machine](#install-on-host-machine)</b> for this option.
 
 ## 3.1. Install in docker container <a name="install-in-docker-container"></a>
-### Prerequisites
-* Install [Docker CE](https://docs.docker.com/install/)
+### 3.1.1 Install [Docker CE](https://docs.docker.com/install/)
 
-### Installlation
-To have GVA plugin installed in docker container, you need to acquire docker image that you will run. There are two ways to do that:
-* Build from source: You will run `docker build` command using provided Dockerfile. It will take awhile to complete and after that you'll have a docker image that includes GVA plugin and dependencies. If you prefer this option, continue with <b>[Build docker image from sources](#build-docker-image-from-sources)</b>
-* Download pre-built image from docker registry: You will run `docker pull` command to download docker image which was already built for you. If you prefer this option, continue with <b>[Download pre-built docker image](#download-pre-built-docker-image)</b>
+### 3.1.2 Acquire docker image
+There are two ways to do that:
+* Build from source: Run `docker build` command using Dockerfile. It will take about 30 minutes to complete all steps. Go to <b>[Build docker image from sources](#build-docker-image-from-sources)</b> for this option.
+* Download pre-built image from docker registry: Run `docker pull` command to download pre-built docker image. Go to <b>[Download pre-built docker image](#download-pre-built-docker-image)</b> for this option.
 
 ### 3.1.1. Build docker image from sources <a name="build-docker-image-from-sources"></a>
 ```sh
