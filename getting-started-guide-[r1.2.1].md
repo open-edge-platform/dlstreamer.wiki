@@ -65,7 +65,7 @@ cd ~/gva/open_model_zoo/model_downloader
 python3 downloader.py --list ~/gva/gstreamer-plugins/samples/model_downloader_configs/intel_models_for_samples.LST -o ~/gva/data/models/intel
 ```
 ## 2.3. Prepare video files <a name="prepare-video-files"></a>
-GVA plugin doesn't include any video files because of license limit, please find and download from public website, for example, [Pexels](https://www.pexels.com/videos). Any video with cars, pedestrians, humans, human faces can be used. Please make sure videos are in h264. Please refer to following commands to copy downloaded video files to `~/gva/data/video` directory:
+GVA plugin doesn't include any video files because of license limit, please find and download from stock video site, for example, [Pexels](https://www.pexels.com/videos). Any video with cars, pedestrians, humans, human faces can be used. Please make sure videos are in h264. Please refer to following commands to copy downloaded video files to `~/gva/data/video` directory:
 ```sh
 # uncomment below and use with appropriate videos path
 # cp <path/to/your/videos/folder>/* ~/gva/data/video
