@@ -336,7 +336,7 @@ Besides shell samples, there are C++ samples. For example:
 ```sh
 ./samples/cpp/face_attributes/build_and_run.sh
 ```
-<b>Note:</b> Before running samples make sure you have sourced OpenVINO environment variables (if you chose to build and run in docker, it will be already sourced when the container starts):
+<b>Note:</b> Before running samples make sure you have sourced OpenVINO environment variables (if you're in docker container, it will be already sourced when the container starts):
 ```sh
 source /opt/intel/computer_vision_sdk/bin/setupvars.sh
 ```
