@@ -1,4 +1,4 @@
-[Getting Started Guide [R1.2]](Getting-Started-Guide-%5Bdevelop%5D)
+[Getting Started Guide [develop]](Getting-Started-Guide-%5Bdevelop%5D)
 1. [Introduction](Getting-Started-Guide-%5Bdevelop%5D#introduction)  
 2. [Acquire data and sources](Getting-Started-Guide-%5Bdevelop%5D#acquire-data-and-sources)  
 3. [Install Gstreamer Video Analytics plugin](Getting-Started-Guide-%5Bdevelop%5D#install-gstreamer-video-analytics-plugin)  
