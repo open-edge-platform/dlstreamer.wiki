@@ -70,11 +70,10 @@ GVA plugin doesn't include any video files because of license limit, please find
 # uncomment below and use with appropriate videos path
 # cp <path/to/your/videos/folder>/* ~/gva/data/video
 ```
-
 # 3. Install Gstreamer Video Analytics plugin <a name="install-gstreamer-video-analytics-plugin"></a>
 There are two distinct separate ways to install GVA plugin:
-* Via docker container: All installation will happen in a docker image that is sandboxed on top of your host. This way is simpler for you, and your system will remain in its current state after installation, but you'll be able to use GVA plugin only inside docker container. If you prefer this option, continue with <b>[Install in docker container](#install-in-docker-container)</b>
-* Directly on host: All dependencies and GVA plugin will be installed directly on your host. This may be more familiar to you, but you will have to make changes to your system, plus installation path will take more time. If you prefer this option, continue with <b>[Install on host machine](#install-on-host-machine)</b>
+* On docker container: Installation will be run in a docker image of host. This way is simple and host environment will be kept; you will use GVA plugin in docker container. If you prefer this option, continue with <b>[Install in docker container](#install-in-docker-container)</b>
+* Directly on host: All dependent components and GVA plugin will be installed directly on your host. This will make changes to host system and time consuming for manual installation process. If you prefer this option, continue with <b>[Install on host machine](#install-on-host-machine)</b>
 
 ## 3.1. Install in docker container <a name="install-in-docker-container"></a>
 ### Prerequisites
