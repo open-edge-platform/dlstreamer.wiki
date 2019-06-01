@@ -68,12 +68,12 @@ python3 downloader.py --list ~/gva/gstreamer-plugins/samples/model_downloader_co
 GVA plugin doesn't include any video files because of license limit, please find and download from stock video site, for example, [Pexels](https://www.pexels.com/videos). Any video with cars, pedestrians, humans, human faces can be used. Please make sure videos are in h264. Please refer to following commands to copy downloaded video files to `~/gva/data/video` directory:
 ```sh
 # uncomment below and use with appropriate videos path
-# cp <path/to/your/videos/folder>/* ~/gva/data/video
+# cp <path/to/download/videos/folder>/* ~/gva/data/video
 ```
 # 3. Install Gstreamer Video Analytics plugin <a name="install-gstreamer-video-analytics-plugin"></a>
 There are two distinct separate ways to install GVA plugin:
-* On docker container: Installation will be run in a docker image of host. This way is simple and host environment will be kept; you will use GVA plugin in docker container. Go to <b>[Install in docker container](#install-in-docker-container)</b> for this option.
-* Directly on host: All dependent components and GVA plugin will be installed directly on your host. This will change host system and manual installation process consumes more time. Go to <b>[Install on host machine](#install-on-host-machine)</b> for this option.
+* On docker container: Installation will be run in a docker image of host. This way is simple and host environment will be kept; GVA plugin will be used in docker container. Go to <b>[Install in docker container](#install-in-docker-container)</b> for this option.
+* Directly on host: All dependent components and GVA plugin will be installed directly on host. This will change host system and manual installation process consumes more time. Go to <b>[Install on host machine](#install-on-host-machine)</b> for this option.
 
 ## 3.1. Install in docker container <a name="install-in-docker-container"></a>
 ### 3.1.1 Install [Docker CE](https://docs.docker.com/install/)
@@ -83,40 +83,42 @@ There are two ways to do that:
 * Build from source: Run `docker build` command using Dockerfile. It will take about 30 minutes to complete all steps. Go to <b>[Build docker image from sources](#build-docker-image-from-sources)</b> for this option.
 * Download pre-built image from docker registry: Run `docker pull` command to download pre-built docker image. Go to <b>[Download pre-built docker image](#download-pre-built-docker-image)</b> for this option.
 
-### 3.1.1. Build docker image from sources <a name="build-docker-image-from-sources"></a>
+### 3.1.3. Build docker image from sources <a name="build-docker-image-from-sources"></a>
 ```sh
 cd ~/gva/gstreamer-plugins/docker  # was cloned on step 2.1 of current instruction
 ./build_docker_image.sh
 ```
-You can go and take a cup of coffee while it is being built. Above command will build docker image named `gstreamer-plugins:latest`.  
-When build is completed, continue with <b>[Run docker container](#run-docker-container)</b>
+The build process runs automatically and takes quite a while to complete, it will build docker image named `gstreamer-plugins:latest`.  
+When completed, jump to <b>[Run docker container](#run-docker-container)</b>
 
-### 3.1.2. Download pre-built docker image <a name="download-pre-built-docker-image"></a>
-To download pre-built image you must have docker registry available: https://nnlsdpdocker-repo.inn.intel.com. Let's check it:
+### 3.1.4. Download pre-built docker image <a name="download-pre-built-docker-image"></a>
+To download pre-built image, please have docker registry available: https://nnlsdpdocker-repo.inn.intel.com. Here is the way to validate it:
 ```sh
 docker login nnlsdpdocker-repo.inn.intel.com  # use your IDSID to login
 docker pull nnlsdpdocker-repo.inn.intel.com/va/gstreamer-plugins:latest
 docker tag nnlsdpdocker-repo.inn.intel.com/va/gstreamer-plugins:latest gstreamer-plugins:latest
 ```
-If you observe this error during the execution of above:
+If this error happens:
 ```sh
 Error response from daemon: Get https://nnlsdpdocker-repo.inn.intel.com/v2/: x509: certificate signed by unknown authority
 ```
-Then follow [this steps](https://gitlab.devtools.intel.com/video-analytics/gstreamer-plugins/wikis/Secure-docker-registry) and try again. If it doesn't help, please continue with another way of installing: <b>[Build docker image from sources](#build-docker-image-from-sources)</b>.  
-If you've downloaded pre-built image successfully, continue with <b>[Run docker container](#run-docker-container)</b>
+Then follow [this steps](https://gitlab.devtools.intel.com/video-analytics/gstreamer-plugins/wikis/Secure-docker-registry) and try again. If it doesn't help, please try other installing alternatives: <b>[Build docker image from sources](#build-docker-image-from-sources)</b>.  
+If downloaded pre-built image successfully, go to <b>[Run docker container](#validate-docker-image)</b>
 
-### 3.1.3. Run docker container <a name="run-docker-container"></a>
-If you completed steps above successfully, you should have docker image named `gstreamer-plugins:latest`. Let's check it:
+### 3.1.5. Validate the docker image. <a name="validate-docker-image"></a>
+
+Validate docker image named `gstreamer-plugins:latest` with following command:
 ```sh
 docker images | grep gstreamer-plugins | grep latest
 ```
-Command above should return you a line with image `gstreamer-plugins:latest` description. If image is absent in your output, please take a step back to [Install in docker container](#install-in-docker-container).  
-After you confirmed that docker image exists, you can run it. As you remember, in step 2 we prepared data like models and videos for running samples. It's time to use it. For files to be available inside docker container, you can mount them from host filesystem. Also, samples must know where you put (mounted) these files, so a few environment variables must be set. We provide you with 2 ways of performing this simple enough:
-* With plain `docker run` command. If you prefer this option, continue with <b>[Run docker container with command](#run-docker-container-with-command)</b>
-* With handy shell script that hides `docker run` arguments. If you prefer this option, continue with <b>[Run docker container with script](#run-docker-container-with-script)</b>
+If the output message has a line with image `gstreamer-plugins:latest` description, the installation succeed. If the output message shows absent, please take a step back to [Install in docker container](#install-in-docker-container).  
+### 3.1.6 Run docker container <a name="run-docker-container"></a>
+After validation, the docker image is ready to run. This requires the data prepared in section 2. First, the file directory must be mounted from host. Secondly, samples must know the mount point, so a few environment variables must be set. Please choose one of the option below:
+* <b>[Run docker container with command](#run-docker-container-with-command)</b>
+* <b>[Run docker container with script](#run-docker-container-with-script)</b>
 
 #### Run docker container with command <a name="run-docker-container-with-command"></a>
-Some GVA plugin samples use display, so access to X server is needed. To allow connection to the host's system X server from docker container - issue following command:
+Some GVA plugin samples use display, please use following command to connection the host's system X server from docker container:
 ```sh
 xhost local:root
 ```
