@@ -164,14 +164,14 @@ docker run -it --privileged --net=host \
 \
 gstreamer-plugins:latest
 ```
-If you're wondering of some of the options in this `docker run` command, here they are:
-* Option `--privileged` is required for docker container to access host system's GPU
-* Option `--net=host` provides host network access to container. It is needed for correct interaction with X server
-* Files `~/.Xauthority` and `/tmp/.X11-unix` mapped to the container are needed to ensure smooth authentication with X server
-* `-v` instances are needed to map host system directories inside docker container
-* `-e` instances set docker container environment variables. Samples need them some of them set correctly to operate. Proxy variables are needed if you want to have Internet access inside container and you're behind proxy.
+Here are the meaning of some options in the command:
+* Option `--privileged` is required to access host system's GPU
+* Option `--net=host` provides access to host network, this is required for correct interaction with X server
+* Files `~/.Xauthority` and `/tmp/.X11-unix` are required by authentication with X server
+* `-v` maps host system directories to docker container
+* `-e` sets docker container environment variables. These variables are used to run samples. Proxy variables are needed if host is behind firewall.
 
-After you ran `docker run`, you should find yourself inside the container with GVA plugin installed. It means that time has come to <b>[Run samples](#run-samples)</b>
+The docker image has GVA plugin installed, after you ran `docker run`, the environment is in docker image, go to <b>[Run samples](#run-samples)</b> to run samples.
 #### Run docker container with script <a name="run-docker-container-with-script"></a>
 Let's navigate to the folder containing scipt `run_docker_container.sh` and use it:
 ```sh
