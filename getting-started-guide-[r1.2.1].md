@@ -173,7 +173,7 @@ Here are the meaning of some options in the command:
 
 The docker image has GVA plugin installed, after you ran `docker run`, the environment is in docker image, go to <b>[Run samples](#run-samples)</b> to run samples.
 #### Run docker container with script <a name="run-docker-container-with-script"></a>
-Let's navigate to the folder containing scipt `run_docker_container.sh` and use it:
+Different from downloading pre-build GVA plugin binary in previous section, this section uses script `run_docker_container.sh` to build it. Here are commands to run the script:
 ```sh
 cd ~/gva/gstreamer-plugins/docker  # was cloned on step 2.1 of current instruction
 ./run_docker_container.sh -h  # call help
@@ -183,13 +183,13 @@ Example of output:
 usage: sudo ./run_docker_container.sh [--video-examples-path=<path>]
 [--intel-models-path=<path>] [--models-path=<path>] [--image-name=<name>]
 ```
-If you followed prevoius instructions, here is a multi-liner that you can copy and paste:
+Here are the commands to run the building process:
 ```sh
 cd ~/gva/gstreamer-plugins/docker  # essential
 export DATA_PATH=~/gva/data  # essential
 sudo ./run_docker_container.sh --video-examples-path=$DATA_PATH/video --intel-models-path=$DATA_PATH/models/intel --models-path=$DATA_PATH/models/common --image-name=gstreamer-plugins:latest
 ```
-After you ran `run_docker_container.sh`, you should find yourself inside the container with GVA plugin installed. It means that time has come to <b>[Run samples](#run-samples)</b>
+After completing these commands, the GVA plugin is built successfully, go to <b>[Run samples](#run-samples)</b> to run samples.
 
 ## 3.2. Install on host machine <a name="install-on-host-machine"></a>
 ### Prerequisites
