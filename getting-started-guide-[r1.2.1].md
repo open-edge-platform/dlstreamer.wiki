@@ -243,11 +243,11 @@ sudo -E ./install_NEO_OCL_driver.sh
 If it's not 0, the OpenCL driver is installed. To reinstall it, run the above script. If there is an error of Debian packages during the script, try to remove other commands except the command to install package intel-opencl_18.28.11080_amd64.deb and then rerun the script. 
 Reboot after OpenCL driver installed successfully.
 
-After reboot run:
+After reboot run clinfo again:
 ```sh
 clinfo
 ```
-It must have a solid output. If it's not - something went wrong and you've got to find another way to install OpenCL
+The output message should include "Number of platforms: x" where "x" is a non-zero integer. If it's not, please submit an issue for support.
 
 #### Setup OpenVINO environment variables into current shell:
 ```sh
@@ -255,8 +255,7 @@ source /opt/intel/openvino/bin/setupvars.sh
 ```
 
 #### Install Media Driver, GStreamer, GStramer VA-API from PPA
-* Install dependencies:  
-   To install these dependencies you should use script `install_dependencies.sh`:
+* To install the dependencies, run script `install_dependencies.sh`:
    ```sh
    cd ~/gva/gstreamer-plugins/scripts  # was cloned on step 2.1 of current instruction
    git checkout 4d85f9d6f3628ea616fca78173a22fc5c4c4e39c  # enable particular Media SDK version
@@ -276,14 +275,14 @@ source /opt/intel/openvino/bin/setupvars.sh
    ```
    Now `vainfo` should have clear output
 
-### Install message brokers [OPTIONAL]
-Installation of message brokers will enable capability of `gvametapublish` element to publish inference results to Kafka or MQTT. Note that `gvametapublish` element will be able to publish inference results to file even if you skip this step.  
+### Install Message Brokers [OPTIONAL]
+Message Broker adds extra capability to `gvametapublish`. By default, `gvametapublish` can publish inference results to a file; but installation of message brokers will enable it to publish inference results to Kafka or MQTT. Run following script to install:  
 ```sh
 cd ~/gva/gstreamer-plugins/scripts/  # was cloned on step 2.1 of current instruction
 ./install_metapublish_dependencies.sh
 ```
 ### Build GVA plugin
-At this point, when all dependencies are installed, you can finally build GVA plugin
+Now all preparation is ready, build the GVA plugin with following commands:
 ```sh
 source /opt/intel/openvino/bin/setupvars.sh
 
