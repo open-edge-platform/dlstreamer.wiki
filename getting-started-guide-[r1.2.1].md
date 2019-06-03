@@ -346,7 +346,7 @@ git clone https://github.com/opencv/dldt.git ~/gva/dldt  # contains folder model
 pip install tensorflow==1.12.0 --upgrade
 ```
 ## 5.1. Use Caffe models <a name="use-caffe-models"></a>
-### Run Object Detection sample with SSD300
+### Run object detection with SSD300 model
 ```sh
 mkdir -p ~/gva/data/models/non_ir/ssd300  # to hold downloads
 cd ~/gva/open_model_zoo/model_downloader  # was cloned on step 2.2 of current instruction
@@ -367,7 +367,7 @@ cd ~/gva/gstreamer-plugins
 source /opt/intel/computer_vision_sdk/bin/setupvars.sh
 ./samples/shell/object_detection_ssd.sh
 ```
-### Example 2. Convert mobilenet-ssd model
+### Run object detection with Mobilenet-SSD model
 ```sh
 mkdir -p ~/gva/data/models/non_ir/mobilenet-ssd  # to hold downloads
 cd ~/gva/open_model_zoo/model_downloader  # was cloned on step 2.2 of current instruction
@@ -378,12 +378,15 @@ cd ~/gva/dldt/model-optimizer  # was cloned on step 5.1 of current instruction
 python3 mo.py --framework caffe --input_model ~/gva/data/models/non_ir/mobilenet-ssd/object_detection/common/mobilenet-ssd/caffe/mobilenet-ssd.caffemodel --input_proto ~/gva/data/models/non_ir/mobilenet-ssd/object_detection/common/mobilenet-ssd/caffe/mobilenet-ssd.prototxt --data_type FP32 --mean_values data[127.5,127.5,127.5] --scale_values data[127.50223128904757] --output_dir ~/gva/data/models/common/mobilenet-ssd-fp32/
 
 rm -rf ~/gva/data/models/non_ir/mobilenet-ssd  # delete mobilenet-ssd in Caffe format
-```
-This unblocks sample `samples/shell/object_detection_and_transcode.sh` (see [Run samples](#run-samples) for details on how to run samples)
 
+# Run object detection sample
+cd ~/gva/gstreamer-plugins
+source /opt/intel/computer_vision_sdk/bin/setupvars.sh
+./samples/shell/object_detection_and_transcode.sh
+```
 ## 5.2. Use TensorFlow models <a name="use-tensorflow-models"></a>
-### Example 1. Convert yolov3 model
-You can find more detailed instructions [here](https://docs.openvinotoolkit.org/2019_R1/_docs_MO_DG_prepare_model_convert_model_tf_specific_Convert_YOLO_From_Tensorflow.html), but here is the fast way:
+### Run object detection with Yolo V3 model
+The original instruction is [here](https://docs.openvinotoolkit.org/2019_R1/_docs_MO_DG_prepare_model_convert_model_tf_specific_Convert_YOLO_From_Tensorflow.html), and here is the quick way:
 ```sh
 git clone https://github.com/mystic123/tensorflow-yolo-v3.git ~/gva/data/models/non_ir/yolov3  # download yolov3
 cd ~/gva/data/models/non_ir/yolov3
@@ -399,5 +402,9 @@ cd ~/gva/dldt/model-optimizer  # was cloned on step 5.1 of current instruction
 python3 mo.py --framework tf --input_model ~/gva/data/models/non_ir/yolov3/frozen_darknet_yolov3_model.pb --tensorflow_use_custom_operations_config ~/gstreamer-plugins/samples/model_optimizer_configs/yolo_v3.json --input_shape [1,416,416,3] --data_type=FP32 -o ~/gva/data/models/common/yolov3-fp32
 
 rm -rf ~/gva/data/models/non_ir/yolov3  # delete yolov3 in TensorFlow format
+
+# Run object detection sample
+cd ~/gva/gstreamer-plugins
+source /opt/intel/computer_vision_sdk/bin/setupvars.sh
+./samples/cpp/object_detection_demo_yolov3_async
 ```
-This unblocks sample `samples/cpp/object_detection_demo_yolov3_async` (see [Run samples](#run-samples) for details on how to run samples)
