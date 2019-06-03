@@ -143,7 +143,7 @@ docker run -it --privileged --net=host \
 \
 gstreamer-plugins:latest
 ```
-If you followed prevoius instructions, here is a multi-liner that you can copy and paste:
+Here is the full commands for copy and paste:
 ```sh
 docker run -it --privileged --net=host \
 \
@@ -171,7 +171,7 @@ Here are the meaning of some options in the command:
 * `-v` maps host system directories to docker container
 * `-e` sets docker container environment variables. These variables are used to run samples. Proxy variables are needed if host is behind firewall.
 
-The docker image has GVA plugin installed, after you ran `docker run`, the environment is in docker image, go to <b>[Run samples](#run-samples)</b> to run samples.
+The docker image has GVA plugin installed, after command `docker run`, the environment is in docker image, go to <b>[Run samples](#run-samples)</b> to run samples.
 #### Run docker container with script <a name="run-docker-container-with-script"></a>
 Different from downloading pre-build GVA plugin binary in previous section, this section uses script `run_docker_container.sh` to build it. Here are commands to run the script:
 ```sh
@@ -196,7 +196,7 @@ After completing these commands, the GVA plugin is built successfully, go to <b>
 * Ubuntu 18.04
 
 ### Build dependencies
-Please install some of the basic packages that may be already pre-installed on your Ubuntu distribution:
+Please install following basic system packages:
 ```sh
 sudo apt update && sudo apt install -y --no-install-recommends \
        wget \
@@ -303,7 +303,7 @@ The manual installation on host machine may face issue related to environment; i
 
 # 4. Run samples <a name="run-samples"></a>
 ## GVA plugin installation check
-Check the environment readiness before you run samples:
+Check the environment readiness:
 ```sh
 env | grep MODELS_PATH  # should output one ore more directories. Check that these directories contain models as expected
 env | grep VIDEO_EXAMPLES_DIR  # should output directory. Check that this directory contains videos as expected
@@ -322,8 +322,8 @@ source /opt/intel/computer_vision_sdk/bin/setupvars.sh
 ./samples/shell/face_detection_and_classification.sh # shell samples
 ./samples/cpp/face_attributes/build_and_run.sh # C++ samples
 ```
-When running sample, it can be observed a video with object detection and attributes recognition (boxes around faces are drawn on video frames along with recognized attributes).
-Folder ~/gva/gstreamer-plugins was cloned on step 2.1, it should include a list of shell samples in sub-directory ~/gva/gstreamer-plugins/samples/shell which is described in README.md file. You can also find the description in [here](https://gitlab.devtools.intel.com/video-analytics/gstreamer-plugins/blob/master/samples/shell/README.md).
+When running sample, it can be observed a video with object detection and attributes recognition (bounding boxes around faces with recognized attributes).
+Folder ~/gva/gstreamer-plugins was cloned on step 2.1, it should include a list of shell samples in sub-directory ~/gva/gstreamer-plugins/samples/shell which is described in README.md file. There are also descriptions [online](https://gitlab.devtools.intel.com/video-analytics/gstreamer-plugins/blob/master/samples/shell/README.md).
 
 <b>Note:</b> Always make sure to source "setupvars.sh" for configuring OpenVINO environment variables before running samples:
 ```sh
