@@ -324,10 +324,12 @@ source /opt/intel/computer_vision_sdk/bin/setupvars.sh
 ```
 When running sample, it can be observed a video with object detection and attributes recognition (boxes around faces are drawn on video frames along with recognized attributes).
 Folder ~/gva/gstreamer-plugins was cloned on step 2.1, it should include a list of shell samples in sub-directory ~/gva/gstreamer-plugins/samples/shell which is described in README.md file. You can also find the description in [here](https://gitlab.devtools.intel.com/video-analytics/gstreamer-plugins/blob/master/samples/shell/README.md).
+
 <b>Note:</b> Always make sure to source "setupvars.sh" for configuring OpenVINO environment variables before running samples:
 ```sh
 source /opt/intel/computer_vision_sdk/bin/setupvars.sh
 ```
+
 <b>Note:</b> To run following samples, go to[Advanced usage](#advanced-usage):
 * `samples/shell/object_detection_ssd.sh` (ssd300 model is absent)
 * `samples/shell/object_detection_and_transcode.sh` (mobilenet-ssd model is absent)
