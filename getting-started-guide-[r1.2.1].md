@@ -196,7 +196,7 @@ After completing these commands, the GVA plugin is built successfully, go to <b>
 * Ubuntu 18.04
 
 ### Build dependencies
-First, install some of the basic packages that may be already pre-installed on your Ubuntu distribution:
+Please install some of the basic packages that may be already pre-installed on your Ubuntu distribution:
 ```sh
 sudo apt update && sudo apt install -y --no-install-recommends \
        wget \
@@ -217,31 +217,31 @@ sudo apt update && sudo apt install -y --no-install-recommends \
 ```
 
 #### Download and install OpenVINO 2019 R1.1
-Register and download [2019 R1.1](https://software.seek.intel.com/openvino-toolkit) OpenVINO toolkit for Linux. Make sure you're downloading 2019 R1.1 version. After download you get an archive with OpenVINO installer. Extract it and run:
+Please register and download [2019 R1.1](https://software.seek.intel.com/openvino-toolkit) OpenVINO toolkit for Linux. Make sure the version 2019 R1.1 and then extract the package to a local directory and run:
 ```sh
 sudo ./install_GUI.sh
 ```
-Go through installation process until you're on customizing components screen. <b>Exclude</b> OpenVX and MediaSDK from installation. Click "Next" and "Install", wait till setup is complete.
+Go through installation wizard until the customizing components step, <b>Exclude</b> OpenVX and MediaSDK from selection list. Click "Next" and keep the default value in the rest steps and start installation.
 
 #### Install OpenVINO dependencies
-After installation you should get root folder /opt/intel/openvino (if you hadn't changed it during OpenVINO installation). Navigate to this folder and run:
+After successful installation, please go to /opt/intel/openvino directory and run:
 ```sh
 cd /opt/intel/openvino/install_dependencies/
 sudo -E ./install_openvino_dependencies.sh
 ```
 
 #### Install OpenCL
-Check if OpenCL drivers are installed:
+Before installation, check if OpenCL drivers are installed:
 ```sh
 clinfo
 ```
-Output should be like: "Number of platforms: 0". If it's not 0, you have OpenCL driver already. You can either skip this step or reinstall it as described below, it's up to you. To install it, run:
+If output message includes "Number of platforms: 0", the driver is not installed yet, so run following script:
 ```sh
 cd /opt/intel/openvino/install_dependencies/
 sudo -E ./install_NEO_OCL_driver.sh
 ```
-If it ends with an error while installing debian packages (you'll see it in terminal output), manually remove them (sudo dpkg -P <package_name>), and then fix install_NEO_OCL_driver.sh, so that it will install not all packages (*.deb), but only one deb package - something like intel-opencl_18.28.11080_amd64.deb. Try to run it once more and check if it has ended successfully.  
-When OpenCL driver installed successfully, reboot your system.
+If it's not 0, the OpenCL driver is installed. To reinstall it, run the above script. If there is an error of Debian packages during the script, try to remove other commands except the command to install package intel-opencl_18.28.11080_amd64.deb and then rerun the script. 
+Reboot after OpenCL driver installed successfully.
 
 After reboot run:
 ```sh
