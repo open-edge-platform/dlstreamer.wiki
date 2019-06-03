@@ -315,33 +315,23 @@ gst-inspect-1.0 | grep gva  # should output GVA elements like gvadetect, gvaclas
 The last command  should output GVA elements like gvadetect, gvaclassify, etc. If not, the environment is not ready to run samples. Please check existence of folders set in `GST_PLUGIN_PATH` variable and confirm the content of these folder with GVA plugin `.so` files.
 
 ## Run samples
-Let's jump to repo folder:
+Use following command to run the basic samples:
 ```sh
-cd ~/gva/gstreamer-plugins  # was cloned on step 2.1 of current instruction
+cd ~/gva/gstreamer-plugins
+source /opt/intel/computer_vision_sdk/bin/setupvars.sh
+./samples/shell/face_detection_and_classification.sh # shell samples
+./samples/cpp/face_attributes/build_and_run.sh # C++ samples
 ```
-Full list of shell samples with descriptions can be found [here](https://gitlab.devtools.intel.com/video-analytics/gstreamer-plugins/blob/master/samples/shell/README.md). This instruction is quite extensive, so if you just want a  quick and easy dive-in, you do following:
-```sh
-./samples/shell/face_detection_and_classification.sh
-```
-Besides shell samples, there are C++ samples. For example:
-```sh
-./samples/cpp/face_attributes/build_and_run.sh
-```
-<b>Note:</b> Before running samples make sure you have sourced OpenVINO environment variables (if you're in docker container, it will be already sourced when the container starts):
+When running sample, it can be observed a video with object detection and attributes recognition (boxes around faces are drawn on video frames along with recognized attributes).
+Folder ~/gva/gstreamer-plugins was cloned on step 2.1, it should include a list of shell samples in sub-directory ~/gva/gstreamer-plugins/samples/shell which is described in README.md file. You can also find the description in [here](https://gitlab.devtools.intel.com/video-analytics/gstreamer-plugins/blob/master/samples/shell/README.md).
+<b>Note:</b> Always make sure to source "setupvars.sh" for configuring OpenVINO environment variables before running samples:
 ```sh
 source /opt/intel/computer_vision_sdk/bin/setupvars.sh
 ```
-During sample run you should see a video with object detection and attributes recognition (boxes around faces are drawn on video frames along with recognized attributes).
-
-Learn from samples sources how GVA elements should be used.
-
-<b>Important:</b> you won't be able to run following samples at this point:
+<b>Note:</b> To run following samples, go to[Advanced usage](#advanced-usage):
 * `samples/shell/object_detection_ssd.sh` (ssd300 model is absent)
 * `samples/shell/object_detection_and_transcode.sh` (mobilenet-ssd model is absent)
 * `samples/cpp/object_detection_demo_yolov3_async` (yolov3 model is absent)
-
-To run these patricular samples and learn how to convert models of different format to IR representation and use them in GVA elements continue with [Advanced usage](#advanced-usage)
-
 # 5. Advanced usage <a name="advanced-usage"></a>
 Let's look at the process of converting arbitrary models to IR representation on real examples. First, you will need [Model Optimizer](https://docs.openvinotoolkit.org/latest/_docs_MO_DG_Deep_Learning_Model_Optimizer_DevGuide.html):
 ```sh
