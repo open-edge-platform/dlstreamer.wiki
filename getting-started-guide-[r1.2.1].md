@@ -16,7 +16,7 @@
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;5.2.&nbsp;&nbsp;[Use TensorFlow models](#use-tensorflow-models)  
 
 # 1. Introduction <a name="introduction"></a>
-This Getting Started Guide intended to provide detailed instructions how to start working with GStreamer Video Analytics plugin (GVA plugin).
+This Getting Started Guide describes how to install GStreamer Video Analytics plugin (GVA plugin) with  trouble-shooting and then run video analytics application with both GStreamer command and GStreamer libraries.
 The GVA plugin contains multiple GStreamer elements(GVA elements to construct various pipelines. Some elements can run inference operations (detection, classification, identification), other can observe inference results on screen (for instance, as overlay on top of the video) and dump results to file or publish results to popular message brokers Kafka and MQTT.  
 Consider a simple GStreamer pipeline:
 ```sh
