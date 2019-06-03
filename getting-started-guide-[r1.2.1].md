@@ -276,7 +276,7 @@ source /opt/intel/openvino/bin/setupvars.sh
    Now `vainfo` should have clear output
 
 ### Install Message Brokers [OPTIONAL]
-Message Broker adds extra capability to `gvametapublish`. By default, `gvametapublish` can publish inference results to a file; but installation of message brokers will enable it to publish inference results to Kafka or MQTT. Run following script to install:  
+Message Broker adds extra capability to `gvametapublish`. By default, `gvametapublish` can publish inference results to a file; but installation of Message Brokers will enable it to publish inference results to Kafka or MQTT. Run following script to install:  
 ```sh
 cd ~/gva/gstreamer-plugins/scripts/  # was cloned on step 2.1 of current instruction
 ./install_metapublish_dependencies.sh
@@ -297,16 +297,13 @@ export MODELS_PATH=~/gva/data/models/intel:~/gva/data/models/common  # to run sa
 export VIDEO_EXAMPLES_DIR=~/gva/data/video  # to run samples
 export GST_PLUGIN_PATH=$GST_PLUGIN_PATH:~/gva/gstreamer-plugins/build/intel64/Release/lib  # for GVA elements to be available system-wide
 ```
-<b>Important:</b> you will have to `export` variables above in each terminal session to use GVA plugin and run samples. Consider alternatives, like putting these `export`s to `~/.bashrc` file, which automatically executes in background with new terminal session.
+<b>Note:</b> the commands in "export environment variables" section is required each time to use GVA plugin. To add these environment variables automatically, add them to file `~/.bashrc` file.
 
-If you're struggling with some issues, please consider other simpler way of installing GVA plugin - <b>[Install in docker container](#install-in-docker-container)</b>.
-
-If you successfully built GVA plugin, the time has come to <b>[Run samples](#run-samples)</b>
+The manual installation on host machine may face issue related to environment; if this happens, please consider other ways we recommended - <b>[Install in docker container](#install-in-docker-container)</b>.
 
 # 4. Run samples <a name="run-samples"></a>
 ## GVA plugin installation check
-Before you run samples, let's check how good you followed instructions above.
-Environment variables:
+Check the environment readiness before you run samples:
 ```sh
 env | grep MODELS_PATH  # should output one ore more directories. Check that these directories contain models as expected
 env | grep VIDEO_EXAMPLES_DIR  # should output directory. Check that this directory contains videos as expected
@@ -315,7 +312,7 @@ GVA plugin installation:
 ```sh
 gst-inspect-1.0 | grep gva  # should output GVA elements like gvadetect, gvaclassify, etc.
 ```
-If it does not output GVA elements, you won't be able to run samples and use GVA plugin. Please check `GST_PLUGIN_PATH` variable and content of folder set in `GST_PLUGIN_PATH` if it's specified. `GST_PLUGIN_PATH` should point to folder with GVA plugin `.so` files. Also you can check carefully again with instructions provided above.
+The last command  should output GVA elements like gvadetect, gvaclassify, etc. If not, the environment is not ready to run samples. Please check existence of folders set in `GST_PLUGIN_PATH` variable and confirm the content of these folder with GVA plugin `.so` files.
 
 ## Run samples
 Let's jump to repo folder:
