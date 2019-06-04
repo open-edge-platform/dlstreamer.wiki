@@ -310,11 +310,11 @@ Check the environment:
 env | grep MODELS_PATH  # should output one ore more directories. Check that these directories contain models as expected
 env | grep VIDEO_EXAMPLES_DIR  # should output directory. Check that this directory contains videos as expected
 ```
-GVA plugin installation:
+Check GVA plugin installation:
 ```sh
 gst-inspect-1.0 | grep gva  # should output GVA elements like gvadetect, gvaclassify, etc.
 ```
-The last command should output GVA elements like gvadetect, gvaclassify, etc. If not, the environment is not ready to run samples. Please check existence of folders set in `GST_PLUGIN_PATH` variable and confirm the content of these folder with GVA plugin `.so` files.
+The last command should output GVA elements like `gvadetect`, `gvaclassify`, etc. If not, the environment is not ready to run samples. Please check existence of folders set in `GST_PLUGIN_PATH` variable and confirm the content in these folders with GVA plugin `.so` files.
 
 ## Run samples
 Use following command to run the basic samples:
@@ -325,17 +325,17 @@ source /opt/intel/computer_vision_sdk/bin/setupvars.sh
 ./samples/cpp/face_attributes/build_and_run.sh # C++ samples
 ```
 When running sample, it can be observed a video with object detection and attributes recognition (bounding boxes around faces with recognized attributes).
-Folder ~/gva/gstreamer-plugins was cloned on step 2.1, it should include a list of shell samples in sub-directory ~/gva/gstreamer-plugins/samples/shell which is described in README.md file. There are also descriptions [online](https://gitlab.devtools.intel.com/video-analytics/gstreamer-plugins/blob/master/samples/shell/README.md).
+Folder ~/gva/gstreamer-plugins cloned on step 2.1 should include a list of shell samples in sub-directory ~/gva/gstreamer-plugins/samples/shell which is described in README.md file. You can also check this document [online](https://gitlab.devtools.intel.com/video-analytics/gstreamer-plugins/blob/master/samples/shell/README.md).
 
-<b>Note:</b> Always make sure to source "setupvars.sh" for configuring OpenVINO environment variables before running samples:
+<b>Note:</b> 
+* Always make sure to configure OpenVINO environment variables with file "setupvars.sh" before running samples:
 ```sh
 source /opt/intel/computer_vision_sdk/bin/setupvars.sh
 ```
-
-<b>Note:</b> To run following samples, go to [Advanced usage](#advanced-usage):
-* `samples/shell/object_detection_ssd.sh` (ssd300 model is absent)
-* `samples/shell/object_detection_and_transcode.sh` (mobilenet-ssd model is absent)
-* `samples/cpp/object_detection_demo_yolov3_async` (yolov3 model is absent)
+* To run following samples, go to [Advanced usage](#advanced-usage):
+#* `samples/shell/object_detection_ssd.sh` (ssd300 model is absent)
+#* `samples/shell/object_detection_and_transcode.sh` (mobilenet-ssd model is absent)
+#* `samples/cpp/object_detection_demo_yolov3_async` (yolov3 model is absent)
 # 5. Advanced usage <a name="advanced-usage"></a>
 Before starting advanced usage, prepare following required components:
 * Git clone [Model Optimizer] (https://docs.openvinotoolkit.org/latest/_docs_MO_DG_Deep_Learning_Model_Optimizer_DevGuide.html):
