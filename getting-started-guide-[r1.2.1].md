@@ -17,11 +17,12 @@
 
 # 1. Introduction <a name="introduction"></a>
 This Getting Started Guide describes detailed instructions how to start working with GStreamer Video Analytics plugin(GVA plugin). The GVA plugin contains multiple GStreamer elements(GVA elements) to construct various pipelines. Some elements can run inference operations (detection, classification, identification), other can output inference results to screen (for instance, as overlay on top of the video) and dump results to file or publish results to popular message brokers Kafka and MQTT.  
+
 Consider a simple GStreamer pipeline:
 ```sh
 gst-launch-1.0 filesrc location=cut.mp4 ! decodebin ! videoconvert ! gvadetect model=face-detection-adas-0001.xml ! gvaclassify model=emotions-recognition-retail-0003.xml model-proc=emotions-recognition-retail-0003.json ! gvawatermark ! ximagesink sync=false
 ```
-This pipeline uses standard GStreamer elements `filesrc`, `decodebin` and `videoconvert` to load, decode and convert video file `cut.mp4` to format suitable for input frame of GVA elements. GVA element `gvadetect` uses given `model` to detect on each frame of video file `cut.mp4`. It generates regions of interest (ROIs) - list of regions where detection happened. These ROIs are used by next GVA element in the pipeline  `gvaclassify`. `gvaclassify` uses given `model` and `model-proc` to classify on each ROI of each video frame. `model-proc` is a json file which includes output layer name and labels. This file is referenced by `gvaclassify` to label results correctly. GVA element `gvawatermark` overlays detected and classified results on video output as showed on picture below.
+This pipeline shows the usage of standard GStreamer elements `filesrc`, `decodebin` and `videoconvert` working with GAV plugin elements `gvadetect`, `gvaclassify`, etc. The standard elements loads, decodes and converts video file `cut.mp4` to format suitable for input frame of GVA elements; GVA element `gvadetect` uses given `model` to detect objects on each frame of video file `cut.mp4`. It generates regions of interest (ROIs) - list of regions where detection happened. These ROIs are used by next GVA element in the pipeline  `gvaclassify`. `gvaclassify` uses given `model` and `model-proc` to classify on each ROI on video frame. `model-proc` is a json file which includes output layer name and labels. This file is referenced by `gvaclassify` to label results correctly. GVA element `gvawatermark` overlays detected and classified results on video output as showed on picture below.
 <div align="center"><img src="https://user-images.githubusercontent.com/26006277/58331727-6d683d00-7e42-11e9-8659-76a1f4d1c8fa.png" width=900/></div>
 
 Here are sections of this article:
