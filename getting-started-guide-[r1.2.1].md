@@ -26,16 +26,16 @@ This pipeline uses standard GStreamer elements `filesrc`, `decodebin` and `video
 
 Here are sections of this article:
 
-Section 2 <b>[Acquire data and sources](#acquire-data-and-sources)</b> describes how to prepare data on  host machine. CNN (Convolutional Neural Network) models in IR (Intermediate Representation) format is used by OpenVINO and GVA elements. IR model is represented as pair of files: .xml for describing topology and .bin containing weights. The input video files will be also required.
+Section 2 <b>[Acquire data and sources](#acquire-data-and-sources)</b> describes how to prepare data for running samples on  host machine. GVA plugin uses Intel inference engine which uses CNN (Convolutional Neural Network) models in IR (Intermediate Representation) format. IR format includes a pair of files: .xml for describing topology and .bin containing weights. The input video files will be also required.
 
-Section 3 <b>[Install Gstreamer Video Analytics plugin](#install-gstreamer-video-analytics-plugin)</b> describes two ways to install GVA plugin: on a docker container or on host machine; for docker container, it can be built manually or simply downladed from pre-built binary; for host machine, it must be built from source code.
+Section 3 <b>[Install Gstreamer Video Analytics plugin](#install-gstreamer-video-analytics-plugin)</b> describes two options to install GVA plugin: on a docker container or on host machine. For docker container, it can be installed by either building manually or downloading the pre-built binary; for host machine, it must be built from source code.
 
-Section 4 <b>[Run samples](#run-samples)</b> describes how to run samples. Refer to section 2 for the data preparation; for docker installation, the folders including video files and model files must be mounted following by environment variables setting; for host machine installation, only environment variables must be set.
+Section 4 <b>[Run samples](#run-samples)</b> describes how to run samples. The data preparation for this section is described in section 2. For docker container, the folders including video files and model files will be mounted from host and environment variables will be set; for host machine, only environment variables will be set.
 
-Section 5 <b>[Advanced usage](#advanced-usage)</b> provides instructions on more GVA plugin usages. It will show examples of how to use the original CNN models in Caffe and TensorFlow. OpenVINO's [Model Optimizer](https://docs.openvinotoolkit.org/latest/_docs_MO_DG_prepare_model_convert_model_Converting_Model.html) should be used to convert models into IR format which will be used by GVA plugin.
+Section 5 <b>[Advanced usage](#advanced-usage)</b> describes more GVA plugin samples in advanced usages. It will show examples of how to convert the original CNN models in Caffe and TensorFlow into IR format by OpenVINO's [Model Optimizer](https://docs.openvinotoolkit.org/latest/_docs_MO_DG_prepare_model_convert_model_Converting_Model.html) and then used by GVA plugin.
 
 # 2. Acquire data and sources <a name="acquire-data-and-sources"></a>
-First, create directories to store the data which will be used by the video analytics samples later:
+First, create directories to store the data which will be used by the video analytics samples in section 4:
 ```sh
 mkdir ~/gva
 mkdir ~/gva/data
@@ -54,7 +54,7 @@ git submodule init
 git submodule update
 ```
 ## 2.2. Download models in IR format <a name="download-models"></a>
-Models in IR format can be downloaded using [Open Model Zoo](https://github.com/opencv/open_model_zoo) (OMZ) Model Downloader tool. IR model is the format which can be used directly by samples, please use following commands to download a set of models used by section 4.
+Models in IR format can be downloaded by Model Downloader tool of [Intel<sup>R</sup> Open Model Zoo](https://github.com/opencv/open_model_zoo) (OMZ). IR model is the format which can be used directly by samples, please use following commands to download a set of models used by section 4.
 ```sh
 # Download OMZ to have Model Downloader
 git clone https://github.com/opencv/open_model_zoo.git ~/gva/open_model_zoo
