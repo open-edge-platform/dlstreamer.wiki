@@ -35,7 +35,7 @@ Section 4 <b>[Run samples](#run-samples)</b> describes how to run samples. Refer
 Section 5 <b>[Advanced usage](#advanced-usage)</b> provides instructions on more GVA plugin usages. It will show examples of how to use the original CNN models in Caffe and TensorFlow. OpenVINO's [Model Optimizer](https://docs.openvinotoolkit.org/latest/_docs_MO_DG_prepare_model_convert_model_Converting_Model.html) should be used to convert models into IR format which will be used by GVA plugin.
 
 # 2. Acquire data and sources <a name="acquire-data-and-sources"></a>
-Please create a folders in home directory to put all necessary data in.
+First, create directories to store the data which will be used by the video analytics samples later:
 ```sh
 mkdir ~/gva
 mkdir ~/gva/data
