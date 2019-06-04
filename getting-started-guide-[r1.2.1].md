@@ -86,7 +86,7 @@ There are two options to install:
 ### 3.1.3. Build docker image from sources <a name="build-docker-image-from-sources"></a>
 Run following commands to start build process:
 ```sh
-cd ~/gva/gstreamer-plugins/docker  # was cloned on step 2.1 of current instruction
+cd ~/gva/gstreamer-plugins/docker  # was cloned on step 2.1 of this article
 ./build_docker_image.sh
 ```
 The build process runs automatically and takes quite a while to complete, it will build docker image named `gstreamer-plugins:latest`.  
@@ -179,7 +179,7 @@ The docker image has GVA plugin installed, after command `docker run`, you shoul
 #### Run docker container with script <a name="run-docker-container-with-script"></a>
 Different from previous section, this section uses script `run_docker_container.sh` to run it, let's try to run help message and print the script usage first:
 ```sh
-cd ~/gva/gstreamer-plugins/docker  # was cloned on step 2.1 of current instruction
+cd ~/gva/gstreamer-plugins/docker  # was cloned on step 2.1 of this article
 ./run_docker_container.sh -h  # call help
 ```
 This is the help message:
@@ -261,7 +261,7 @@ source /opt/intel/openvino/bin/setupvars.sh
 #### Install Media Driver, GStreamer, GStramer VA-API from PPA
 * To install the dependencies, run script `install_dependencies.sh`:
    ```sh
-   cd ~/gva/gstreamer-plugins/scripts  # was cloned on step 2.1 of current instruction
+   cd ~/gva/gstreamer-plugins/scripts  # was cloned on step 2.1 of this article
    git checkout 4d85f9d6f3628ea616fca78173a22fc5c4c4e39c  # enable particular Media SDK version
    ./install_dependencies.sh
    git checkout -  # back on the branch
@@ -274,7 +274,7 @@ source /opt/intel/openvino/bin/setupvars.sh
    ```
    If iHD driver is not found. Source `setup_env.sh` script:
    ```sh
-   cd ~/gva/gstreamer-plugins/scripts  # was cloned on step 2.1 of current instruction
+   cd ~/gva/gstreamer-plugins/scripts  # was cloned on step 2.1 of this article
    source ./setup_env.sh
    ```
    Now `vainfo` should have the expected messages, if this is still not working, please submit an issue.
@@ -282,7 +282,7 @@ source /opt/intel/openvino/bin/setupvars.sh
 ### Install Message Brokers [OPTIONAL]
 Message Broker adds extra capability to `gvametapublish`. By default, `gvametapublish` can publish inference results to a file; Message Brokers will enable it to publish inference results to Kafka or MQTT. Run following script to install it:  
 ```sh
-cd ~/gva/gstreamer-plugins/scripts/  # was cloned on step 2.1 of current instruction
+cd ~/gva/gstreamer-plugins/scripts/  # was cloned on step 2.1 of this article
 ./install_metapublish_dependencies.sh
 ```
 ### Build GVA plugin
@@ -291,7 +291,7 @@ Now all preparation is ready, build the GVA plugin with following commands:
 source /opt/intel/openvino/bin/setupvars.sh
 
 # build GVA plugin
-mkdir ~/gva/gstreamer-plugins/build  # was cloned on step 2.1 of current instruction
+mkdir ~/gva/gstreamer-plugins/build  # was cloned on step 2.1 of this article
 cd ~/gva/gstreamer-plugins/build
 cmake ..
 make -j8
@@ -355,11 +355,11 @@ pip install tensorflow==1.12.0 --upgrade
 ### Run object detection with SSD300 model
 ```sh
 mkdir -p ~/gva/data/models/non_ir/ssd300  # to hold downloads
-cd ~/gva/open_model_zoo/model_downloader  # was cloned on step 2.2 of current instruction
+cd ~/gva/open_model_zoo/model_downloader  # was cloned on step 2.2 of this article
 python3 downloader.py --name ssd300 -o ~/gva/data/models/non_ir/ssd300  # download ssd300
 
 # convert model
-cd ~/gva/dldt/model-optimizer  # was cloned on step 5.1 of current instruction
+cd ~/gva/dldt/model-optimizer  # was cloned on step 5.1 of this article
 python3 mo.py --framework caffe --input_model ~/gva/data/models/non_ir/ssd300/object_detection/common/ssd/300/caffe/models/VGGNet/VOC0712Plus/SSD_300x300_ft/VGG_VOC0712Plus_SSD_300x300_ft_iter_160000.caffemodel --input_proto ~/gva/data/models/non_ir/ssd300/object_detection/common/ssd/300/caffe/models/VGGNet/VOC0712Plus/SSD_300x300_ft/deploy.prototxt --data_type FP32 --mean_values data[104.0,117.0,123.0] --output_dir ~/gva/data/models/common/ssd300-fp32/
 
 # rename the mode for easy use
@@ -376,11 +376,11 @@ source /opt/intel/computer_vision_sdk/bin/setupvars.sh
 ### Run object detection with Mobilenet-SSD model
 ```sh
 mkdir -p ~/gva/data/models/non_ir/mobilenet-ssd  # to hold downloads
-cd ~/gva/open_model_zoo/model_downloader  # was cloned on step 2.2 of current instruction
+cd ~/gva/open_model_zoo/model_downloader  # was cloned on step 2.2 of this article
 python3 downloader.py --name mobilenet-ssd -o ~/gva/data/models/non_ir/mobilenet-ssd  # download mobilenet-ssd
 
 # convert model
-cd ~/gva/dldt/model-optimizer  # was cloned on step 5.1 of current instruction
+cd ~/gva/dldt/model-optimizer  # was cloned on step 5.1 of this article
 python3 mo.py --framework caffe --input_model ~/gva/data/models/non_ir/mobilenet-ssd/object_detection/common/mobilenet-ssd/caffe/mobilenet-ssd.caffemodel --input_proto ~/gva/data/models/non_ir/mobilenet-ssd/object_detection/common/mobilenet-ssd/caffe/mobilenet-ssd.prototxt --data_type FP32 --mean_values data[127.5,127.5,127.5] --scale_values data[127.50223128904757] --output_dir ~/gva/data/models/common/mobilenet-ssd-fp32/
 
 rm -rf ~/gva/data/models/non_ir/mobilenet-ssd  # delete mobilenet-ssd in Caffe format
@@ -392,7 +392,7 @@ source /opt/intel/computer_vision_sdk/bin/setupvars.sh
 ```
 ## 5.2. Use TensorFlow models <a name="use-tensorflow-models"></a>
 ### Run object detection with Yolo V3 model
-The original OpenVINO instruction is [here](https://docs.openvinotoolkit.org/2019_R1/_docs_MO_DG_prepare_model_convert_model_tf_specific_Convert_YOLO_From_Tensorflow.html), and here is the quick way:
+The original OpenVINO<sup>&#8482;</sup> instruction is [here](https://docs.openvinotoolkit.org/2019_R1/_docs_MO_DG_prepare_model_convert_model_tf_specific_Convert_YOLO_From_Tensorflow.html), and here is the quick way:
 ```sh
 git clone https://github.com/mystic123/tensorflow-yolo-v3.git ~/gva/data/models/non_ir/yolov3  # download yolov3
 cd ~/gva/data/models/non_ir/yolov3
@@ -404,7 +404,7 @@ wget https://pjreddie.com/media/files/yolov3.weights  # download weights
 python3 convert_weights_pb.py --class_names coco.names --data_format NHWC --weights_file yolov3.weights --size 416
 
 # convert model
-cd ~/gva/dldt/model-optimizer  # was cloned on step 5.1 of current instruction
+cd ~/gva/dldt/model-optimizer  # was cloned on step 5.1 of this article
 python3 mo.py --framework tf --input_model ~/gva/data/models/non_ir/yolov3/frozen_darknet_yolov3_model.pb --tensorflow_use_custom_operations_config ~/gstreamer-plugins/samples/model_optimizer_configs/yolo_v3.json --input_shape [1,416,416,3] --data_type=FP32 -o ~/gva/data/models/common/yolov3-fp32
 
 rm -rf ~/gva/data/models/non_ir/yolov3  # delete yolov3 in TensorFlow format
