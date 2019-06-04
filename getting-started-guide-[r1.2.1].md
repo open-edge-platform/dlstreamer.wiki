@@ -70,25 +70,26 @@ GVA plugin doesn't include any video files because of license limit, you can dow
 # cp <path/to/download/videos/folder>/* ~/gva/data/video
 ```
 # 3. Install Gstreamer Video Analytics plugin <a name="install-gstreamer-video-analytics-plugin"></a>
-There are two distinct separate ways to install GVA plugin:
-* On docker container: Installation will be run in a docker image of host. This way is simple and host environment will be kept; GVA plugin will be used in docker container. Go to <b>[Install in docker container](#install-in-docker-container)</b> for this option.
-* Directly on host: All dependent components and GVA plugin will be installed directly on host. This will change host system and manual installation process consumes more time. Go to <b>[Install on host machine](#install-on-host-machine)</b> for this option.
+There are two options to install GVA plugin:
+* On docker container: Installation will be run in a docker image in host. This way is simple and host environment will not be touched; GVA plugin will be used inside docker container. Go to <b>[Install in docker container](#install-in-docker-container)</b> for this option.
+* Directly on host: All dependent components and GVA plugin will be installed and built directly on host. This will change host system and manual installation process consumes more time. Go to <b>[Install on host machine](#install-on-host-machine)</b> for this option.
 
 ## 3.1. Install in docker container <a name="install-in-docker-container"></a>
 ### 3.1.1 Install [Docker CE](https://docs.docker.com/install/)
 
 ### 3.1.2 Acquire docker image
-There are two ways to do that:
-* Build from source: Run `docker build` command using Dockerfile. It will take about 30 minutes to complete all steps. Go to <b>[Build docker image from sources](#build-docker-image-from-sources)</b> for this option.
-* Download pre-built image from docker registry: Run `docker pull` command to download pre-built docker image. Go to <b>[Download pre-built docker image](#download-pre-built-docker-image)</b> for this option.
+There are two options to install:
+* Build from source: Run `docker build` command using Dockerfile. It might take about 30 minutes or more to complete whole build process. Go to <b>[Build docker image from sources](#build-docker-image-from-sources)</b> for this option.
+* Download pre-built image from docker registry: Run `docker pull` command to download pre-built docker image. Go to <b>[Download pre-built docker image](#download-pre-built-docker-image)</b> for this option. This option has binary ready to use, so takes the least time.
 
 ### 3.1.3. Build docker image from sources <a name="build-docker-image-from-sources"></a>
+Run following commands to start build process:
 ```sh
 cd ~/gva/gstreamer-plugins/docker  # was cloned on step 2.1 of current instruction
 ./build_docker_image.sh
 ```
 The build process runs automatically and takes quite a while to complete, it will build docker image named `gstreamer-plugins:latest`.  
-When completed, jump to <b>[Run docker container](#run-docker-container)</b>
+When completed, jump to <b>[Run docker container](#run-docker-container)</b> to validate the result.
 
 ### 3.1.4. Download pre-built docker image <a name="download-pre-built-docker-image"></a>
 To download pre-built image, please have docker registry available: https://nnlsdpdocker-repo.inn.intel.com. Here is the way to validate it:
@@ -101,48 +102,27 @@ If this error happens:
 ```sh
 Error response from daemon: Get https://nnlsdpdocker-repo.inn.intel.com/v2/: x509: certificate signed by unknown authority
 ```
-Then follow [this steps](https://gitlab.devtools.intel.com/video-analytics/gstreamer-plugins/wikis/Secure-docker-registry) and try again. If it doesn't help, please try other installing alternatives: <b>[Build docker image from sources](#build-docker-image-from-sources)</b>.  
+Then follow [this steps](https://gitlab.devtools.intel.com/video-analytics/gstreamer-plugins/wikis/Secure-docker-registry) to fix the certification issue and try again. If it doesn't help, please try other installing alternatives: <b>[Build docker image from sources](#build-docker-image-from-sources)</b>.  
 If downloaded pre-built image successfully, go to <b>[Run docker container](#validate-docker-image)</b>
 
-### 3.1.5. Validate the docker image. <a name="validate-docker-image"></a>
+####  Validate the docker image. <a name="validate-docker-image"></a>
 
 Validate docker image named `gstreamer-plugins:latest` with following command:
 ```sh
 docker images | grep gstreamer-plugins | grep latest
 ```
-If the output message has a line with image `gstreamer-plugins:latest` description, the installation succeed. If the output message shows absent, please take a step back to [Install in docker container](#install-in-docker-container).  
-### 3.1.6 Run docker container <a name="run-docker-container"></a>
+If the output message has a line with image `gstreamer-plugins:latest`, the installation is successful. If the output message shows absent, please go back to [Install in docker container](#install-in-docker-container) and try again.  
+### 3.1.5 Run docker container <a name="run-docker-container"></a>
 After validation, the docker image is ready to run. This requires the data prepared in section 2. First, the file directory must be mounted from host. Secondly, samples must know the mount point, so a few environment variables must be set. Please choose one of the option below:
 * <b>[Run docker container with command](#run-docker-container-with-command)</b>
 * <b>[Run docker container with script](#run-docker-container-with-script)</b>
 
 #### Run docker container with command <a name="run-docker-container-with-command"></a>
-Some GVA plugin samples use display, please use following command to connection the host's system X server from docker container:
+Some GVA plugin samples use display, following command should be used to connect the host's system X server from docker container:
 ```sh
 xhost local:root
 ```
-Template of command to run container is:
-```sh
-docker run -it --privileged --net=host \
-\
--v ~/.Xauthority:/root/.Xauthority \
--v /tmp/.X11-unix:/tmp/.X11-unix \
--e DISPLAY=$DISPLAY \
--e HTTP_PROXY=$HTTP_PROXY \
--e HTTPS_PROXY=$HTTPS_PROXY \
--e http_proxy=$http_proxy \
--e https_proxy=$https_proxy \
-\
--v <intel_models_path>:/root/intel_models:ro \
--v <common_models_path>:/root/common_models:ro \
--e MODELS_PATH=/root/intel_models:/root/common_models \
-\
--v <video_datasets_path>:/root/video-examples:ro \
--e VIDEO_EXAMPLES_DIR=/root/video-examples \
-\
-gstreamer-plugins:latest
-```
-Here is the full commands for copy and paste:
+Here is the actual command to run docker container:
 ```sh
 docker run -it --privileged --net=host \
 \
@@ -163,39 +143,61 @@ docker run -it --privileged --net=host \
 \
 gstreamer-plugins:latest
 ```
+
 Here are the meaning of some options in the command:
-* Option `--privileged` is required to access host system's GPU
-* Option `--net=host` provides access to host network, this is required for correct interaction with X server
+* Argument `--privileged` is required to access host system's GPU
+* Argument `--net=host` provides access to host network, this is required for correct interacting with X server
 * Files `~/.Xauthority` and `/tmp/.X11-unix` are required by authentication with X server
 * `-v` maps host system directories to docker container
-* `-e` sets docker container environment variables. These variables are used to run samples. Proxy variables are needed if host is behind firewall.
+* `-e` sets docker container environment variables. These variables are used to run samples. 
+* Proxy variables are needed if host is behind firewall.
 
-The docker image has GVA plugin installed, after command `docker run`, the environment is in docker image, go to <b>[Run samples](#run-samples)</b> to run samples.
+This is a general template of command to run container:
+```sh
+docker run -it --privileged --net=host \
+\
+-v ~/.Xauthority:/root/.Xauthority \
+-v /tmp/.X11-unix:/tmp/.X11-unix \
+-e DISPLAY=$DISPLAY \
+-e HTTP_PROXY=$HTTP_PROXY \
+-e HTTPS_PROXY=$HTTPS_PROXY \
+-e http_proxy=$http_proxy \
+-e https_proxy=$https_proxy \
+\
+-v <intel_models_path>:/root/intel_models:ro \
+-v <common_models_path>:/root/common_models:ro \
+-e MODELS_PATH=/root/intel_models:/root/common_models \
+\
+-v <video_datasets_path>:/root/video-examples:ro \
+-e VIDEO_EXAMPLES_DIR=/root/video-examples \
+\
+gstreamer-plugins:latest
+```
+The docker image has GVA plugin installed, after command `docker run`, you should be inside the container with GVA plugin installed; go to <b>[Run samples](#run-samples)</b> to run samples.
 #### Run docker container with script <a name="run-docker-container-with-script"></a>
-Different from downloading pre-build GVA plugin binary in previous section, this section uses script `run_docker_container.sh` to build it. Here are commands to run the script:
+Different from previous section, this section uses script `run_docker_container.sh` to run it, let's try to run help message and print the script usage first:
 ```sh
 cd ~/gva/gstreamer-plugins/docker  # was cloned on step 2.1 of current instruction
 ./run_docker_container.sh -h  # call help
 ```
-Example of output:
+This is the help message:
 ```sh
 usage: sudo ./run_docker_container.sh [--video-examples-path=<path>]
 [--intel-models-path=<path>] [--models-path=<path>] [--image-name=<name>]
 ```
-Here are the commands to run the building process:
+Here are the list of commands to run script:
 ```sh
 cd ~/gva/gstreamer-plugins/docker  # essential
 export DATA_PATH=~/gva/data  # essential
 sudo ./run_docker_container.sh --video-examples-path=$DATA_PATH/video --intel-models-path=$DATA_PATH/models/intel --models-path=$DATA_PATH/models/common --image-name=gstreamer-plugins:latest
 ```
-After completing these commands, the GVA plugin is built successfully, go to <b>[Run samples](#run-samples)</b> to run samples.
+After the last command, you should be inside the container with GVA plugin installed. Go to <b>[Run samples](#run-samples)</b> to do the rest steps.
 
 ## 3.2. Install on host machine <a name="install-on-host-machine"></a>
-### Prerequisites
-* Ubuntu 18.04
+The instruction of this section is validated on Ubuntu 18.04
 
 ### Build dependencies
-Please install following basic system packages:
+Please install following system packages required by the following steps:
 ```sh
 sudo apt update && sudo apt install -y --no-install-recommends \
        wget \
@@ -216,33 +218,34 @@ sudo apt update && sudo apt install -y --no-install-recommends \
 ```
 
 #### Download and install OpenVINO 2019 R1.1
-Please register and download [2019 R1.1](https://software.seek.intel.com/openvino-toolkit) OpenVINO toolkit for Linux. Make sure the version 2019 R1.1 and then extract the package to a local directory and run:
+Please register and download [2019 R1.1](https://software.seek.intel.com/openvino-toolkit) OpenVINO toolkit for Linux. Make sure the version 2019 R1.1; after extracting the package to a local directory, run installation script:
 ```sh
 sudo ./install_GUI.sh
 ```
-Go through installation wizard until the customizing components step, <b>Exclude</b> OpenVX and MediaSDK from selection list. Click "Next" and keep the default value in the rest steps and start installation.
+After installation wizard, Go through installation by keeping the default settings until the customizing components step, <b>Exclude</b> OpenVX and MediaSDK from selection list. Click "Next" and keep the default settings in the rest steps and finally start installation.
 
 #### Install OpenVINO dependencies
-After successful installation, please go to /opt/intel/openvino directory and run:
+After successful installation, you should go to following directory and run:
 ```sh
 cd /opt/intel/openvino/install_dependencies/
 sudo -E ./install_openvino_dependencies.sh
 ```
 
 #### Install OpenCL
-Before installation, check if OpenCL drivers are installed:
+Before installation, check if OpenCL drivers are installed by:
 ```sh
 clinfo
 ```
-If output message includes "Number of platforms: 0", the driver is not installed yet, so run following script:
+If output message includes "Number of platforms: 0", the driver is not installed yet, so run following script to install it:
 ```sh
 cd /opt/intel/openvino/install_dependencies/
 sudo -E ./install_NEO_OCL_driver.sh
 ```
-If it's not 0, the OpenCL driver is installed. To reinstall it, run the above script. If there is an error of Debian packages during the script, try to remove other commands except the command to install package intel-opencl_18.28.11080_amd64.deb and then rerun the script. 
-Reboot after OpenCL driver installed successfully.
+If it's not 0, the OpenCL driver is installed. If you want to  reinstall it, run the above script again. If there is an error of Debian packages during the script, try to remove other commands except the command to install package intel-opencl_xx.xx.xxxxx_amd64.deb and then rerun the script. 
 
-After reboot run clinfo again:
+<b>Reboot</b> after OpenCL driver installed successfully.
+
+After reboot run clinfo to check again:
 ```sh
 clinfo
 ```
@@ -263,19 +266,19 @@ source /opt/intel/openvino/bin/setupvars.sh
    ```
 
 * Check VA-API:  
-   Run vainfo and check that iHD driver is found and initialized successfully
+   Run vainfo and check that iHD driver is installed and initialized successfully
    ```sh
    vainfo
    ```
-   It's OK, if iHD driver is not found. Source `setup_env.sh` script:
+   If iHD driver is not found. Source `setup_env.sh` script:
    ```sh
    cd ~/gva/gstreamer-plugins/scripts  # was cloned on step 2.1 of current instruction
    source ./setup_env.sh
    ```
-   Now `vainfo` should have clear output
+   Now `vainfo` should have the expected messages.
 
 ### Install Message Brokers [OPTIONAL]
-Message Broker adds extra capability to `gvametapublish`. By default, `gvametapublish` can publish inference results to a file; but installation of Message Brokers will enable it to publish inference results to Kafka or MQTT. Run following script to install:  
+Message Broker adds extra capability to `gvametapublish`. By default, `gvametapublish` can publish inference results to a file; Message Brokers will enable it to publish inference results to Kafka or MQTT. Run following script to install it:  
 ```sh
 cd ~/gva/gstreamer-plugins/scripts/  # was cloned on step 2.1 of current instruction
 ./install_metapublish_dependencies.sh
@@ -296,13 +299,13 @@ export MODELS_PATH=~/gva/data/models/intel:~/gva/data/models/common  # to run sa
 export VIDEO_EXAMPLES_DIR=~/gva/data/video  # to run samples
 export GST_PLUGIN_PATH=$GST_PLUGIN_PATH:~/gva/gstreamer-plugins/build/intel64/Release/lib  # for GVA elements to be available system-wide
 ```
-<b>Note:</b> the commands in "export environment variables" section is required each time to use GVA plugin. To add these environment variables automatically, add them to file `~/.bashrc` file.
+<b>Note:</b> the commands in "export environment variables" section is required each time to use GVA plugin. To add these environment variables automatically, you can add them to file `~/.bashrc`.
 
-The manual installation on host machine may face issue related to environment; if this happens, please consider other ways we recommended - <b>[Install in docker container](#install-in-docker-container)</b>.
+The manual installation on host machine may have environment issues; if this happens, please consider other ways we recommend - <b>[Install in docker container](#install-in-docker-container)</b>.
 
 # 4. Run samples <a name="run-samples"></a>
 ## GVA plugin installation check
-Check the environment readiness:
+Check the environment:
 ```sh
 env | grep MODELS_PATH  # should output one ore more directories. Check that these directories contain models as expected
 env | grep VIDEO_EXAMPLES_DIR  # should output directory. Check that this directory contains videos as expected
@@ -311,7 +314,7 @@ GVA plugin installation:
 ```sh
 gst-inspect-1.0 | grep gva  # should output GVA elements like gvadetect, gvaclassify, etc.
 ```
-The last command  should output GVA elements like gvadetect, gvaclassify, etc. If not, the environment is not ready to run samples. Please check existence of folders set in `GST_PLUGIN_PATH` variable and confirm the content of these folder with GVA plugin `.so` files.
+The last command should output GVA elements like gvadetect, gvaclassify, etc. If not, the environment is not ready to run samples. Please check existence of folders set in `GST_PLUGIN_PATH` variable and confirm the content of these folder with GVA plugin `.so` files.
 
 ## Run samples
 Use following command to run the basic samples:
