@@ -33,7 +33,7 @@ Section 3 <b>[Install Gstreamer Video Analytics plugin](#install-gstreamer-video
 
 Section 4 <b>[Run samples](#run-samples)</b> describes how to run samples. The data preparation for this section is described in section 2. For docker container, the folders including video files and model files are mounted from host and environment variables are set; for host machine, only environment variables are set.
 
-Section 5 <b>[Advanced usage](#advanced-usage)</b> describes more GVA plugin samples in advanced usages. It will show scenarios how to convert the original CNN models in Caffe and TensorFlow into IR format by OpenVINO's [Model Optimizer](https://docs.openvinotoolkit.org/latest/_docs_MO_DG_prepare_model_convert_model_Converting_Model.html) and then used by GVA plugin.
+Section 5 <b>[Advanced usage](#advanced-usage)</b> describes more GVA plugin samples in advanced usages. It will show scenarios how to convert the original CNN models in Caffe and TensorFlow into IR format by OpenVINO<sup>&#8482;</sup>'s [Model Optimizer](https://docs.openvinotoolkit.org/latest/_docs_MO_DG_prepare_model_convert_model_Converting_Model.html) and then used by GVA plugin.
 
 # 2. Acquire data and sources <a name="acquire-data-and-sources"></a>
 First, create directories to store the data which will be used by the video analytics samples in section 4:
@@ -219,14 +219,14 @@ sudo apt update && sudo apt install -y --no-install-recommends \
        vainfo
 ```
 
-#### Download and install OpenVINO 2019 R1.1
-Please register and download [2019 R1.1](https://software.seek.intel.com/openvino-toolkit) OpenVINO toolkit for Linux. Make sure the version <b>2019 R1.1</b>; after extracting the package to a local directory, run installation script:
+#### Download and install OpenVINO<sup>&#8482;</sup> 2019 R1.1
+Please register and download [2019 R1.1](https://software.seek.intel.com/openvino-toolkit) OpenVINO<sup>&#8482;</sup> toolkit for Linux. Make sure the version <b>2019 R1.1</b>; after extracting the package to a local directory, run installation script:
 ```sh
 sudo ./install_GUI.sh
 ```
 At installation wizard, follow steps by keeping the default settings until the customizing components step, <b>Exclude</b> OpenVX and MediaSDK from selection list. Click "Next" and finish the rest steps by keeping the default settings and finally start installation process.
 
-#### Install OpenVINO dependencies
+#### Install OpenVINO<sup>&#8482;</sup> dependencies
 After successfully completing installation, you should go to following directory and install OpenVINO<sup>&#8482;</sup> dependencies:
 ```sh
 cd /opt/intel/openvino/install_dependencies/
@@ -253,7 +253,7 @@ clinfo
 ```
 The output message should include "Number of platforms: x" where "x" is a non-zero integer. If it's not even after re-installation, please submit an issue for support.
 
-#### Setup OpenVINO environment variables into current shell:
+#### Setup OpenVINO<sup>&#8482;</sup> environment variables into current shell:
 ```sh
 source /opt/intel/openvino/bin/setupvars.sh
 ```
@@ -331,7 +331,7 @@ When running sample, a video with object detection and attributes recognition (b
 Folder ~/gva/gstreamer-plugins cloned on step 2.1 should include a list of shell samples in sub-directory ~/gva/gstreamer-plugins/samples/shell which is described in README.md file. You can also check this document [online](https://gitlab.devtools.intel.com/video-analytics/gstreamer-plugins/blob/master/samples/shell/README.md).
 
 <b>Note:</b> 
-* Always make sure to configure OpenVINO environment variables with file "setupvars.sh" before running samples:
+* Always make sure to configure OpenVINO<sup>&#8482;</sup> environment variables with file "setupvars.sh" before running samples:
 ```sh
 source /opt/intel/computer_vision_sdk/bin/setupvars.sh
 ```
