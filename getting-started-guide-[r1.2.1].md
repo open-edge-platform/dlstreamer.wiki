@@ -54,7 +54,7 @@ git submodule init
 git submodule update
 ```
 ## 2.2. Download models in IR format <a name="download-models"></a>
-Models in IR format can be downloaded by Model Downloader tool of [Intel<sup>&reg;</sup> Open Model Zoo](https://github.com/opencv/open_model_zoo) (OMZ). IR model is the format which can be used directly by samples, please use following commands to download a set of models used by section 4.
+Models in IR format can be downloaded by Model Downloader tool of [Intel<sup>&reg;</sup> Open Model Zoo](https://github.com/opencv/open_model_zoo) (OMZ). IR model is the format which can be used directly by samples, please use following commands to download a set of IR models used by section 4.
 ```sh
 # Download OMZ to have Model Downloader
 git clone https://github.com/opencv/open_model_zoo.git ~/gva/open_model_zoo
@@ -64,7 +64,7 @@ cd ~/gva/open_model_zoo/model_downloader
 python3 downloader.py --list ~/gva/gstreamer-plugins/samples/model_downloader_configs/intel_models_for_samples.LST -o ~/gva/data/models/intel
 ```
 ## 2.3. Prepare video files <a name="prepare-video-files"></a>
-GVA plugin doesn't include any video files because of license limit, please find and download from stock video site, for example, [Pexels](https://www.pexels.com/videos). Any video with cars, pedestrians, humans, human faces can be used. Please make sure videos are in h264. Please refer to following commands to copy downloaded video files to `~/gva/data/video` directory:
+GVA plugin doesn't include any video files because of license limit, you can download video files from stock video site, for example, [Pexels](https://www.pexels.com/videos). Any video with cars, pedestrians, humans, human faces can be used. Make sure videos are in mp4 file with H.264 encoded video. Please refer to following commands to copy downloaded video files to `~/gva/data/video` directory:
 ```sh
 # uncomment below and use with appropriate videos path
 # cp <path/to/download/videos/folder>/* ~/gva/data/video
