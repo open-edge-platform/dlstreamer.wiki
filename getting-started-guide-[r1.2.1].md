@@ -1,14 +1,14 @@
-# Table of contents
+c# Table of contents
 1.&nbsp;&nbsp;[Introduction](#introduction)  
 2.&nbsp;&nbsp;[Acquire data and sources](#acquire-data-and-sources)  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2.1.&nbsp;&nbsp;[Clone Gstreamer Video Analytics repository](#clone-gstreamer-video-analytics-repository)  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2.2.&nbsp;&nbsp;[Download models in IR format](#download-models)  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2.3.&nbsp;&nbsp;[Prepare video files](#prepare-video-files)  
 3.&nbsp;&nbsp;[Install Gstreamer Video Analytics plugin](#install-gstreamer-video-analytics-plugin)  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3.1.&nbsp;&nbsp;[Install in docker container](#install-in-docker-container)  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3.1.&nbsp;&nbsp;[Install in docker image](#install-in-docker-container)  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3.1.1&nbsp;&nbsp;[Build docker image from sources](#build-docker-image-from-sources)  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3.1.2&nbsp;&nbsp;[Download pre-built docker image](#download-pre-built-docker-image)  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3.1.3&nbsp;&nbsp;[Run docker container](#run-docker-container)  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3.1.3&nbsp;&nbsp;[Run docker image](#run-docker-container)  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3.2.&nbsp;&nbsp;[Install on host machine](#install-on-host-machine)  
 4.&nbsp;&nbsp;[Run samples](#run-samples)  
 5.&nbsp;&nbsp;[Advanced usage](#advanced-usage)  
@@ -29,9 +29,9 @@ This article is divided as following sections:
 
 Section 2 <b>[Acquire data and sources](#acquire-data-and-sources)</b> describes how to prepare data for running samples on  host machine. GVA plugin uses Intel inference engine which uses CNN (Convolutional Neural Network) models in IR (Intermediate Representation) format. IR format includes a pair of files: .xml for describing topology and .bin containing weights. The input video files will be also required.
 
-Section 3 <b>[Install Gstreamer Video Analytics plugin](#install-gstreamer-video-analytics-plugin)</b> describes two options to install GVA plugin: on a docker container or on host machine. For docker container, it is installed by either building manually or downloading the pre-built binary; for host machine, it is built from source code.
+Section 3 <b>[Install Gstreamer Video Analytics plugin](#install-gstreamer-video-analytics-plugin)</b> describes two options to install GVA plugin: on a docker image or on host machine. For docker image, it is installed by either building manually or downloading the pre-built binary; for host machine, it is built from source code.
 
-Section 4 <b>[Run samples](#run-samples)</b> describes how to run samples. The data preparation for this section is described in section 2. For docker container, the folders including video files and model files are mounted from host and environment variables are set; for host machine, only environment variables are set.
+Section 4 <b>[Run samples](#run-samples)</b> describes how to run samples. The data preparation for this section is described in section 2. For docker image, the folders including video files and model files are mounted from host and environment variables are set; for host machine, only environment variables are set.
 
 Section 5 <b>[Advanced usage](#advanced-usage)</b> describes more GVA plugin samples in advanced usages. It will show scenarios how to convert the original CNN models in Caffe and TensorFlow into IR format by OpenVINO<sup>&#8482;</sup>'s [Model Optimizer](https://docs.openvinotoolkit.org/latest/_docs_MO_DG_prepare_model_convert_model_Converting_Model.html) and then used by GVA plugin.
 
@@ -72,10 +72,10 @@ GVA plugin doesn't include any video files because of license limit, you can dow
 ```
 # 3. Install Gstreamer Video Analytics plugin <a name="install-gstreamer-video-analytics-plugin"></a>
 There are two options to install GVA plugin:
-* On docker container: Installation will be run in a docker image in host. This way is simple and host environment will not be touched; GVA plugin will be used inside docker container. Go to <b>[Install in docker container](#install-in-docker-container)</b> for this option.
+* On docker image: Installation will be run in a docker image in host. This way is simple and host environment will not be touched; GVA plugin will be used inside docker image. Go to <b>[Install in docker image](#install-in-docker-container)</b> for this option.
 * Directly on host: All dependent components and GVA plugin will be installed and built directly on host. This will change host system and manual installation process consumes more time. Go to <b>[Install on host machine](#install-on-host-machine)</b> for this option.
 
-## 3.1. Install in docker container <a name="install-in-docker-container"></a>
+## 3.1. Install in docker image <a name="install-in-docker-container"></a>
 ### 3.1.1 Install [Docker CE](https://docs.docker.com/install/)
 
 ### 3.1.2 Acquire docker image
@@ -90,7 +90,7 @@ cd ~/gva/gstreamer-plugins/docker  # was cloned on step 2.1 of this article
 ./build_docker_image.sh
 ```
 The build process runs automatically and takes quite a while to complete, it will build docker image named `gstreamer-plugins:latest`.  
-When completed, jump to <b>[Run docker container](#run-docker-container)</b> to validate the docker image.
+When completed, jump to <b>[Run docker image](#run-docker-container)</b> to validate the docker image.
 
 ### 3.1.4. Download pre-built docker image <a name="download-pre-built-docker-image"></a>
 To download pre-built image, please have docker registry available: https://nnlsdpdocker-repo.inn.intel.com. Here is the way to validate it:
@@ -104,7 +104,7 @@ If this error happens:
 Error response from daemon: Get https://nnlsdpdocker-repo.inn.intel.com/v2/: x509: certificate signed by unknown authority
 ```
 Then follow [this steps](https://gitlab.devtools.intel.com/video-analytics/gstreamer-plugins/wikis/Secure-docker-registry) to fix the certification issue and try again. If it doesn't help, please try other installing alternatives: <b>[Build docker image from sources](#build-docker-image-from-sources)</b>.  
-If downloaded pre-built image successfully, go to <b>[Run docker container](#validate-docker-image)</b>
+If downloaded pre-built image successfully, go to <b>[Run docker image](#validate-docker-image)</b>
 
 ### 3.1.5 Run docker image <a name="run-docker-container"></a>
 ####  Before start, we should validate the docker image. <a name="validate-docker-image"></a>
@@ -113,14 +113,14 @@ Validate docker image named `gstreamer-plugins:latest` with following command:
 ```sh
 docker images | grep gstreamer-plugins | grep latest
 ```
-If the output message has a line with image `gstreamer-plugins:latest`, the download is successful. If the output message shows absent, please go back to [Install in docker container](#install-in-docker-container) and try again.  
+If the output message has a line with image `gstreamer-plugins:latest`, the download is successful. If the output message shows absent, please go back to [Install in docker image](#install-in-docker-container) and try again.  
 
 After validation, the docker image is ready to run. This requires the data prepared in section 2. First, the file directory must be mounted from host. Secondly, samples must know the mount point, so a few environment variables must be set. Please choose one of the options below:
-* <b>[Run docker container with command](#run-docker-container-with-command)</b>
-* <b>[Run docker container with script](#run-docker-container-with-script)</b>
+* <b>[Run docker image with command](#run-docker-container-with-command)</b>
+* <b>[Run docker image with script](#run-docker-container-with-script)</b>
 
-#### Run docker container with command <a name="run-docker-container-with-command"></a>
-GVA plugin samples requires display, following command should be used to connect the host's system X server from docker container:
+#### Run docker image with command <a name="run-docker-container-with-command"></a>
+GVA plugin samples requires display, following command should be used to connect the host's system X server from docker image:
 ```sh
 xhost local:root
 ```
@@ -176,7 +176,7 @@ docker run -it --privileged --net=host \
 gstreamer-plugins:latest
 ```
 The docker image has GVA plugin installed, after command `docker run`, you should be inside the docker image with GVA plugin installed; go to <b>[Run samples](#run-samples)</b> to run samples.
-#### Run docker container with script <a name="run-docker-container-with-script"></a>
+#### Run docker image with script <a name="run-docker-container-with-script"></a>
 Different from previous section, this section uses script `run_docker_container.sh` to run it, let's try to run help message and print the script usage first:
 ```sh
 cd ~/gva/gstreamer-plugins/docker  # was cloned on step 2.1 of this article
@@ -303,7 +303,7 @@ export GST_PLUGIN_PATH=$GST_PLUGIN_PATH:~/gva/gstreamer-plugins/build/intel64/Re
 ```
 <b>Note:</b> the commands in "export environment variables" section is required each time to use GVA plugin. To set these environment variables automatically, you can add these commands to file `~/.bashrc`.
 
-The manual installation on host machine may have environment issues; if this happens, please consider other ways we recommend - <b>[Install in docker container](#install-in-docker-container)</b>.
+The manual installation on host machine may have environment issues; if this happens, please consider other ways we recommend - <b>[Install in docker image](#install-in-docker-container)</b>.
 
 # 4. Run samples <a name="run-samples"></a>
 ## GVA plugin installation check
