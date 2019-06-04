@@ -24,7 +24,7 @@ gst-launch-1.0 filesrc location=cut.mp4 ! decodebin ! videoconvert ! gvadetect m
 This pipeline uses standard GStreamer elements `filesrc`, `decodebin` and `videoconvert` to load, decode and convert video file `cut.mp4` to format suitable for input frame of GVA elements. GVA element `gvadetect` uses given `model` to detect on each frame of video file `cut.mp4`. It generates regions of interest (ROIs) - list of regions where detection happened. These ROIs are used by next GVA element in the pipeline  `gvaclassify`. `gvaclassify` uses given `model` and `model-proc` to classify on each ROI of each video frame. `model-proc` is a json file which includes output layer name and labels. This file is referenced by `gvaclassify` to label results correctly. GVA element `gvawatermark` overlays detected and classified results on video output as showed on picture below.
 <div align="center"><img src="https://user-images.githubusercontent.com/26006277/58331727-6d683d00-7e42-11e9-8659-76a1f4d1c8fa.png" width=900/></div>
 
-Here are section of this article:
+Here are sections of this article:
 
 Section 2 <b>[Acquire data and sources](#acquire-data-and-sources)</b> describes how to prepare data on  host machine. CNN (Convolutional Neural Network) models in IR (Intermediate Representation) format is used by OpenVINO and GVA elements. IR model is represented as pair of files: .xml for describing topology and .bin containing weights. The input video files will be also required.
 
