@@ -24,6 +24,8 @@ gst-launch-1.0 filesrc location=cut.mp4 ! decodebin ! videoconvert ! gvadetect m
 This pipeline uses standard GStreamer elements `filesrc`, `decodebin` and `videoconvert` to load, decode and convert video file `cut.mp4` to format suitable for input frame of GVA elements. GVA element `gvadetect` uses given `model` to detect on each frame of video file `cut.mp4`. It generates regions of interest (ROIs) - list of regions where detection happened. These ROIs are used by next GVA element in the pipeline  `gvaclassify`. `gvaclassify` uses given `model` and `model-proc` to classify on each ROI of each video frame. `model-proc` is a json file which includes output layer name and labels. This file is referenced by `gvaclassify` to label results correctly. GVA element `gvawatermark` overlays detected and classified results on video output as showed on picture below.
 <div align="center"><img src="https://user-images.githubusercontent.com/26006277/58331727-6d683d00-7e42-11e9-8659-76a1f4d1c8fa.png" width=900/></div>
 
+Here are section of this article:
+
 Section 2 <b>[Acquire data and sources](#acquire-data-and-sources)</b> describes how to prepare data on  host machine. CNN (Convolutional Neural Network) models in IR (Intermediate Representation) format is used by OpenVINO and GVA elements. IR model is represented as pair of files: .xml for describing topology and .bin containing weights. The input video files will be also required.
 
 Section 3 <b>[Install Gstreamer Video Analytics plugin](#install-gstreamer-video-analytics-plugin)</b> describes two ways to install GVA plugin: on a docker container or on host machine; for docker container, it can be built manually or simply downladed from pre-built binary; for host machine, it must be built from source code.
@@ -31,8 +33,6 @@ Section 3 <b>[Install Gstreamer Video Analytics plugin](#install-gstreamer-video
 Section 4 <b>[Run samples](#run-samples)</b> describes how to run samples. Refer to section 2 for the data preparation; for docker installation, the folders including video files and model files must be mounted following by environment variables setting; for host machine installation, only environment variables must be set.
 
 Section 5 <b>[Advanced usage](#advanced-usage)</b> provides instructions on more GVA plugin usages. It will show examples of how to use the original CNN models in Caffe and TensorFlow. OpenVINO's [Model Optimizer](https://docs.openvinotoolkit.org/latest/_docs_MO_DG_prepare_model_convert_model_Converting_Model.html) should be used to convert models into IR format which will be used by GVA plugin.
-
-We will start with <b>[Acquire data and sources](#acquire-data-and-sources)</b>.
 
 # 2. Acquire data and sources <a name="acquire-data-and-sources"></a>
 Please create a folders in home directory to put all necessary data in.
