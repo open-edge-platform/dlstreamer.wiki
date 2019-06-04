@@ -27,7 +27,7 @@ This pipeline shows the usage of standard GStreamer elements `filesrc`, `decodeb
 
 This article is divided as following sections:
 
-Section 2 <b>[Acquire data and sources](#acquire-data-and-sources)</b> describes how to prepare data for running samples on  host machine. GVA plugin uses Intel inference engine which uses CNN (Convolutional Neural Network) models in IR (Intermediate Representation) format. IR format includes a pair of files: .xml for describing topology and .bin containing weights. The input video files will be also required.
+Section 2 <b>[Acquire data and sources](#acquire-data-and-sources)</b> describes how to prepare data for running samples on  host machine. GVA plugin uses Intel<sup>&reg;</sup> inference engine which uses CNN (Convolutional Neural Network) models in IR (Intermediate Representation) format. IR format includes a pair of files: .xml for describing topology and .bin containing weights. The input video files will be also required.
 
 Section 3 <b>[Install Gstreamer Video Analytics plugin](#install-gstreamer-video-analytics-plugin)</b> describes two options to install GVA plugin: on a docker image or on host machine. For docker image, it is installed by either building manually or downloading the pre-built binary; for host machine, it is built from source code.
 
