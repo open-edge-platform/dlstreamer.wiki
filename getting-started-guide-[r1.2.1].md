@@ -28,9 +28,9 @@ Section 2 <b>[Acquire data and sources](#acquire-data-and-sources)</b> describes
 
 Section 3 <b>[Install Gstreamer Video Analytics plugin](#install-gstreamer-video-analytics-plugin)</b> describes two ways to install GVA plugin: on a docker container or on host machine; for docker container, it can be built manually or simply downladed from pre-built binary; for host machine, it must be built from source code.
 
-Section 4 <b>[Run samples](#run-samples)</b> describes how to run samples. Preparation is required by referring to section 2; for docker installation, the folders including video files and model files must be mounted following by environment variables setting; for host machine, only environment variables mst be set.
+Section 4 <b>[Run samples](#run-samples)</b> describes how to run samples. Refer to section 2 for the data preparation; for docker installation, the folders including video files and model files must be mounted following by environment variables setting; for host machine installation, only environment variables must be set.
 
-Section 5 <b>[Advanced usage](#advanced-usage)</b> provides more information on GVA plugin usages. It will show examples of how to use CNN models in Caffe and TensorFlow. OpenVINO's [Model Optimizer](https://docs.openvinotoolkit.org/latest/_docs_MO_DG_prepare_model_convert_model_Converting_Model.html) should be used to convert models into IR format.
+Section 5 <b>[Advanced usage](#advanced-usage)</b> provides instructions on more GVA plugin usages. It will show examples of how to use the original CNN models in Caffe and TensorFlow. OpenVINO's [Model Optimizer](https://docs.openvinotoolkit.org/latest/_docs_MO_DG_prepare_model_convert_model_Converting_Model.html) should be used to convert models into IR format which will be used by GVA plugin.
 
 We will start with <b>[Acquire data and sources](#acquire-data-and-sources)</b>.
 
