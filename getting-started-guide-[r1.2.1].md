@@ -333,17 +333,17 @@ Folder ~/gva/gstreamer-plugins cloned on step 2.1 should include a list of shell
 source /opt/intel/computer_vision_sdk/bin/setupvars.sh
 ```
 * To run following samples, go to [Advanced usage](#advanced-usage):
-#* `samples/shell/object_detection_ssd.sh` (ssd300 model is absent)
-#* `samples/shell/object_detection_and_transcode.sh` (mobilenet-ssd model is absent)
-#* `samples/cpp/object_detection_demo_yolov3_async` (yolov3 model is absent)
+   * `samples/shell/object_detection_ssd.sh` (ssd300 model is absent)
+   * `samples/shell/object_detection_and_transcode.sh` (mobilenet-ssd model is absent)
+   * `samples/cpp/object_detection_demo_yolov3_async` (yolov3 model is absent)
 # 5. Advanced usage <a name="advanced-usage"></a>
-Before starting advanced usage, prepare following required components:
-* Git clone [Model Optimizer] (https://docs.openvinotoolkit.org/latest/_docs_MO_DG_Deep_Learning_Model_Optimizer_DevGuide.html):
+The examples in this section include extra steps to the original model from public site and convert it to IR format in order to be used by GVA plugin. This shows how to use GVA plugin in real scenario. First, prepare following required components:
+* Git clone [Model Optimizer](https://docs.openvinotoolkit.org/latest/_docs_MO_DG_Deep_Learning_Model_Optimizer_DevGuide.html):
 ```sh
 git clone https://github.com/opencv/dldt.git ~/gva/dldt  # contains folder model-optimizer
 ```
 * Setup environment using [Installation instructions](https://github.com/opencv/dldt/blob/2018/model-optimizer/README.md)  
-* Install Tensorflow v1.12.0:
+* Install Tensorflow v<b>1.12.0</b>:
 ```sh
 pip install tensorflow==1.12.0 --upgrade
 ```
@@ -388,7 +388,7 @@ source /opt/intel/computer_vision_sdk/bin/setupvars.sh
 ```
 ## 5.2. Use TensorFlow models <a name="use-tensorflow-models"></a>
 ### Run object detection with Yolo V3 model
-The original instruction is [here](https://docs.openvinotoolkit.org/2019_R1/_docs_MO_DG_prepare_model_convert_model_tf_specific_Convert_YOLO_From_Tensorflow.html), and here is the quick way:
+The original OpenVINO instruction is [here](https://docs.openvinotoolkit.org/2019_R1/_docs_MO_DG_prepare_model_convert_model_tf_specific_Convert_YOLO_From_Tensorflow.html), and here is the quick way:
 ```sh
 git clone https://github.com/mystic123/tensorflow-yolo-v3.git ~/gva/data/models/non_ir/yolov3  # download yolov3
 cd ~/gva/data/models/non_ir/yolov3
