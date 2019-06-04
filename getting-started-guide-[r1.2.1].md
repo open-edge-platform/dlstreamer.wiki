@@ -227,7 +227,7 @@ sudo ./install_GUI.sh
 At installation wizard, follow steps by keeping the default settings until the customizing components step, <b>Exclude</b> OpenVX and MediaSDK from selection list. Click "Next" and finish the rest steps by keeping the default settings and finally start installation process.
 
 #### Install OpenVINO dependencies
-After successfully completing installation, you should go to following directory and install OpenVINO&#8482; dependencies:
+After successfully completing installation, you should go to following directory and install OpenVINO<sup>&#8482;</sup> dependencies:
 ```sh
 cd /opt/intel/openvino/install_dependencies/
 sudo -E ./install_openvino_dependencies.sh
