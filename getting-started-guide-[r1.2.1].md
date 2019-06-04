@@ -54,7 +54,7 @@ git submodule init
 git submodule update
 ```
 ## 2.2. Download models in IR format <a name="download-models"></a>
-Models in IR format can be downloaded by Model Downloader tool of [Intel<sup>(R)</sup> Open Model Zoo](https://github.com/opencv/open_model_zoo) (OMZ). IR model is the format which can be used directly by samples, please use following commands to download a set of models used by section 4.
+Models in IR format can be downloaded by Model Downloader tool of [Intel<sup>&reg</sup> Open Model Zoo](https://github.com/opencv/open_model_zoo) (OMZ). IR model is the format which can be used directly by samples, please use following commands to download a set of models used by section 4.
 ```sh
 # Download OMZ to have Model Downloader
 git clone https://github.com/opencv/open_model_zoo.git ~/gva/open_model_zoo
