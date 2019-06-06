@@ -83,9 +83,7 @@ In this section you will install GVA plugin on your system. There are two distin
 * Install [Docker CE](https://docs.docker.com/install/)
 
 ### Installlation
-To have GVA plugin installed in docker container, you need to acquire docker image that you will run. There are two ways to do that:
-* Build from source: You will run `docker build` command using provided Dockerfile. It will take awhile to complete and after that you'll have a docker image that includes GVA plugin and dependencies. If you prefer this option, continue with <b>[Build docker image from sources](#build-docker-image-from-sources)</b>
-* Download pre-built image from docker registry: You will run `docker pull` command to download docker image which was already built for you. If you prefer this option, continue with <b>[Download pre-built docker image](#download-pre-built-docker-image)</b>
+To have GVA plugin installed in docker container, you need to acquire docker image that you will run.
 
 ### 3.1.1. Build docker image from sources <a name="build-docker-image-from-sources"></a>
 ```sh
