@@ -113,7 +113,7 @@ If this error happens:
 ```sh
 Error response from daemon: Get https://nnlsdpdocker-repo.inn.intel.com/v2/: x509: certificate signed by unknown authority
 ```
-Then follow [this steps](https://gitlab.devtools.intel.com/video-analytics/gstreamer-plugins/wikis/Secure-docker-registry) to fix the certification issue and try again. If it doesn't help, please try other installing alternatives: <b>[Build docker image from sources](#build-docker-image-from-sources)</b>.  
+Then follow [these steps](https://gitlab.devtools.intel.com/video-analytics/gstreamer-plugins/wikis/Secure-docker-registry) to fix the certification issue and try again. If it doesn't help, please try other installing alternatives: <b>[Build docker image from sources](#build-docker-image-from-sources)</b>.  
 If downloaded pre-built image successfully, go to <b>[Run docker image](#run-docker-image)</b>
 
 ### 3.1.5. Run docker image <a name="run-docker-image"></a>
