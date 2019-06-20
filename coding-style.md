@@ -22,6 +22,6 @@ sudo ln -s /usr/bin/clang-format-9 /usr/bin/clang-format
     * Parameters: --style=file -i $FileName$
     * Working directory: $FileDir$ Now, with your file open, you can go to Tools->External tools and run the config above. It basically calls clang-format and does inplace formatting using the style define in the first .clang-format file found in a parent directory.
 * Different IDE  
-If you are using different IDE or text editor please find an appropriate instruction by yourself.
+If you are using different IDE or text editor please find an appropriate instruction by yourself and suggest updates for this wiki. We would be glad to accept your contributions.
  
 Have a good coding :smile: 
