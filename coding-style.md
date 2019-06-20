@@ -1,5 +1,5 @@
 We use Clang formatter for our code. Code style checker is being run through CI, so it's essential for you to format code before you can actually merge it to `master`.  
-There is a config for clang-format-7 (.clang-format in the root folder of project). Hence, you need to install it locally and configure your IDE to format your code by using it.
+There is a config for clang-format-7 (`.clang-format` in the root folder of project). Hence, you need to install it locally and configure your IDE to format your code by using it.
 ## Install clang formatter
 If you are using Ubuntu 18.04 it’s quite simple:
 ```sh
