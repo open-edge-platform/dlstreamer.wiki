@@ -56,16 +56,19 @@ Element Properties:
                         Unsigned Integer. Range: 1 - 4294967295 Default: 1 
   nireq               : number of inference requests
                         flags: readable, writable
-                        Unsigned Integer. Range: 1 - 64 Default: 2 
+                        Unsigned Integer. Range: 1 - 64 Default: 5
   inference-id        : Id for the inference engine to be shared between ovino plugin instances
                         flags: readable, writable
                         String. Default: null
   model-proc          : JSON file with description of input/output layers pre-processing/post-processing
                         flags: readable, writable
                         String. Default: null
-  cpu-streams         : Use multiple inference streams/instances for better parallelization and affinity on CPU
+  cpu-streams         : Use multiple inference streams/instances for better parallelization and affinity on CPU. Default mode is auto
                         flags: readable, writable
-                        String. Default: ""
+                        Unsigned Integer. Default: 0
+  gpu-streams         : Use multiple inference streams/instances for better parallelization and affinity on GPU. Default mode is auto
+                        flags: readable, writable
+                        Unsigned Integer. Default: 0
   infer-config        : Comma separated list of KEY=VALUE parameters for Inference Engine configuration
                         flags: readable, writable
                         String. Default: ""
