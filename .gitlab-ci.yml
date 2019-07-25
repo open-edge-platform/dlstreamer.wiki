@@ -1,13 +1,11 @@
 push_to_wiki:
-#   before_script:
-#       #- mkdir -p ~/.ssh
-#       - echo "$private_key" | tr -d '\r' > ~/.ssh/private_key
-#       - chmod 600 ~/.ssh/private_key
-#        - eval "$(ssh-agent -s)"
-#        - ssh-add ~/.ssh/private_key
+    stage:
+        - deploy
     script:
         - git clone --bare ssh://git@gitlab.devtools.intel.com:29418/video-analytics/wiki.git
         - cd wiki.git/
         - git remote add source ssh://git@gitlab.devtools.intel.com:29418/video-analytics/gstreamer-plugins.wiki.git
         - git fetch source
         - git push source HEAD
+    only:
+        - master
