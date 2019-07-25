@@ -66,7 +66,7 @@ Models in IR format can be downloaded by Model Downloader tool of [Open Model Zo
 git clone https://github.com/opencv/open_model_zoo.git ~/gva/open_model_zoo
 
 # Download models listed in intel_models_for_samples.LST into ~/gva/data/models/intel folder
-cd ~/gva/open_model_zoo/model_downloader
+cd ~/gva/open_model_zoo/tools/downloader
 python3 downloader.py --list ~/gva/gstreamer-plugins/samples/model_downloader_configs/intel_models_for_samples.LST -o ~/gva/data/models/intel
 ```
 The above commands will download several models in IR format which are ready to be used with GVA elements and which are required for samples to run. 
@@ -376,7 +376,7 @@ pip install tensorflow==1.12.0 --upgrade
 ### Example 1. Run object detection with ssd300 model
 ```sh
 mkdir -p ~/gva/data/models/non_ir/ssd300  # to hold downloads
-cd ~/gva/open_model_zoo/model_downloader  # was cloned on step 2.2 of current instruction
+cd ~/gva/open_model_zoo/tools/downloader  # was cloned on step 2.2 of current instruction
 python3 downloader.py --name ssd300 -o ~/gva/data/models/non_ir/ssd300  # download ssd300
 
 # convert model
@@ -398,7 +398,7 @@ source /opt/intel/computer_vision_sdk/bin/setupvars.sh
 ### Example 2. Run object detection with mobilenet-ssd model
 ```sh
 mkdir -p ~/gva/data/models/non_ir/mobilenet-ssd  # to hold downloads
-cd ~/gva/open_model_zoo/model_downloader  # was cloned on step 2.2 of current instruction
+cd ~/gva/open_model_zoo/tools/downloader  # was cloned on step 2.2 of current instruction
 python3 downloader.py --name mobilenet-ssd -o ~/gva/data/models/non_ir/mobilenet-ssd  # download mobilenet-ssd
 
 # convert model
