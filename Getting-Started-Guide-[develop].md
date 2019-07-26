@@ -246,7 +246,7 @@ Check if OpenCL drivers are installed:
 ```sh
 clinfo
 ```
-If output message includes "Number of platforms: 0", the driver is not installed yet, so find [here](https://github.com/intel/compute-runtime/releases/) how to install the latest OpenCL drivers version.
+If output message includes "Number of platforms: 0", the driver is not installed yet, so go [here](https://github.com/intel/compute-runtime/releases/) and install the latest available OpenCL drivers version.
 <b>Reboot</b> after OpenCL driver installed successfully.
 
 After reboot run clinfo to check again:
