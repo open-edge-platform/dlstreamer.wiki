@@ -1,5 +1,5 @@
 push_to_wiki:
-    stage: deploy
+    #stage: deploy
     script:
         - git clone --bare ssh://git@gitlab.devtools.intel.com:29418/video-analytics/wiki.git
         - cd wiki.git/
