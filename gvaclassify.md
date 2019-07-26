@@ -74,5 +74,5 @@ Element Properties:
                         String. Default: ""
   allocator-name      : Registered allocator name to be used
                         flags: readable, writable
-                        String. Default: null 
+                        String. Default: null
 ```
