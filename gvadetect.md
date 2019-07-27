@@ -74,5 +74,5 @@ Element Properties:
                         String. Default: null
   threshold           : Threshold for inference
                         flags: readable, writable
-                        Float. Range:               0 -               1 Default:             0.5 
+                        Float. Range:               0 -               1 Default:             0.5
 ```
