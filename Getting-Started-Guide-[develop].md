@@ -189,7 +189,7 @@ After running the script, you should be inside the docker image with GVA plugin 
 The instruction of this section is validated on Ubuntu 18.04
 
 ### Build dependencies
-Please install required system packages:
+Please install the required system packages:
 ```sh
 sudo apt update && sudo apt install -y --no-install-recommends \
        wget \
@@ -243,7 +243,7 @@ If there is an error of Debian packages at the script output messages, try to re
 
 <b>Reboot</b> after OpenCL driver installation.
 
-After reboot run clinfo to check again:
+After the reboot, run clinfo to check again:
 ```sh
 clinfo
 ```
@@ -306,13 +306,14 @@ export MODELS_PATH=~/gva/data/models/intel:~/gva/data/models/common  # to run sa
 export VIDEO_EXAMPLES_DIR=~/gva/data/video  # to run samples
 export GST_PLUGIN_PATH=$GST_PLUGIN_PATH:~/gva/gstreamer-plugins/build/intel64/Release/lib  # for GVA elements to be available system-wide
 ```
-<b>Note:</b> the commands in "export environment variables" section is required each time to use GVA plugin. To set these environment variables automatically, you can add these commands to file `~/.bashrc`.
+<b>Note:</b> the commands in "export environment variables" section are required each time to use GVA plugin. To set these environment variables automatically, you can add these commands to file `~/.bashrc`.
 
-The manual installation on host machine may have environment issues; if this happens, please consider other ways we recommend - <b>[Install in docker image](#install-in-docker-image)</b>.
+The manual installation on the host machine may have environment issues; if this happens, please consider other ways we recommend - <b>[Install in docker image](#install-in-docker-image)</b>.
 
 Also, you can create an issue on GitHub [here](https://github.com/opencv/gst-video-analytics/issues).
 
 # 4. Run samples <a name="run-samples"></a>
+Before running samples, let’s confirm that your environment is properly configured
 ## GVA plugin installation check
 Check the environment:
    ```sh
@@ -326,10 +327,10 @@ Check GVA plugin installation:
 The last command should output GVA elements like `gvadetect`, `gvaclassify`, etc. If not, the environment is not ready to run samples. Please check if the folders set by `GST_PLUGIN_PATH` variable and the content in these folders with GVA plugin `.so` files exist.
 
 ## Run samples
-Use following command to run the basic samples:
+Use the following command to run the basic samples:
 ```sh
 cd ~/gva/gstreamer-plugins  # was cloned on step 2.1 of current instruction
-source /opt/intel/computer_vision_sdk/bin/setupvars.sh
+source /opt/intel/openvino/bin/setupvars.sh
 
 ```sh
 ./samples/shell/face_detection_and_classification.sh #shell samples
@@ -337,21 +338,20 @@ source /opt/intel/computer_vision_sdk/bin/setupvars.sh
 ```sh
 ./samples/cpp/face_attributes/build_and_run.sh #C++ samples
 ```
-When running sample, a video with object detection and attributes recognition (bounding boxes around faces with recognized attributes) should be showed.
+When running sample, a video with object detection and attributes recognition (bounding boxes around faces with recognized attributes) should be played.
 
-Folder ~/gva/gstreamer-plugins cloned on step 2.1 should include a list of shell samples in sub-directory ~/gva/gstreamer-plugins/samples/shell which is described in README.md file. You can also check this document [online](https://gitlab.devtools.intel.com/video-analytics/gstreamer-plugins/blob/master/samples/shell/README.md).
+Folder ~/gva/gstreamer-plugins (was cloned during step 2.1) should include a list of shell samples in sub-directory ~/gva/gstreamer-plugins/samples/shell which is described in README.md file. You can also check this document [online](https://gitlab.devtools.intel.com/video-analytics/gstreamer-plugins/blob/master/samples/shell/README.md).
 
 
 <b>Note:</b> 
 * Always make sure to configure OpenVINO<sup>&#8482;</sup> environment variables with file "setupvars.sh" before running samples:
 ```sh
-source /opt/intel/computer_vision_sdk/bin/setupvars.sh
+source /opt/intel/openvino/bin/setupvars.sh
 ```
-* To run following samples, go to [Advanced usage](#advanced-usage):
- [Advanced usage](#advanced-usage)
+* To run the following samples, go to [Advanced usage](#advanced-usage)
 
 # 5. Advanced usage <a name="advanced-usage"></a>
-The examples in this section include extra steps to download the original model from public site and convert it to IR format for used by GVA plugin. This shows how to use GVA plugin in real scenario. 
+The examples in this section include extra steps to download the original model from public site and convert it to IR format for usage by the GVA plugin. This shows how to use GVA plugin in real scenario. 
 * Git clone [Model Optimizer](https://docs.openvinotoolkit.org/latest/_docs_MO_DG_Deep_Learning_Model_Optimizer_DevGuide.html):
 
 ```sh
@@ -406,7 +406,7 @@ source /opt/intel/computer_vision_sdk/bin/setupvars.sh
 
 ## 5.2. Use TensorFlow models <a name="use-tensorflow-models"></a>
 ### Example 1. Run object detection with yolov3 model
-You can find more detailed instructions [here](https://docs.openvinotoolkit.org/2019_R1/_docs_MO_DG_prepare_model_convert_model_tf_specific_Convert_YOLO_From_Tensorflow.html), but here is the quick way:
+You can find more detailed instructions [here](https://docs.openvinotoolkit.org/2019_R2/_docs_MO_DG_prepare_model_convert_model_tf_specific_Convert_YOLO_From_Tensorflow.html), but here is the quick way:
 ```sh
 git clone https://github.com/mystic123/tensorflow-yolo-v3.git ~/gva/data/models/non_ir/yolov3  # download yolov3
 cd ~/gva/data/models/non_ir/yolov3
