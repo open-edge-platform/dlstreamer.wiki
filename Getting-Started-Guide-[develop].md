@@ -242,9 +242,6 @@ If number of platforms does not equal to 0, the OpenCL driver is installed. If y
 If there is an error of Debian packages at the script output messages, try to remove other commands except the command to install package intel-opencl_xx.xx.xxxxx_amd64.deb and then rerun the script. 
 
 <b>Reboot</b> after OpenCL driver installation.
-=======
-If output message includes "Number of platforms: 0", the driver is not installed yet, so go [here](https://github.com/intel/compute-runtime/releases/) and install the latest available OpenCL drivers version.
-<b>Reboot</b> after OpenCL driver installed successfully.
 
 After the reboot, run clinfo to check again:
 ```sh
@@ -330,12 +327,6 @@ Check GVA plugin installation:
 The last command should output GVA elements like `gvadetect`, `gvaclassify`, etc. If not, the environment is not ready to run samples. Please check if the folders set by `GST_PLUGIN_PATH` variable and the content in these folders with GVA plugin `.so` files exist.
 
 ## Run samples
-Use following commands to run the basic samples entering the name of video file downloaded at step 2.3 instead of "your-video":
-```sh
-cd ~/gva/gstreamer-plugins  # was cloned on step 2.1 of current instruction
-source /opt/intel/computer_vision_sdk/bin/setupvars.sh 
-
-=======
 Use the following command to run the basic samples:
 ```sh
 cd ~/gva/gstreamer-plugins  # was cloned on step 2.1 of current instruction
