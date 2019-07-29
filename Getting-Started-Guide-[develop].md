@@ -233,7 +233,6 @@ Check if OpenCL drivers are installed:
 ```sh
 clinfo
 ```
-<<<<<<< HEAD
 If output message includes "Number of platforms: 0", the driver is not installed yet. Run the following script to install it:
 ```sh
 cd /opt/intel/openvino/install_dependencies/
@@ -246,7 +245,6 @@ If there is an error of Debian packages at the script output messages, try to re
 =======
 If output message includes "Number of platforms: 0", the driver is not installed yet, so go [here](https://github.com/intel/compute-runtime/releases/) and install the latest available OpenCL drivers version.
 <b>Reboot</b> after OpenCL driver installed successfully.
->>>>>>> patch-2
 
 After the reboot, run clinfo to check again:
 ```sh
@@ -332,7 +330,6 @@ Check GVA plugin installation:
 The last command should output GVA elements like `gvadetect`, `gvaclassify`, etc. If not, the environment is not ready to run samples. Please check if the folders set by `GST_PLUGIN_PATH` variable and the content in these folders with GVA plugin `.so` files exist.
 
 ## Run samples
-<<<<<<< HEAD
 Use following commands to run the basic samples entering the name of video file downloaded at step 2.3 instead of "your-video":
 ```sh
 cd ~/gva/gstreamer-plugins  # was cloned on step 2.1 of current instruction
@@ -343,7 +340,6 @@ Use the following command to run the basic samples:
 ```sh
 cd ~/gva/gstreamer-plugins  # was cloned on step 2.1 of current instruction
 source /opt/intel/openvino/bin/setupvars.sh
->>>>>>> mivanova/wiki-patch-2
 
 ```sh
 ./samples/shell/face_detection_and_classification.sh ~/gva/data/video/your-video  # shell samples
