@@ -18,30 +18,30 @@
 # 1. Introduction <a name="introduction"></a>
 
 This Getting Started Guide provides detailed instructions on how to start working with GStreamer Video Analytics plugin (GVA plugin).
-The GVA plugin contains multiple GStreamer elements to construct various pipelines. Some elements can run inference operations (detection, classification, identification), other can output inference results to screen (for instance, as overlay on top of the video) and dump results to file or publish results to popular message brokers Kafka and MQTT.  
+The GVA plugin contains multiple GStreamer elements to construct various pipelines. Some elements can run inference operations (detection, classification, identification), other elements can output inference results to screen (for instance, as overlay on top of the video) and dump results to file or publish results to popular message brokers (Kafka or MQTT).  
 Consider a simple GStreamer pipeline:
 ```sh
 gst-launch-1.0 filesrc location=cut.mp4 ! decodebin ! videoconvert ! gvadetect model=face-detection-adas-0001.xml ! gvaclassify model=emotions-recognition-retail-0003.xml model-proc=emotions-recognition-retail-0003.json ! gvawatermark ! ximagesink sync=false
 ```
-This pipeline shows the usage of standard GStreamer plugins `filesrc`, `decodebin` and `videoconvert` which load, decode and convert video file `cut.mp4` to format suitable for GVA elements. 
-*  GVA element `gvadetect` uses given `model` to perform detection on each frame of the video file `cut.mp4`. It generates regions of interest (ROIs) - list of regions where detection happened. These ROIs are used by the the next GVA element in the pipeline provided above - `gvaclassify`. 
-* GVA element `gvaclassify` uses given `model` and `model-proc` to classify on each ROIs on video frame. `model-proc` is a json file which configures output layer name and labels list. `gvaclassify` references to this file to interpret the results correctly. 
-*  GVA element `gvawatermark` visualizes detection and classification results on top of playing video. Results can be observed on the picture below.
+This pipeline shows the usage of standard GStreamer plugins `filesrc`, `decodebin` and `videoconvert` which load, decode and convert video file `cut.mp4` to the format suitable for GVA elements. 
+*  GVA element `gvadetect` uses provided `model` to perform detection on each frame of the video file `cut.mp4`. `gvadetect` generates regions of interest (ROIs) - a list of regions where detection happened. These ROIs are used by the the next GVA element in the pipeline - `gvaclassify`. 
+*  GVA element `gvaclassify` uses provided `model` and `model-proc` to classify on each ROIs on video frame. `model-proc` is a json file which configures output layer name and labels list. `gvaclassify` refers to this file to interpret the results correctly. 
+*  GVA element `gvawatermark` visualizes detection and classification results on top of a playing video. Results can be seen in the picture below.
 <div align="center"><img src="https://user-images.githubusercontent.com/26006277/58331727-6d683d00-7e42-11e9-8659-76a1f4d1c8fa.png" width=900/></div>
 
 This article is divided into the following sections:
 
 Paragraph 2 <b>[Acquire data and sources](#acquire-data-and-sources)</b> describes what data to prepare on host machine. GVA plugin uses Intel<sup>&reg;</sup> inference engine which uses CNN (Convolutional Neural Network) models in IR (Intermediate Representation) format. IR format includes a pair of files: .xml for describing topology and .bin containing weights. The input video files will be also required.
 
-Paragraph 3 <b>[Install Gstreamer Video Analytics plugin](#install-gstreamer-video-analytics-plugin)</b> describes two options to install GVA plugin: on a docker image or on host machine. If you choose docker image, you can either build it yourself or download pre-built version. If you choose host machine, you will need to build GVA from source.
+Paragraph 3 <b>[Install Gstreamer Video Analytics plugin](#install-gstreamer-video-analytics-plugin)</b> describes two options to install GVA plugin: on a docker image or on host machine. If you choose docker image, you can either build it by yourself or download the pre-built version. If you choose host machine, you will need to build GVA plugin from source.
 
 Paragraph 4 <b>[Run samples](#run-samples)</b> describes how to run samples. The data preparation for this section is described in section 2. For docker image, the folders including video files and model files are mounted from host and environment variables are set; for host machine, only environment variables are set.
 
-Paragraph 5 <b>[Advanced usage](#advanced-usage)</b> describes more GVA plugin samples in advanced usages. It will show scenarios how to convert the original CNN models in Caffe and TensorFlow into IR format by OpenVINO<sup>&#8482;</sup>'s [Model Optimizer](https://docs.openvinotoolkit.org/latest/_docs_MO_DG_prepare_model_convert_model_Converting_Model.html). The converted models will be used by GVA inference elements.
+Paragraph 5 <b>[Advanced usage](#advanced-usage)</b> describes more GVA plugin samples. It will show examples of how to convert the original CNN models in Caffe and TensorFlow into IR format by OpenVINO<sup>&#8482;</sup>'s [Model Optimizer](https://docs.openvinotoolkit.org/latest/_docs_MO_DG_prepare_model_convert_model_Converting_Model.html). The converted models will be used by the GVA inference elements.
 
 # 2. Acquire data and sources <a name="acquire-data-and-sources"></a>
 
-First, create directories to store the data which will be used by the video analytics samples in section 4:
+First, define you workspace path and create directories to store the data:
 ```sh
 mkdir ~/gva
 mkdir ~/gva/data
@@ -72,7 +72,7 @@ python3 downloader.py --list ~/gva/gstreamer-plugins/samples/model_downloader_co
 The above commands will download several models in IR format which are ready to be used with GVA elements and which are required for samples to run. 
 
 ## 2.3. Prepare video files <a name="prepare-video-files"></a>
-GVA plugin doesn't include any video files because of license limit, you can download video files from stock video site, for example, [Pexels](https://www.pexels.com/videos). Any video with cars, pedestrians, humans, human faces can be used. Make sure videos are in mp4 container with H.264 encoded video. Refer to following commands to copy downloaded video files to `~/gva/data/video` directory:
+GVA plugin is not distributed with any video files. Make sure videos are in h264 or mp4 format. You can supply your own or use freely licensed content from sites like [Pexels](https://www.pexels.com/videos). Any video with cars, pedestrians, humans, human faces can be used. Refer to following commands to copy downloaded video files to `~/gva/data/video` directory:
 ```sh
 # uncomment below and use with appropriate videos path
 # cp <path/to/downloaded/videos/folder>/* ~/gva/data/video
@@ -81,28 +81,29 @@ GVA plugin doesn't include any video files because of license limit, you can dow
 # 3. Install Gstreamer Video Analytics plugin <a name="install-gstreamer-video-analytics-plugin"></a>
 
 There are two options to install GVA plugin:
-* On docker image: Installation will be run in a docker image in host. This way is simple and host environment will not be touched; GVA plugin will be used inside docker image. Go to <b>[Install in docker image](#install-in-docker-image)</b> for this option.
-* Directly on host: All dependent components and GVA plugin will be installed and built directly on host. This will change host system and manual installation process consumes more time. Go to <b>[Install on host machine](#install-on-host-machine)</b> for this option.
+
+* <b>[Install in docker image](#install-in-docker-image)</b> (recommended). Installation of GVA plugin and its dependencies will be performed in a docker image on the host. Host environment will not be mofidied; GVA plugin will be used from inside a running docker container. 
+* <b>[Install on host machine](#install-on-host-machine)</b> GVA plugin and its dependencies will be installed and built directly on host. This will modify the host system. Installation process will take more time.
 
 ## 3.1. Install in docker image <a name="install-in-docker-image"></a>
 
-### 3.1.1 Install [Docker CE](https://docs.docker.com/install/)
+### 3.1.1. Install [Docker CE](https://docs.docker.com/install/)
 
-### 3.1.2 Acquire docker image
+### 3.1.2. Acquire docker image
 There are two options to install:
-* Build from source: Run `docker build` command using Dockerfile. It might some time to complete whole build process. Go to <b>[Build docker image from sources](#build-docker-image-from-sources)</b> for this option.
-* Download pre-built image from docker registry: Run `docker pull` command to download pre-built docker image. Go to <b>[Download pre-built docker image](#download-pre-built-docker-image)</b> for this option. This option has binary GVA plugin ready to use, so takes the least time.
+* <b>[Build docker image from sources](#build-docker-image-from-sources)</b>. It might take some time to complete the whole build process. 
+* <b>[Download pre-built docker image](#download-pre-built-docker-image)</b>. This option has binary GVA plugin ready to use, so takes not much time.
 
-### 3.1.3. Build docker image from sources <a name="build-docker-image-from-sources"></a>
-Run following commands to start build process:
+#### Build docker image from sources <a name="build-docker-image-from-sources"></a>
+Run the following commands to start build process:
 ```sh
 cd ~/gva/gstreamer-plugins/docker  # was cloned on step 2.1 of current instruction
 ./build_docker_image.sh
 ```
-The build process runs automatically and takes quite a while to complete, it will build docker image named `gstreamer-plugins:latest`.  
-When build is completed, jump to <b>[Run docker image](#run-docker-image)</b>
+The build process runs automatically. It will build docker image `gstreamer-plugins:latest`.  
+When build process is completed, go to <b>[Run docker image](#run-docker-image)</b>
 
-### 3.1.4. Download pre-built docker image <a name="download-pre-built-docker-image"></a>
+#### Download pre-built docker image <a name="download-pre-built-docker-image"></a>
 To download pre-built image, please have docker registry available: https://nnlsdpdocker-repo.inn.intel.com. Let's check it:
 ```sh
 docker login nnlsdpdocker-repo.inn.intel.com  # use your IDSID to login
@@ -114,47 +115,27 @@ If this error happens:
 Error response from daemon: Get https://nnlsdpdocker-repo.inn.intel.com/v2/: x509: certificate signed by unknown authority
 ```
 Then follow [these steps](https://gitlab.devtools.intel.com/video-analytics/gstreamer-plugins/wikis/Secure-docker-registry) to fix the certification issue and try again. If it doesn't help, please try other installing alternatives: <b>[Build docker image from sources](#build-docker-image-from-sources)</b>.  
-If downloaded pre-built image successfully, go to <b>[Run docker image](#run-docker-image)</b>
+If download of pre-built image is successfull, go to <b>[Run docker image](#run-docker-image)</b>
 
-### 3.1.5. Run docker image <a name="run-docker-image"></a>
-####  Before start, we should validate the docker image. <a name="validate-docker-image"></a> 
+### 3.1.3. Run docker image <a name="run-docker-image"></a>
 
-Validate docker image named `gstreamer-plugins:latest` with following command:
+Validate docker image `gstreamer-plugins:latest`:
 ```sh
 docker images | grep gstreamer-plugins | grep latest
 ```
-Command above should return you a line with image `gstreamer-plugins:latest` description. If image is absent in your output, please take a step back to [Install in docker image](#install-in-docker-image).  
-After validation, the docker image is ready to run. This requires the data prepared in section 2. First, the file directory must be mounted from host. Secondly, samples must know the mount point, so a few environment variables must be set. Please choose one of the options below:
+This command will return a line with image `gstreamer-plugins:latest` description. 
+If the image is absent in your output, please take a step back to [Install in docker image](#install-in-docker-image).  
+If validation is successfull, the docker image is ready to run. There are two options to run the docker image:
 * <b>[Run docker image with command](#run-docker-container-with-command)</b>
 * <b>[Run docker image with script](#run-docker-container-with-script)</b>
 
 #### Run docker image with command <a name="run-docker-image-with-command"></a>
-Some GVA plugin samples use display, so following command should be used to connect the host's system X server from docker image:
+Some GVA plugin samples use display, so the following command should be used to connect the host's system X server from the docker image:
 ```sh
 xhost local:root
 ```
-Template of command to run container is:
-```sh
-docker run -it --privileged --net=host \
-\
--v ~/.Xauthority:/root/.Xauthority \
--v /tmp/.X11-unix:/tmp/.X11-unix \
--e DISPLAY=$DISPLAY \
--e HTTP_PROXY=$HTTP_PROXY \
--e HTTPS_PROXY=$HTTPS_PROXY \
--e http_proxy=$http_proxy \
--e https_proxy=$https_proxy \
-\
--v <intel_models_path>:/root/intel_models:ro \
--v <common_models_path>:/root/common_models:ro \
--e MODELS_PATH=/root/intel_models:/root/common_models \
-\
--v <video_datasets_path>:/root/video-examples:ro \
--e VIDEO_EXAMPLES_DIR=/root/video-examples \
-\
-gstreamer-plugins:latest
-```
-If you followed previous instructions, here is a multi-liner that you can copy and paste:
+
+Run container:
 ```sh
 docker run -it --privileged --net=host \
 \
@@ -175,39 +156,40 @@ docker run -it --privileged --net=host \
 \
 gstreamer-plugins:latest
 ```
-Here are the meaning of some options in the command:
-* Option `--privileged` is required for docker container to access host system's GPU
+Here is the meaning of some options in the command:
+* Option `--privileged` is required for docker container to access the host system's GPU
 * Option `--net=host` provides host network access to container. It is needed for correct interaction with X server
 * Files `~/.Xauthority` and `/tmp/.X11-unix` mapped to the container are needed to ensure smooth authentication with X server
 * `-v` instances are needed to map host system directories inside docker container
 * `-e` instances set docker container environment variables. Samples need them some of them set correctly to operate. Proxy variables are needed if host is behind firewall.
 
-The docker image has GVA plugin installed, after command `docker run`, you should be inside the docker image with GVA plugin installed; go to <b>[Run samples](#run-samples)</b> to run samples.
+After command `docker run`, you should be inside the docker image with GVA plugin installed; now go to <b>[Run samples](#run-samples)</b>.
 
 #### Run docker image with script <a name="run-docker-image-with-script"></a>
-Different from previous section, this section uses script `run_docker_container.sh` to run it, let's try to run help message and print the script usage first:
+
+Run help message and print the script usage:
 ```sh
-cd ~/gva/gstreamer-plugins/docker  # was cloned on step 2.1 of current instruction
+cd ~/gva/gstreamer-plugins/docker  
 ./run_docker_container.sh -h  # call help
 ```
-This is the help message:
+Example output:
 ```sh
 usage: sudo ./run_docker_container.sh [--video-examples-path=<path>]
 [--intel-models-path=<path>] [--models-path=<path>] [--image-name=<name>]
 ```
-Here are the list of commands to run script:
+Run script:
 ```sh
 cd ~/gva/gstreamer-plugins/docker  # essential
 export DATA_PATH=~/gva/data  # essential
 sudo ./run_docker_container.sh --video-examples-path=$DATA_PATH/video --intel-models-path=$DATA_PATH/models/intel --models-path=$DATA_PATH/models/common --image-name=gstreamer-plugins:latest
 ```
-After the last command, you should be inside the docker image with GVA plugin installed. Go to <b>[Run samples](#run-samples)</b> to do the rest steps.
+After running the script, you should be inside the docker image with GVA plugin installed. Now go to <b>[Run samples](#run-samples)</b>.
 
 ## 3.2. Install on host machine <a name="install-on-host-machine"></a>
 The instruction of this section is validated on Ubuntu 18.04
 
 ### Build dependencies
-Please install following system packages required by the following steps:
+Please install the required system packages:
 ```sh
 sudo apt update && sudo apt install -y --no-install-recommends \
        wget \
@@ -227,15 +209,20 @@ sudo apt update && sudo apt install -y --no-install-recommends \
        vainfo
 ```
 
-#### Download and install OpenVINO<sup>&#8482;</sup> 2019 R1.1
-Please register and download [2019 R1.1](https://software.seek.intel.com/openvino-toolkit) OpenVINO<sup>&#8482;</sup> toolkit for Linux. Make sure you're downloading 2019 R1.1 version. after extracting the package to a local directory, run installation script:
+#### Download and install OpenVINO<sup>&#8482;</sup> 2019 R2
+Please register and download [2019 R2](https://software.seek.intel.com/openvino-toolkit) OpenVINO<sup>&#8482;</sup> toolkit for Linux. After extracting the package to a local directory, run installation script:
 ```sh
 sudo ./install_GUI.sh
 ```
-At installation wizard, follow steps by keeping the default settings until the customizing components step, <b>Exclude</b> OpenVX and MediaSDK from selection list. Click "Next" and finish the rest steps by keeping the default settings and finally start installation process.
+At the installation wizard, follow these rules: 
+* keep the default settings until the customizing components step, 
+* <b>exclude</b> OpenVX and MediaSDK from the selection list, 
+* click "Next" and finish the rest steps by keeping the default settings, 
+* start installation process.
 
 #### Install OpenVINO<sup>&#8482;</sup> dependencies
-After successfully completing installation you should get root folder /opt/intel/openvino (if you hadn't changed it during OpenVINO<sup>&#8482;</sup> installation). Navigate to this folder and run:
+After successful installation you should get root folder /opt/intel/openvino (if you did not change it during OpenVINO<sup>&#8482;</sup> installation). 
+Navigate to this folder and install dependencies:
 ```sh
 cd /opt/intel/openvino/install_dependencies/
 sudo -E ./install_openvino_dependencies.sh
@@ -246,20 +233,21 @@ Check if OpenCL drivers are installed:
 ```sh
 clinfo
 ```
-If output message includes "Number of platforms: 0", the driver is not installed yet, so run following script to install it:
+If output message includes "Number of platforms: 0", the driver is not installed yet. Run the following script to install it:
 ```sh
 cd /opt/intel/openvino/install_dependencies/
 sudo -E ./install_NEO_OCL_driver.sh
 ```
-If it's not 0, the OpenCL driver is installed. But if you want to  reinstall it, run the above script again. If there is an error of Debian packages at the script output messages, try to remove other commands except the command to install package intel-opencl_xx.xx.xxxxx_amd64.deb and then rerun the script. 
+If number of platforms does not equal to 0, the OpenCL driver is installed. If you want to  reinstall it, run the above script. 
+If there is an error of Debian packages at the script output messages, try to remove other commands except the command to install package intel-opencl_xx.xx.xxxxx_amd64.deb and then rerun the script. 
 
-<b>Reboot</b> after OpenCL driver installed successfully.
+<b>Reboot</b> after OpenCL driver installation.
 
-After reboot run clinfo to check again:
+After the reboot, run clinfo to check again:
 ```sh
 clinfo
 ```
-The output message should include "Number of platforms: x" where "x" is a non-zero integer. If it's not even after re-installation, please submit an issue for support.  
+The output message should include "Number of platforms: x", where "x" is a non-zero integer. If it's not even after re-installation, please submit an issue for support.  
 
 #### Setup OpenVINO<sup>&#8482;</sup> environment variables into current shell:
 ```sh
@@ -267,21 +255,21 @@ source /opt/intel/openvino/bin/setupvars.sh
 ```
 
 #### Install Media Driver, GStreamer, GStramer VA-API from PPA
-To install the dependencies, run script `install_dependencies.sh`:
+Install dependencies:
 ```sh
-cd ~/gva/gstreamer-plugins/scripts  # was cloned on step 2.1 of current instruction
+cd ~/gva/gstreamer-plugins/scripts  
 ./install_dependencies.sh
 ```
 
 #### Check components installation
-Before proceeding further, please reboot your machine. <b>That's essential</b>  
-After reboot please check components installation as shown below. If you are not able to get expected output, please make sure you followed instructions above correctly and retry installation process. If it doesn't help, please create an issue on GitHub [here](https://github.com/opencv/gst-video-analytics/issues)
+Before proceeding further, please reboot your machine. 
+After the reboot please check components installation as shown below. 
 
 * Check OpenCL:  
    ```sh
    clinfo
    ```
-   It must have a solid output starting with "Number of Platforms" more than 0 line.
+The output should include "Number of platforms: x", where "x" is a non-zero integer.
 * Check VA-API:  
    Run vainfo and check that iHD driver is found and initialized successfully
    ```sh
@@ -289,17 +277,20 @@ After reboot please check components installation as shown below. If you are not
    source ./setup_env.sh
    vainfo
    ```
-   Output shouldn't contain any error messages, iHD driver must be found
+The output shouldn't contain any error messages, iHD driver must be found
+
+If there is no expected output, please retry installation process. If it doesn't help, please create an issue on GitHub [here](https://github.com/opencv/gst-video-analytics/issues)
 
 ### Install message brokers [OPTIONAL]
-Message Broker adds extra capability to `gvametapublish`. By default, `gvametapublish` can publish inference results to a file; Message Brokers will enable it to publish inference results to Kafka or MQTT. Run following script to install it:  
+Installation of message brokers will enable capability of `gvametapublish` element to publish inference results to Kafka or MQTT. Note that `gvametapublish` element will be able to publish inference results to file even if you skip this step. 
+Run following script to install it:  
   
 ```sh
 cd ~/gva/gstreamer-plugins/scripts/  # was cloned on step 2.1 of current instruction
 ./install_metapublish_dependencies.sh
 ```
 ### Build GVA plugin
-Now all preparation is ready, build the GVA plugin with following commands:
+With all dependencies installed, proceed to build GVA plugin:
 
 ```sh
 source /opt/intel/openvino/bin/setupvars.sh
@@ -315,13 +306,14 @@ export MODELS_PATH=~/gva/data/models/intel:~/gva/data/models/common  # to run sa
 export VIDEO_EXAMPLES_DIR=~/gva/data/video  # to run samples
 export GST_PLUGIN_PATH=$GST_PLUGIN_PATH:~/gva/gstreamer-plugins/build/intel64/Release/lib  # for GVA elements to be available system-wide
 ```
-<b>Note:</b> the commands in "export environment variables" section is required each time to use GVA plugin. To set these environment variables automatically, you can add these commands to file `~/.bashrc`.
+<b>Note:</b> the commands in "export environment variables" section are required each time to use GVA plugin. To set these environment variables automatically, you can add these commands to file `~/.bashrc`.
 
-The manual installation on host machine may have environment issues; if this happens, please consider other ways we recommend - <b>[Install in docker image](#install-in-docker-image)</b>.
+The manual installation on the host machine may have environment issues; if this happens, please consider other ways we recommend - <b>[Install in docker image](#install-in-docker-image)</b>.
 
 Also, you can create an issue on GitHub [here](https://github.com/opencv/gst-video-analytics/issues).
 
 # 4. Run samples <a name="run-samples"></a>
+Before running samples, let’s confirm that your environment is properly configured
 ## GVA plugin installation check
 Check the environment:
    ```sh
@@ -335,11 +327,18 @@ Check GVA plugin installation:
 The last command should output GVA elements like `gvadetect`, `gvaclassify`, etc. If not, the environment is not ready to run samples. Please check if the folders set by `GST_PLUGIN_PATH` variable and the content in these folders with GVA plugin `.so` files exist.
 
 ## Run samples
+<<<<<<< HEAD
 Use following commands to run the basic samples entering the name of video file downloaded at step 2.3 instead of "your-video":
 ```sh
 cd ~/gva/gstreamer-plugins  # was cloned on step 2.1 of current instruction
 source /opt/intel/computer_vision_sdk/bin/setupvars.sh 
 
+=======
+Use the following command to run the basic samples:
+```sh
+cd ~/gva/gstreamer-plugins  # was cloned on step 2.1 of current instruction
+source /opt/intel/openvino/bin/setupvars.sh
+>>>>>>> mivanova/wiki-patch-2
 
 ```sh
 ./samples/shell/face_detection_and_classification.sh ~/gva/data/video/your-video  # shell samples
@@ -347,21 +346,20 @@ source /opt/intel/computer_vision_sdk/bin/setupvars.sh
 ```sh
 ./samples/cpp/face_attributes/build_and_run.sh ~/gva/data/video/your-video  # C++ samples
 ```
-When running sample, a video with object detection and attributes recognition (bounding boxes around faces with recognized attributes) should be showed.
+When running sample, a video with object detection and attributes recognition (bounding boxes around faces with recognized attributes) should be played.
 
-Folder ~/gva/gstreamer-plugins cloned on step 2.1 should include a list of shell samples in sub-directory ~/gva/gstreamer-plugins/samples/shell which is described in README.md file. You can also check this document [online](https://gitlab.devtools.intel.com/video-analytics/gstreamer-plugins/blob/master/samples/shell/README.md).
+Folder ~/gva/gstreamer-plugins (was cloned during step 2.1) should include a list of shell samples in sub-directory ~/gva/gstreamer-plugins/samples/shell which is described in README.md file. You can also check this document [online](https://gitlab.devtools.intel.com/video-analytics/gstreamer-plugins/blob/master/samples/shell/README.md).
 
 
 <b>Note:</b> 
 * Always make sure to configure OpenVINO<sup>&#8482;</sup> environment variables with file "setupvars.sh" before running samples:
 ```sh
-source /opt/intel/computer_vision_sdk/bin/setupvars.sh
+source /opt/intel/openvino/bin/setupvars.sh
 ```
-* To run following samples, go to [Advanced usage](#advanced-usage):
- [Advanced usage](#advanced-usage)
+* To run the following samples, go to [Advanced usage](#advanced-usage)
 
 # 5. Advanced usage <a name="advanced-usage"></a>
-The examples in this section include extra steps to download the original model from public site and convert it to IR format for used by GVA plugin. This shows how to use GVA plugin in real scenario. 
+The examples in this section include extra steps to download the original model from public site and convert it to IR format for usage by the GVA plugin. This shows how to use GVA plugin in real scenario. 
 * Git clone [Model Optimizer](https://docs.openvinotoolkit.org/latest/_docs_MO_DG_Deep_Learning_Model_Optimizer_DevGuide.html):
 
 ```sh
@@ -416,7 +414,7 @@ source /opt/intel/computer_vision_sdk/bin/setupvars.sh
 
 ## 5.2. Use TensorFlow models <a name="use-tensorflow-models"></a>
 ### Example 1. Run object detection with yolov3 model
-You can find more detailed instructions [here](https://docs.openvinotoolkit.org/2019_R1/_docs_MO_DG_prepare_model_convert_model_tf_specific_Convert_YOLO_From_Tensorflow.html), but here is the quick way:
+You can find more detailed instructions [here](https://docs.openvinotoolkit.org/2019_R2/_docs_MO_DG_prepare_model_convert_model_tf_specific_Convert_YOLO_From_Tensorflow.html), but here is the quick way:
 ```sh
 git clone https://github.com/mystic123/tensorflow-yolo-v3.git ~/gva/data/models/non_ir/yolov3  # download yolov3
 cd ~/gva/data/models/non_ir/yolov3
