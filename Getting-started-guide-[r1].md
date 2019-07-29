@@ -23,4 +23,4 @@ source /opt/intel/computer_vision_sdk/bin/setupvars.sh
 ```
 During sample run you should see a video with object detection and attributes recognition (boxes around faces are drawn on video frames along with recognized attributes)
 
-Learn from samples sources how GVA plugins should be used.
+Learn from samples sources how GVA plugins should be used. 
