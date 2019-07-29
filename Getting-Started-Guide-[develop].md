@@ -329,16 +329,17 @@ Check GVA plugin installation:
 The last command should output GVA elements like `gvadetect`, `gvaclassify`, etc. If not, the environment is not ready to run samples. Please check if the folders set by `GST_PLUGIN_PATH` variable and the content in these folders with GVA plugin `.so` files exist.
 
 ## Run samples
-Use following command to run the basic samples:
+Use following commands to run the basic samples entering the name of video file downloaded at step 2.3 instead of "your-video":
 ```sh
 cd ~/gva/gstreamer-plugins  # was cloned on step 2.1 of current instruction
-source /opt/intel/computer_vision_sdk/bin/setupvars.sh
+source /opt/intel/computer_vision_sdk/bin/setupvars.sh 
+
 
 ```sh
-./samples/shell/face_detection_and_classification.sh #shell samples
+./samples/shell/face_detection_and_classification.sh ~/gva/data/video/your-video  # shell samples
 ```
 ```sh
-./samples/cpp/face_attributes/build_and_run.sh #C++ samples
+./samples/cpp/face_attributes/build_and_run.sh ~/gva/data/video/your-video  # C++ samples
 ```
 When running sample, a video with object detection and attributes recognition (bounding boxes around faces with recognized attributes) should be showed.
 
