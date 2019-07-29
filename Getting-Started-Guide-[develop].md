@@ -23,7 +23,7 @@ Consider a simple GStreamer pipeline:
 ```sh
 gst-launch-1.0 filesrc location=cut.mp4 ! decodebin ! videoconvert ! gvadetect model=face-detection-adas-0001.xml ! gvaclassify model=emotions-recognition-retail-0003.xml model-proc=emotions-recognition-retail-0003.json ! gvawatermark ! ximagesink sync=false
 ```
-This pipeline shows the usage of standard GStreamer plugins `filesrc`, `decodebin` and `videoconvert` which load, decode and convert video file `cut.mp4` to format suitable for GVA elements. 
+This pipeline shows the usage of standard GStreamer plugins `filesrc`, `decodebin` and `videoconvert` which load, decode and convert video file `cut.mp4` to the format suitable for GVA elements. 
 *  GVA element `gvadetect` uses provided `model` to perform detection on each frame of the video file `cut.mp4`. `gvadetect` generates regions of interest (ROIs) - a list of regions where detection happened. These ROIs are used by the the next GVA element in the pipeline - `gvaclassify`. 
 *  GVA element `gvaclassify` uses provided `model` and `model-proc` to classify on each ROIs on video frame. `model-proc` is a json file which configures output layer name and labels list. `gvaclassify` refers to this file to interpret the results correctly. 
 *  GVA element `gvawatermark` visualizes detection and classification results on top of a playing video. Results can be seen in the picture below.
@@ -83,18 +83,18 @@ GVA plugin is not distributed with any video files. Make sure videos are in h264
 There are two options to install GVA plugin:
 
 * <b>[Install in docker image](#install-in-docker-image)</b> (recommended). Installation of GVA plugin and its dependencies will be performed in a docker image on the host. Host environment will not be mofidied; GVA plugin will be used from inside a running docker container. 
-* <b>[Install on host machine](#install-on-host-machine)</b>. GVA plugin and its dependencies will be installed and built directly on host. This will modify the host system. Installation process will take more time.
+* <b>[Install on host machine](#install-on-host-machine)</b> GVA plugin and its dependencies will be installed and built directly on host. This will modify the host system. Installation process will take more time.
 
 ## 3.1. Install in docker image <a name="install-in-docker-image"></a>
 
-### 3.1.1 Install [Docker CE](https://docs.docker.com/install/)
+### 3.1.1. Install [Docker CE](https://docs.docker.com/install/)
 
-### 3.1.2 Acquire docker image
+### 3.1.2. Acquire docker image
 There are two options to install:
 * <b>[Build docker image from sources](#build-docker-image-from-sources)</b>. It might take some time to complete the whole build process. 
 * <b>[Download pre-built docker image](#download-pre-built-docker-image)</b>. This option has binary GVA plugin ready to use, so takes not much time.
 
-#### 3.1.2.1 Build docker image from sources <a name="build-docker-image-from-sources"></a>
+#### Build docker image from sources <a name="build-docker-image-from-sources"></a>
 Run the following commands to start build process:
 ```sh
 cd ~/gva/gstreamer-plugins/docker  # was cloned on step 2.1 of current instruction
@@ -103,7 +103,7 @@ cd ~/gva/gstreamer-plugins/docker  # was cloned on step 2.1 of current instructi
 The build process runs automatically. It will build docker image `gstreamer-plugins:latest`.  
 When build process is completed, go to <b>[Run docker image](#run-docker-image)</b>
 
-#### 3.1.2.2 Download pre-built docker image <a name="download-pre-built-docker-image"></a>
+#### Download pre-built docker image <a name="download-pre-built-docker-image"></a>
 To download pre-built image, please have docker registry available: https://nnlsdpdocker-repo.inn.intel.com. Let's check it:
 ```sh
 docker login nnlsdpdocker-repo.inn.intel.com  # use your IDSID to login
@@ -129,7 +129,7 @@ If validation is successfull, the docker image is ready to run. There are two op
 * <b>[Run docker image with command](#run-docker-container-with-command)</b>
 * <b>[Run docker image with script](#run-docker-container-with-script)</b>
 
-#### 3.1.3.1. Run docker image with command <a name="run-docker-image-with-command"></a>
+#### Run docker image with command <a name="run-docker-image-with-command"></a>
 Some GVA plugin samples use display, so the following command should be used to connect the host's system X server from the docker image:
 ```sh
 xhost local:root
@@ -165,7 +165,7 @@ Here is the meaning of some options in the command:
 
 After command `docker run`, you should be inside the docker image with GVA plugin installed; now go to <b>[Run samples](#run-samples)</b>.
 
-#### 3.1.3.2. Run docker image with script <a name="run-docker-image-with-script"></a>
+#### Run docker image with script <a name="run-docker-image-with-script"></a>
 
 Run help message and print the script usage:
 ```sh
@@ -214,10 +214,10 @@ Please register and download [2019 R2](https://software.seek.intel.com/openvino-
 ```sh
 sudo ./install_GUI.sh
 ```
-At installation wizard, follow these rules: 
+At the installation wizard, follow these rules: 
 * keep the default settings until the customizing components step, 
-* <b>exclude</b> OpenVX and MediaSDK from the selection list 
-* click "Next" and finish the rest steps by keeping the default settings 
+* <b>exclude</b> OpenVX and MediaSDK from the selection list, 
+* click "Next" and finish the rest steps by keeping the default settings, 
 * start installation process.
 
 #### Install OpenVINO<sup>&#8482;</sup> dependencies
