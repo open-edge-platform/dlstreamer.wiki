@@ -233,6 +233,7 @@ Check if OpenCL drivers are installed:
 ```sh
 clinfo
 ```
+<<<<<<< HEAD
 If output message includes "Number of platforms: 0", the driver is not installed yet. Run the following script to install it:
 ```sh
 cd /opt/intel/openvino/install_dependencies/
@@ -242,6 +243,10 @@ If number of platforms does not equal to 0, the OpenCL driver is installed. If y
 If there is an error of Debian packages at the script output messages, try to remove other commands except the command to install package intel-opencl_xx.xx.xxxxx_amd64.deb and then rerun the script. 
 
 <b>Reboot</b> after OpenCL driver installation.
+=======
+If output message includes "Number of platforms: 0", the driver is not installed yet, so go [here](https://github.com/intel/compute-runtime/releases/) and install the latest available OpenCL drivers version.
+<b>Reboot</b> after OpenCL driver installed successfully.
+>>>>>>> patch-2
 
 After the reboot, run clinfo to check again:
 ```sh
