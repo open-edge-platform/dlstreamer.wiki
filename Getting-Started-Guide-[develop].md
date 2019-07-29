@@ -328,11 +328,11 @@ The last command should output GVA elements like `gvadetect`, `gvaclassify`, etc
 
 ## Run samples
 Use the following command to run the basic samples:
+
 ```sh
 cd ~/gva/gstreamer-plugins  # was cloned on step 2.1 of current instruction
 source /opt/intel/openvino/bin/setupvars.sh
 
-```sh
 ./samples/shell/face_detection_and_classification.sh ~/gva/data/video/your-video  # shell samples
 ```
 ```sh
