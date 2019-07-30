@@ -375,7 +375,7 @@ rm -rf ~/gva/data/models/non_ir/ssd300  # delete ssd300 in Caffe format
 
 # run object detection sample
 cd ~/gva/gstreamer-plugins  # was cloned on step 2.1 of current instruction
-source /opt/intel/computer_vision_sdk/bin/setupvars.sh
+source /opt/intel/openvino/bin/setupvars.sh
 ./samples/shell/object_detection_ssd.sh
 ```
 
@@ -393,7 +393,7 @@ rm -rf ~/gva/data/models/non_ir/mobilenet-ssd  # delete mobilenet-ssd in Caffe f
 
 # run object detection sample
 cd ~/gva/gstreamer-plugins  # was cloned on step 2.1 of current instruction
-source /opt/intel/computer_vision_sdk/bin/setupvars.sh
+source /opt/intel/openvino/bin/setupvars.sh
 ./samples/shell/object_detection_and_transcode.sh
 ```
 
@@ -418,6 +418,6 @@ rm -rf ~/gva/data/models/non_ir/yolov3  # delete yolov3 in TensorFlow format
 
 # Run object detection sample
 cd ~/gva/gstreamer-plugins  # was cloned on step 2.1 of current instruction
-source /opt/intel/computer_vision_sdk/bin/setupvars.sh
+source /opt/intel/openvino/bin/setupvars.sh
 ./samples/cpp/object_detection_demo_yolov3_async
 ```
