@@ -214,11 +214,8 @@ Please register and download [2019 R2](https://software.seek.intel.com/openvino-
 ```sh
 sudo ./install_GUI.sh
 ```
-At the installation wizard, follow these rules: 
-* keep the default settings until the customizing components step, 
-* <b>exclude</b> OpenVX and MediaSDK from the selection list, 
-* click "Next" and finish the rest steps by keeping the default settings, 
-* start installation process.
+At the installation wizard, you will be offered 2 options of installation. Please choose customizable package. When choosing components to install, <b>exclude OpenVX and MediaSDK<b/>. After this, keep the default installation settings and start the installation process. 
+When installation finishes, you will be redirected to the OpenVINO<sup>&#8482;</sup> Installation Guide. You may return to this Getting Started Guide to continue GVA plugin installation process.
 
 #### Install OpenVINO<sup>&#8482;</sup> dependencies
 After successful installation you should get root folder /opt/intel/openvino (if you did not change it during OpenVINO<sup>&#8482;</sup> installation). 
@@ -270,7 +267,10 @@ The output should include "Number of platforms: x", where "x" is a non-zero inte
    source ./setup_env.sh
    vainfo
    ```
-The output shouldn't contain any error messages, iHD driver must be found
+The output shouldn't contain any error messages, iHD driver must be found.
+If you receive error message like the one below, there should be problem with iHD driver. In this case, some samples with vaapi elements will not work. 
+
+
 
 If there is no expected output, please retry installation process. If it doesn't help, please create an issue on GitHub [here](https://github.com/opencv/gst-video-analytics/issues)
 
