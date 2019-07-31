@@ -255,7 +255,7 @@ After the reboot please check components installation as shown below.
    ```sh
    clinfo
    ```
-The output should include "Number of platforms: x", where "x" is a non-zero integer. If it's not even after re-installation, please submit an issue for support. 
+The output should include "Number of platforms: x", where "x" is a non-zero integer. 
 * Check VA-API:  
    Run vainfo and check that iHD driver is found and initialized successfully  
    ```sh
@@ -271,7 +271,7 @@ If you receive error message like the one below, please reboot your machine and 
    libva info: va_openDriver() returns -1
    vaInitialize failed with error code -1 (unknown libva error), exit
    ```
-If you receive any other errors, please retry installation process. If it doesn't help, please create an issue on GitHub [here](https://github.com/opencv/gst-video-analytics/issues)
+If you receive any other errors, please retry installation process. If it's not even after re-installation, please submit an issue for support on GitHub [here](https://github.com/opencv/gst-video-analytics/issues)
 
 ### Install message brokers [OPTIONAL]
 Installation of message brokers will enable capability of `gvametapublish` element to publish inference results to Kafka or MQTT. Note that `gvametapublish` element will be able to publish inference results to file even if you skip this step. 
