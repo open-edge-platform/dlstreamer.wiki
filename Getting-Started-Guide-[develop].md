@@ -266,13 +266,11 @@ The output should include "Number of platforms: x", where "x" is a non-zero inte
    
 The output shouldn't contain any error messages, iHD driver must be found. If no errors occur, please proceed further to the next step.
 
-If you receive error message like the one below, please reboot your machine and try again. 
-
-    ```sh
-    libva info: va_openDriver() returns -1
-    vaInitialize failed with error code -1 (unknown libva error), exit
-    ```
-
+If you receive error message like the one below, please reboot your machine and try again.  
+   ```
+   libva info: va_openDriver() returns -1
+   vaInitialize failed with error code -1 (unknown libva error), exit
+   ```
 If you receive any other errors, please retry installation process. If it doesn't help, please create an issue on GitHub [here](https://github.com/opencv/gst-video-analytics/issues)
 
 ### Install message brokers [OPTIONAL]
