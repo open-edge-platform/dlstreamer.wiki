@@ -257,12 +257,13 @@ After the reboot please check components installation as shown below.
    ```
 The output should include "Number of platforms: x", where "x" is a non-zero integer. If it's not even after re-installation, please submit an issue for support. 
 * Check VA-API:  
-   Run vainfo and check that iHD driver is found and initialized successfully
+   Run vainfo and check that iHD driver is found and initialized successfully  
    ```sh
    cd ~/gva/gstreamer-plugins/scripts  # was cloned on step 2.1 of current instruction
    source ./setup_env.sh
    vainfo
    ```
+   
 The output shouldn't contain any error messages, iHD driver must be found. If no errors occur, please proceed further to the next step.
 
 If you receive error message like the one below, please reboot your machine and try again. 
