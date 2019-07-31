@@ -210,12 +210,13 @@ sudo apt update && sudo apt install -y --no-install-recommends \
 ```
 
 #### Download and install OpenVINO<sup>&#8482;</sup> 2019 R2
-Please register and download [2019 R2](https://software.seek.intel.com/openvino-toolkit) OpenVINO<sup>&#8482;</sup> toolkit for Linux. After extracting the package to a local directory, run installation script:
+Please register and download [2019 R2](https://software.seek.intel.com/openvino-toolkit) OpenVINO<sup>&#8482;</sup> toolkit for Linux. At the installation wizard, you will be offered 2 installation options. Please choose customizable package. When choosing components to install, <b>exclude OpenVX and MediaSDK</b>. After this, keep the default installation settings and start the installation process. 
+When installation finishes, you will be redirected to the OpenVINO<sup>&#8482;</sup> Installation Guide. You may return to this Getting Started Guide to continue GVA plugin installation process.
+
+Now please run the installation script:
 ```sh
 sudo ./install_GUI.sh
 ```
-At the installation wizard, you will be offered 2 options of installation. Please choose customizable package. When choosing components to install, <b>exclude OpenVX and MediaSDK<b/>. After this, keep the default installation settings and start the installation process. 
-When installation finishes, you will be redirected to the OpenVINO<sup>&#8482;</sup> Installation Guide. You may return to this Getting Started Guide to continue GVA plugin installation process.
 
 #### Install OpenVINO<sup>&#8482;</sup> dependencies
 After successful installation you should get root folder /opt/intel/openvino (if you did not change it during OpenVINO<sup>&#8482;</sup> installation). 
@@ -233,18 +234,13 @@ clinfo
 If output message includes "Number of platforms: 0", the driver is not installed yet, so go [here](https://github.com/intel/compute-runtime/releases/) and install the latest available OpenCL drivers version.
 <b>Reboot</b> after OpenCL driver installed successfully.
 
-After the reboot, run clinfo to check again:
-```sh
-clinfo
-```
-The output message should include "Number of platforms: x", where "x" is a non-zero integer. If it's not even after re-installation, please submit an issue for support.  
 
 #### Setup OpenVINO<sup>&#8482;</sup> environment variables into current shell:
 ```sh
 source /opt/intel/openvino/bin/setupvars.sh
 ```
 
-#### Install Media Driver, GStreamer, GStramer VA-API from PPA
+#### Install Media Driver, GStreamer, GStreamer VA-API from PPA
 Install dependencies:
 ```sh
 cd ~/gva/gstreamer-plugins/scripts  
@@ -252,14 +248,14 @@ cd ~/gva/gstreamer-plugins/scripts
 ```
 
 #### Check components installation
-Before proceeding further, please reboot your machine. 
+Before proceeding further, <b>please reboot your machine.</b>
 After the reboot please check components installation as shown below. 
 
 * Check OpenCL:  
    ```sh
    clinfo
    ```
-The output should include "Number of platforms: x", where "x" is a non-zero integer.
+The output should include "Number of platforms: x", where "x" is a non-zero integer. If it's not even after re-installation, please submit an issue for support. 
 * Check VA-API:  
    Run vainfo and check that iHD driver is found and initialized successfully
    ```sh
@@ -267,12 +263,16 @@ The output should include "Number of platforms: x", where "x" is a non-zero inte
    source ./setup_env.sh
    vainfo
    ```
-The output shouldn't contain any error messages, iHD driver must be found.
-If you receive error message like the one below, there should be problem with iHD driver. In this case, some samples with vaapi elements will not work. 
+The output shouldn't contain any error messages, iHD driver must be found. If no errors occur, please proceed further to the next step.
 
+If you receive error message like the one below, please reboot your machine and try again. 
 
+    ```sh
+    libva info: va_openDriver() returns -1
+    vaInitialize failed with error code -1 (unknown libva error), exit
+    ```
 
-If there is no expected output, please retry installation process. If it doesn't help, please create an issue on GitHub [here](https://github.com/opencv/gst-video-analytics/issues)
+If you receive any other errors, please retry installation process. If it doesn't help, please create an issue on GitHub [here](https://github.com/opencv/gst-video-analytics/issues)
 
 ### Install message brokers [OPTIONAL]
 Installation of message brokers will enable capability of `gvametapublish` element to publish inference results to Kafka or MQTT. Note that `gvametapublish` element will be able to publish inference results to file even if you skip this step. 
