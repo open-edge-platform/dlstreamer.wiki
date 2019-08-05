@@ -77,6 +77,7 @@ GVA plugin is not distributed with any video files. Make sure videos are in h264
 # uncomment below and use with appropriate videos path
 # cp <path/to/downloaded/videos/folder>/* ~/gva/data/video
 ```
+Further, running samples, you need to enter the name of your video instead of "your-video".
 
 # 3. Install Gstreamer Video Analytics plugin <a name="install-gstreamer-video-analytics-plugin"></a>
 
