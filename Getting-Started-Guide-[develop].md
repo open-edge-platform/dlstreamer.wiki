@@ -325,10 +325,10 @@ Use the following command to run the basic samples:
 cd ~/gva/gstreamer-plugins  # was cloned on step 2.1 of current instruction
 source /opt/intel/openvino/bin/setupvars.sh
 
-./samples/shell/face_detection_and_classification.sh ~/gva/data/video/your-video  # shell samples
+./samples/shell/face_detection_and_classification.sh $VIDEO_EXAMPLES_DIR/your-video  # shell samples
 ```
 ```sh
-./samples/cpp/face_attributes/build_and_run.sh ~/gva/data/video/your-video  # C++ samples
+./samples/cpp/face_attributes/build_and_run.sh $VIDEO_EXAMPLES_DIR/your-video  # C++ samples
 ```
 When running sample, a video with object detection and attributes recognition (bounding boxes around faces with recognized attributes) should be played.
 
@@ -375,7 +375,7 @@ rm -rf ~/gva/data/models/non_ir/ssd300  # delete ssd300 in Caffe format
 # run object detection sample
 cd ~/gva/gstreamer-plugins  # was cloned on step 2.1 of current instruction
 source /opt/intel/openvino/bin/setupvars.sh
-./samples/shell/object_detection_ssd.sh
+./samples/shell/object_detection_ssd.sh $VIDEO_EXAMPLES_DIR/your-video
 ```
 
 ### Example 2. Run object detection with mobilenet-ssd model
@@ -393,7 +393,7 @@ rm -rf ~/gva/data/models/non_ir/mobilenet-ssd  # delete mobilenet-ssd in Caffe f
 # run object detection sample
 cd ~/gva/gstreamer-plugins  # was cloned on step 2.1 of current instruction
 source /opt/intel/openvino/bin/setupvars.sh
-./samples/shell/object_detection_and_transcode.sh
+./samples/shell/object_detection_and_transcode.sh $VIDEO_EXAMPLES_DIR/your-video
 ```
 
 ## 5.2. Use TensorFlow models <a name="use-tensorflow-models"></a>
@@ -410,7 +410,7 @@ wget https://pjreddie.com/media/files/yolov3.weights  # download weights
 python3 convert_weights_pb.py --class_names coco.names --data_format NHWC --weights_file yolov3.weights --size 416
 
 # convert model
-cd ~/gva/dldt/model-optimizer  # was cloned on step 5.1 of current instruction
+cd ~/gva/dldt/model-optimizer  # was cloned on step 5 of current instruction
 python3 mo.py --framework tf --input_model ~/gva/data/models/non_ir/yolov3/frozen_darknet_yolov3_model.pb --tensorflow_use_custom_operations_config ~/gva/gstreamer-plugins/samples/model_optimizer_configs/yolo_v3.json --input_shape [1,416,416,3] --data_type=FP32 -o ~/gva/data/models/common/yolov3-fp32
 
 rm -rf ~/gva/data/models/non_ir/yolov3  # delete yolov3 in TensorFlow format
@@ -418,5 +418,5 @@ rm -rf ~/gva/data/models/non_ir/yolov3  # delete yolov3 in TensorFlow format
 # Run object detection sample
 cd ~/gva/gstreamer-plugins  # was cloned on step 2.1 of current instruction
 source /opt/intel/openvino/bin/setupvars.sh
-./samples/cpp/object_detection_demo_yolov3_async
+./samples/cpp/object_detection_demo_yolov3_async/build_and_run.sh $VIDEO_EXAMPLES_DIR/your-video
 ```
