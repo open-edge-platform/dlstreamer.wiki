@@ -77,7 +77,6 @@ GVA plugin is not distributed with any video files. Make sure videos are in h264
 # uncomment below and use with appropriate videos path
 # cp <path/to/downloaded/videos/folder>/* ~/gva/data/video
 ```
-Further, running samples, you need to enter the name of your video instead of "your-video".
 
 # 3. Install Gstreamer Video Analytics plugin <a name="install-gstreamer-video-analytics-plugin"></a>
 
@@ -326,7 +325,8 @@ Use the following command to run the basic samples:
 cd ~/gva/gstreamer-plugins  # was cloned on step 2.1 of current instruction
 source /opt/intel/openvino/bin/setupvars.sh
 
-./samples/shell/face_detection_and_classification.sh ~/gva/data/video/your-video  # shell samples
+# Here and further, running samples, you need to enter the name of your video instead of "your-video".
+./samples/shell/face_detection_and_classification.sh ~/gva/data/video/your-video  # shell samples. 
 ```
 ```sh
 ./samples/cpp/face_attributes/build_and_run.sh ~/gva/data/video/your-video  # C++ samples
