@@ -45,7 +45,10 @@ Element Properties:
   device              : Type of device for inference (CPU or GPU)
                         flags: readable, writable
                         String. Default: "CPU"
-  batch-size          : Number frames for batching. Note: There are several limitations and it's not recommended to use it. Before use it make sure that all network layers have batch in the first dimension, otherwise it works incorrectly.
+  batch-size          : Number frames for batching. Note: There are several 
+                        limitations and it's not recommended to use it. Before use 
+                        it make sure that all network layers have batch in the first dimension, 
+                        otherwise it works incorrectly.
                         flags: readable, writable
                         Unsigned Integer. Range: 1 - 1024 Default: 1 
   every-nth-frame     : Run inference for every Nth frame. Other frames will just bypass this element.
@@ -66,13 +69,16 @@ Element Properties:
   model-proc          : JSON file with description of input/output layers pre-processing/post-processing
                         flags: readable, writable
                         String. Default: null
-  cpu-streams         : Use multiple inference streams/instances for better parallelization and affinity on CPU. Default mode is auto
+  cpu-streams         : Use multiple inference streams/instances for better parallelization and affinity 
+                        on CPU. Default mode is auto
                         flags: readable, writable
                         Unsigned Integer. Range: 0 - 4294967295 Default: 0 
-  gpu-streams         : Use multiple inference streams/instances for better parallelization and affinity on GPU. Default mode is auto
+  gpu-streams         : Use multiple inference streams/instances for better 
+                        parallelization and affinity on GPU. Default mode is auto
                         flags: readable, writable
                         Unsigned Integer. Range: 0 - 4294967295 Default: 0 
-  infer-config        : Comma separated list of KEY=VALUE parameters for Inference Engine configuration
+  infer-config        : Comma separated list of KEY=VALUE parameters for Inference 
+                        Engine configuration
                         flags: readable, writable
                         String. Default: ""
   allocator-name      : Registered allocator name to be used

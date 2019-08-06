@@ -42,10 +42,13 @@ Element Properties:
                         flags: readable, writable
                         Enum "GstGVAMetaPublishMethodType" Default: 0, "file"
                            (0): file             - File publish
-  filepath            : [method= file] Absolute path to output file for published inferences.
+  filepath            : [method= file] Absolute path to output file for 
+                        published inferences.
                         flags: readable, writable
                         String. Default: null
-  outputformat        : [method= file] Output format of published file. Set to one of: 'stream' (raw inference per line) or 'batch' (each file holds array of JSON inferences)
+  outputformat        : [method= file] Output format of published file. Set to 
+                        one of: 'stream' (raw inference per line) or 'batch' 
+                        (each file holds array of JSON inferences)
                         flags: readable, writable
                         String. Default: "batch"
   signal-handoffs     : Send signal before pushing the buffer

@@ -42,13 +42,17 @@ Element Properties:
   model               : Inference model file path
                         flags: readable, writable
                         String. Default: null
-  gallery             : JSON file with list of image examples for each known object/face/person. See samples for JSON format examples
+  gallery             : JSON file with list of image examples for each known 
+                        object/face/person. See samples for JSON format examples
                         flags: readable, writable
                         String. Default: ""
-  threshold           : Identification thresholdfor object comparison versus objects in the gallery
+  threshold           : Identification thresholdfor object comparison versus 
+                        objects in the gallery
                         flags: readable, writable
                         Float. Range:               0 -               1 Default:             0,7 
-  tracker             : Enable position-based object tracker. The tracker assigns object_id to all tracked objects and smooths identification results over period of time
+  tracker             : Enable position-based object tracker. The tracker assigns 
+                        object_id to all tracked objects and smooths identification 
+                        results over period of time
                         flags: readable, writable
                         Boolean. Default: false
 ```
