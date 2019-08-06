@@ -47,7 +47,7 @@ Element Properties:
                         String. Default: ""
   threshold           : Identification thresholdfor object comparison versus objects in the gallery
                         flags: readable, writable
-                        Float. Range:               0 -               1 Default:             0.7 
+                        Float. Range:               0 -               1 Default:             0,7 
   tracker             : Enable position-based object tracker. The tracker assigns object_id to all tracked objects and smooths identification results over period of time
                         flags: readable, writable
                         Boolean. Default: false
