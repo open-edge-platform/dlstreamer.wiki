@@ -42,10 +42,10 @@ Element Properties:
                         flags: readable, writable
                         Enum "GstGVAMetaconvertConverterType" Default: 1, "json"
                            (0): tensor2text      - Tensor to text conversion
-                           (1): json             - Conversion to json file
-                           (2): dump-detection   - Dump detection
-                           (3): dump-classification - Dump classification
-                           (4): dump-tensors     - Dump tensors
+                           (1): json             - Conversion to GstGVAJSONMeta
+                           (2): dump-detection   - Dump detection to GST debug log
+                           (3): dump-classification - Dump classification to GST debug log
+                           (4): dump-tensors     - Dump tensors to GST debug log
                            (5): tensors-to-file  - Tensors to file
                            (6): add-fullframe-roi - Add fullframe ROI
   method              : Conversion method

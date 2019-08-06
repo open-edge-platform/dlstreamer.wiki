@@ -38,30 +38,16 @@ Element Properties:
   qos                 : Handle Quality-of-Service events
                         flags: readable, writable
                         Boolean. Default: false
-  method              : Publishing method. Set to one of: 'file', 'kafka' or 'mqtt'
+  method              : Publishing method. Set to one of: 'file'
                         flags: readable, writable
-                        String. Default: "file"
+                        Enum "GstGVAMetaPublishMethodType" Default: 0, "file"
+                           (0): file             - File publish
   filepath            : [method= file] Absolute path to output file for published inferences.
                         flags: readable, writable
                         String. Default: null
   outputformat        : [method= file] Output format of published file. Set to one of: 'stream' (raw inference per line) or 'batch' (each file holds array of JSON inferences)
                         flags: readable, writable
                         String. Default: "batch"
-  host                : [method= kafka | mqtt] Broker host
-                        flags: readable, writable
-                        String. Default: null
-  address             : [method= kafka | mqtt] Broker address
-                        flags: readable, writable
-                        String. Default: null
-  clientid            : [method= kafka | mqtt] Broker client identifier
-                        flags: readable, writable
-                        String. Default: null
-  topic               : [method= kafka | mqtt] Topic on which to send broker messages
-                        flags: readable, writable
-                        String. Default: null
-  timeout             : [method= kafka | mqtt] Broker timeout
-                        flags: readable, writable
-                        String. Default: null
   signal-handoffs     : Send signal before pushing the buffer
                         flags: readable, writable
                         Boolean. Default: false
