@@ -37,7 +37,7 @@ Paragraph 3 <b>[Install Gstreamer Video Analytics plugin](#install-gstreamer-vid
 
 Paragraph 4 <b>[Run samples](#run-samples)</b> describes how to run samples. The data preparation for this section is described in section 2. For docker image, the folders including video files and model files are mounted from host and environment variables are set; for host machine, only environment variables are set.
 
-Paragraph 5 <b>[Advanced usage](#advanced-usage)</b> describes more GVA plugin samples. It will show examples of how to convert the original CNN models in Caffe and TensorFlow into IR format by Intel<sup>&reg;</sup> Distribution of OpenVINO<sup>&#8482;</sup> Toolkit's [Model Optimizer](https://docs.openvinotoolkit.org/latest/_docs_MO_DG_prepare_model_convert_model_Converting_Model.html). The converted models will be used by the GVA inference elements.
+Paragraph 5 <b>[Advanced usage](#advanced-usage)</b> describes more GVA plugin samples. It will show examples of how to convert the original CNN models in Caffe and TensorFlow into IR format by OpenVINO<sup>&#8482;</sup> Toolkit's [Model Optimizer](https://docs.openvinotoolkit.org/latest/_docs_MO_DG_prepare_model_convert_model_Converting_Model.html). The converted models will be used by the GVA inference elements.
 
 # 2. Acquire data and sources <a name="acquire-data-and-sources"></a>
 
@@ -209,17 +209,17 @@ sudo apt update && sudo apt install -y --no-install-recommends \
        vainfo
 ```
 
-#### Download and install Intel<sup>&reg;</sup> Distribution of OpenVINO<sup>&#8482;</sup> Toolkit 2019 R2
-Please register and download [2019 R2](https://software.seek.intel.com/openvino-toolkit) Intel<sup>&reg;</sup> Distribution of OpenVINO<sup>&#8482;</sup> Toolkit for Linux. At the installation wizard, you will be offered 2 installation options. Please choose customizable package. When choosing components to install, <b>exclude OpenVX and MediaSDK</b>. After this, keep the default installation settings and start the installation process. 
-When installation finishes, you will be redirected to the Intel<sup>&reg;</sup> Distribution of OpenVINO<sup>&#8482;</sup> Toolkit Installation Guide. You may return to this Getting Started Guide to continue GVA plugin installation process.
+#### Download and install OpenVINO<sup>&#8482;</sup> Toolkit 2019 R2
+Please register and download [2019 R2](https://software.seek.intel.com/openvino-toolkit) OpenVINO<sup>&#8482;</sup> Toolkit for Linux. At the installation wizard, you will be offered 2 installation options. Please choose customizable package. When choosing components to install, <b>exclude OpenVX and MediaSDK</b>. After this, keep the default installation settings and start the installation process. 
+When installation finishes, you will be redirected to the OpenVINO<sup>&#8482;</sup> Toolkit Installation Guide. You may return to this Getting Started Guide to continue GVA plugin installation process.
 
 Now please run the installation script:
 ```sh
 sudo ./install_GUI.sh
 ```
 
-#### Install Intel<sup>&reg;</sup> Distribution of OpenVINO<sup>&#8482;</sup> Toolkit dependencies
-After successful installation you should get root folder /opt/intel/openvino (if you did not change it during Intel<sup>&reg;</sup> Distribution of OpenVINO<sup>&#8482;</sup> Toolkit installation). 
+#### Install OpenVINO<sup>&#8482;</sup> Toolkit dependencies
+After successful installation you should get root folder /opt/intel/openvino (if you did not change it during OpenVINO<sup>&#8482;</sup> Toolkit installation). 
 Navigate to this folder and install dependencies:
 ```sh
 cd /opt/intel/openvino/install_dependencies/
@@ -235,7 +235,7 @@ If output message includes "Number of platforms: 0", the driver is not installed
 <b>Reboot</b> after OpenCL driver installed successfully.
 
 
-#### Setup Intel<sup>&reg;</sup> Distribution of OpenVINO<sup>&#8482;</sup> Toolkit environment variables into current shell:
+#### Setup OpenVINO<sup>&#8482;</sup> Toolkit environment variables into current shell:
 ```sh
 source /opt/intel/openvino/bin/setupvars.sh
 ```
@@ -342,7 +342,7 @@ Folder ~/gva/gstreamer-plugins (was cloned during step 2.1) should include a lis
 
 
 <b>Note:</b> 
-* Always make sure to configure Intel<sup>&reg;</sup> Distribution of OpenVINO<sup>&#8482;</sup> Toolkit environment variables with file "setupvars.sh" before running samples:
+* Always make sure to configure OpenVINO<sup>&#8482;</sup> Toolkit environment variables with file "setupvars.sh" before running samples:
 ```sh
 source /opt/intel/openvino/bin/setupvars.sh
 ```
