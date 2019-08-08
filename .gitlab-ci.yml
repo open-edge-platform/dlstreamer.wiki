@@ -9,5 +9,6 @@ push_to_wiki:
         - cd wiki.git/
         - git remote add source ssh://git@gitlab.devtools.intel.com:29418/video-analytics/gstreamer-plugins.wiki.git
         - git fetch source
+        - git pull
         - git push source HEAD
         - echo "this script worked" 
