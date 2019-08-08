@@ -21,6 +21,7 @@
 Getting Started Guides archive:
 * [Getting Started Guide [R1.2]](Getting-Started-Guide-%5BR1.2%5D)
 * [Getting Started Guide [R1]](Getting-started-guide-%5Br1%5D)
+* [Getting Started Guide [R2]](Getting-started-guide-%5Br2%5D)
 
 
 [Contribute](contribute)
