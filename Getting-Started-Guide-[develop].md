@@ -165,6 +165,15 @@ Here is the meaning of some options in the command:
 
 After command `docker run`, you should be inside the docker image with GVA plugin installed; now go to <b>[Run samples](#run-samples)</b>.
 
+<b>Note:</b> if you want to use video from web camera as an input in sample `face_detection_and_classification.sh` you should mount the device with this command (add this command when running the container):   
+```sh
+-v /dev/video0:/dev/video0
+```
+Now you can run the sample with video from web camera:  
+```sh
+./face_detection_and_classification.sh /dev/video0
+```
+
 #### Run docker image with script <a name="run-docker-image-with-script"></a>
 
 Run help message and print the script usage:
