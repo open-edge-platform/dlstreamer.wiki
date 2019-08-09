@@ -41,4 +41,3 @@ Here is a set of some pre-trained models that we use for testing. You can take a
 | Model Name                                                                                                                                              | Model Proc  |
 |---------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------- |
 | [face-reidentification-retail-0095](https://docs.openvinotoolkit.org/R5/_docs_Retail_object_reidentification_face_mobilenet_based_onnx_0095_desc_face_reidentification_retail_0095.html)          | [face-reidentification-retail-0095.json](../blob/master/samples/model_proc/face-reidentification-retail-0095.json)                |
-

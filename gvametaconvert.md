@@ -1,5 +1,6 @@
 Metadata converter - convert inference results into human readable labels or json string
-```
+
+```sh
 Pad Templates:
   SRC template: 'src'
     Availability: Always
@@ -9,7 +10,7 @@ Pad Templates:
                   width: [ 1, 2147483647 ]
                  height: [ 1, 2147483647 ]
               framerate: [ 0/1, 2147483647/1 ]
-  
+
   SINK template: 'sink'
     Availability: Always
     Capabilities:
@@ -42,10 +43,10 @@ Element Properties:
                         flags: readable, writable
                         Enum "GstGVAMetaconvertConverterType" Default: 1, "json"
                            (0): tensor2text      - Tensor to text conversion
-                           (1): json             - Conversion to json file
-                           (2): dump-detection   - Dump detection
-                           (3): dump-classification - Dump classification
-                           (4): dump-tensors     - Dump tensors
+                           (1): json             - Conversion to GstGVAJSONMeta
+                           (2): dump-detection   - Dump detection to GST debug log
+                           (3): dump-classification - Dump classification to GST debug log
+                           (4): dump-tensors     - Dump tensors to GST debug log
                            (5): tensors-to-file  - Tensors to file
                            (6): add-fullframe-roi - Add fullframe ROI
   method              : Conversion method
