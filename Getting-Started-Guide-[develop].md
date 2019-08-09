@@ -332,7 +332,7 @@ cd ~/gva/gstreamer-plugins  # was cloned on step 2.1 of current instruction
 source /opt/intel/openvino/bin/setupvars.sh
 
 # Here and further, running samples, you need to enter the name of your video instead of "your-video".
-./samples/shell/face_detection_and_classification.sh ~/gva/data/video/your-video  # shell samples. 
+./samples/shell/face_detection_and_classification.sh $VIDEO_EXAMPLES_DIR/your-video  # shell samples. 
 ```
 ```sh
 ./samples/cpp/face_attributes/build_and_run.sh $VIDEO_EXAMPLES_DIR/your-video  # C++ samples
