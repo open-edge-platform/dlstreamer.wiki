@@ -1,21 +1,21 @@
-#compare_directories:
-#    stage: test
-#    only:
-#        - merge_request
-#    script:
-#        - git clone --bare https://${me}:${me_tocken_pass}@gitlab.devtools.intel.com/video-analytics/wiki.git
-#        - git clone --bare https://${me}:${me_tocken_pass}@gitlab.devtools.intel.com/video-analytics/wiki.git
-#        - comm -12 <(ls ###) <(ls ###) > diff
-#        - if [-n diff ]: then echo "rename file"
-#        - exit 1
-#        - fi
-#push_to_wiki:
-#    stage: deploy
-#    only:
-#        - master
-#    script:
-#        - cd wiki.git/
-#        - git remote add source https://${me}:${me_tocken_pass}@gitlab.devtools.intel.com/video-analytics/gstreamer-plugins.wiki.git
-#        - git fetch source
-#        - git push source HEAD
-#        - echo "this script worked" 
+compare_directories:
+    stage: test
+    only:
+        - merge_request
+    script:
+        - git clone --bare https://${me}:${me_tocken_pass}@gitlab.devtools.intel.com/video-analytics/wiki_internal.git
+        - git clone --bare https://${me}:${me_tocken_pass}@gitlab.devtools.intel.com/video-analytics/wiki.git
+        - comm -12 <(ls wiki_internal) <(ls wiki.git) > diff
+        - if [-n diff ]: then echo "rename file"
+        - exit 1
+        - fi
+push_to_wiki:
+    stage: deploy
+    only:
+        - master
+    script:
+        - cd wiki.git/
+        - git remote add source https://${me}:${me_tocken_pass}@gitlab.devtools.intel.com/video-analytics/gst-video-analytics.wiki.git
+        - git fetch source
+        - git push source HEAD
+        - echo "this script worked" 
