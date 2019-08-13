@@ -11,7 +11,9 @@ push_to_wiki:
             - rm -rf wiki.git
             - rm -rf wiki_internal.git
             - exit 1
-        - else 
+        - fi
+        - if [ -z diff ]
+            - then
             - cp wiki_internal.git/* wiki.git/
             - cd wiki.git
             - git remote add source https://${me}:${me_tocken_pass}@gitlab.devtools.intel.com/video-analytics/gst-video-analytics.wiki.git
