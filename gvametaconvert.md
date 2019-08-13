@@ -1,5 +1,6 @@
 Metadata converter - convert inference results into human readable labels or json string
-```
+
+```sh
 Pad Templates:
   SRC template: 'src'
     Availability: Always
@@ -9,7 +10,7 @@ Pad Templates:
                   width: [ 1, 2147483647 ]
                  height: [ 1, 2147483647 ]
               framerate: [ 0/1, 2147483647/1 ]
-  
+
   SINK template: 'sink'
     Availability: Always
     Capabilities:

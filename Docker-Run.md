@@ -1,6 +1,7 @@
 ## Run container
 
 ### Configure X server access
+
 Some samples from GStreamer Video Analytics image use GUI, that is why access to X server is needed. In order to allow connection to the host's system X server from docker container - issue following command to modify access list for your X server.
 
 ```sh
@@ -8,15 +9,17 @@ xhost local:root
 ```
 
 ### Docker run parameters
+
 GStreamer Video Analytics docker container requires following to be fully operational
-*  datasets
-*  models  
-In the command below you will find some variables you need to replace by path to the datasets and models. 
-*  GPU  
-Option `--privileged` required to allow docker container access host system's GPU. 
-*  mapping to host network (to access X server)  
-Option `--net=host` provides to container host network access needed for correct interaction with X server.
-* Files `~/Xauthority` and `/tmp/.X11-unix` mapped to the container are needed to ensure smooth authentication with X server
+
+- datasets
+- models
+  In the command below you will find some variables you need to replace by path to the datasets and models.
+- GPU
+  Option `--privileged` required to allow docker container access host system's GPU.
+- mapping to host network (to access X server)
+  Option `--net=host` provides to container host network access needed for correct interaction with X server.
+- Files `~/.Xauthority` and `/tmp/.X11-unix` mapped to the container are needed to ensure smooth authentication with X server
 
 The template of the command to run container is:
 
@@ -39,10 +42,9 @@ gstreamer-plugins:latest
 
 > If you are working under home directory, example below demonstrates how to run container
 
-*  *<intel_models_path>* -> `~/gstva/models/intel`
-*  *<common_models_path>* -> `~/gstva/models/common`
-*  *<video_datasets_path>* -> `~/gstva/video`
-
+- _<intel_models_path>_ -> `~/gstva/models/intel`
+- _<common_models_path>_ -> `~/gstva/models/common`
+- _<video_datasets_path>_ -> `~/gstva/video`
 
 And the final command for our how-to is:
 
@@ -64,4 +66,5 @@ gstreamer-plugins:latest
 ```
 
 ## Run samples
+
 Now you're able to [run samples](Build-and-Run#run-samples)
