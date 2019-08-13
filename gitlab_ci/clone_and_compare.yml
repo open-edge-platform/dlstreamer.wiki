@@ -1,7 +1,0 @@
-#!/bin/bash
-git clone --bare https://${me}:${me_tocken_pass}@gitlab.devtools.intel.com/video-analytics/wiki_internal.git
-git clone --bare https://${me}:${me_tocken_pass}@gitlab.devtools.intel.com/video-analytics/wiki.git
-comm -12 <(ls wiki_internal) <(ls wiki.git) > diff
-if [-n diff ]: then echo "rename file"
-exit 1
-fi
