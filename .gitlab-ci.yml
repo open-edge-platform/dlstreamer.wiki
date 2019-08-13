@@ -5,11 +5,15 @@ push_to_wiki:
         - git clone --bare https://${me}:${me_tocken_pass}@gitlab.devtools.intel.com/video-analytics/wiki.git
         - git clone --bare https://${me}:${me_tocken_pass}@gitlab.devtools.intel.com/video-analytics/wiki_internal.git
         - comm -12 <(ls wiki.git) <(ls wiki_internal.git) > diff
-        - if [ -n diff ]; then echo "rename file"; rm -rf wiki.git; rm -rf wiki_internal.git; exit 1
+        - if [ -n diff ]; then 
+            - echo "rename file"
+            - rm -rf wiki.git
+            - rm -rf wiki_internal.git
+            - exit 1
         - else 
-        - cp wiki_internal.git/* wiki.git/
-        - cd wiki.git
-        - git remote add source https://${me}:${me_tocken_pass}@gitlab.devtools.intel.com/video-analytics/gst-video-analytics.wiki.git
-        - git fetch source
-        - git push source HEAD
+            - cp wiki_internal.git/* wiki.git/
+            - cd wiki.git
+            - git remote add source https://${me}:${me_tocken_pass}@gitlab.devtools.intel.com/video-analytics/gst-video-analytics.wiki.git
+            - git fetch source
+            - git push source HEAD
         - fi
