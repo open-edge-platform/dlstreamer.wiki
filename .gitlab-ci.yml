@@ -14,6 +14,8 @@ push_to_wiki:
                 exit 1;
             else 
                 cd wiki/
+                git config user.name ${me}
+                git config user.email gitlab-runner@intel.com
                 git remote add source https://${me}:${me_tocken_pass}@gitlab.devtools.intel.com/video-analytics/gst-video-analytics.wiki.git
                 git pull -r source master
                 cp ../wiki_internal/* ./
@@ -21,8 +23,6 @@ push_to_wiki:
                 cat tmp
                 rm -rf tmp
                 rm -rf .gitlab-ci.yml
-                git config user.name ${me}
-                git config user.email gitlab-runner@intel.com
                 git add .
                 git commit -m "Common update"
                 git push source HEAD;
