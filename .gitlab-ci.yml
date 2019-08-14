@@ -22,7 +22,7 @@ push_to_wiki:
                 rm -rf tmp
                 rm -rf .gitlab-ci.yml
                 git config user.name ${me}
-                git config user.email pavel.bochenkov@intel.com
+                git config user.email gitlab-runner@intel.com
                 git add .
                 git commit -m "Common update"
                 git push source HEAD;
