@@ -13,9 +13,6 @@ push_to_wiki:
                 rm -rf wiki_internal
                 exit 1;
             else 
-#                cd wiki/
-#                git pull -r https://${me}:${me_tocken_pass}@gitlab.devtools.intel.com/video-analytics/gst-video-analytics.wiki.git
-#                cd ../
                 cp wiki_internal/* wiki/
                 cd wiki/
                 ls > tmp
