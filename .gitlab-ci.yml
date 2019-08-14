@@ -13,9 +13,14 @@ push_to_wiki:
                 rm -rf wiki_internal
                 exit 1;
             else 
+                cd wiki/
+                git pull -r https://${me}:${me_tocken_pass}@gitlab.devtools.intel.com/video-analytics/gst-video-analytics.wiki.git
+                cd ../
                 cp wiki_internal/* wiki
                 cd wiki
                 ls > tmp
+                cat tmp 
+                rm -rf tmp
                 git add .
                 git config user.name ${me}
                 git config user.email ${me_tocken_pass}
@@ -24,5 +29,4 @@ push_to_wiki:
                 git fetch source
                 git push source HEAD;
             fi
-        - cat tmp
         - echo "job success"
