@@ -13,8 +13,8 @@ push_to_wiki:
                 rm -rf wiki_internal
                 exit 1;
             else 
-                cp wiki_internal/* wiki
-                cd wiki
+                cp -r wiki/* wiki_internal/
+                cd wiki_internal
                 ls > tmp
                 cat tmp
                 rm -rf tmp
