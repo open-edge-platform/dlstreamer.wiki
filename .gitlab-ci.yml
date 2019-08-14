@@ -14,19 +14,18 @@ push_to_wiki:
                 exit 1;
             else 
                 cd wiki/
-                git config user.name ${me}
-                git config user.email ${me_tocken_pass}
                 git pull -r https://${me}:${me_tocken_pass}@gitlab.devtools.intel.com/video-analytics/gst-video-analytics.wiki.git
                 cd ../
-                cp wiki_internal/* wiki
-                cd wiki
+                cp wiki_internal/* wiki/
+                cd wiki/
                 ls > tmp
                 cat tmp 
                 rm -rf tmp
                 git add .
+                git config user.name ${me}
+                git config user.email ${me_tocken_pass}
                 git commit -m "Internal update"
                 git remote add source https://${me}:${me_tocken_pass}@gitlab.devtools.intel.com/video-analytics/gst-video-analytics.wiki.git
                 git fetch source
                 git push source HEAD;
             fi
-        - echo "job success"
