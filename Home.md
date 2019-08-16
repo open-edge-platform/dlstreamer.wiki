@@ -2,6 +2,6 @@
 
 Welcome to Gstreamer Video Analytics Plugin wiki pages! Here are some links you might consider useful:
 
-- [Repository README file](https://github.com/opencv/gst-video-analytics/blob/master/README.md)
-- [Getting started Guide [R2]](Getting-Started-Guide-%5BR2%5D)
-- [API reference](https://opencv.github.io/gst-video-analytics/)
+* [Repository README file](https://gitlab.devtools.intel.com/video-analytics/gst-video-analytics/blob/master/README.md)
+* [Getting started Guide [develop]](Getting-Started-Guide-%5Bdevelop%5D)
+* [API reference](https://video-analytics.gitlab-pages.devtools.intel.com/gst-video-analytics/)
