@@ -409,7 +409,7 @@ source /opt/intel/openvino/bin/setupvars.sh
 ```
 
 ## 5.2. Use TensorFlow models <a name="use-tensorflow-models"></a>
-### Example 1. Run object detection with yolov3 model 
+### Example 1. Run object detection with yolov3 model
 You can find more detailed instructions [here](https://docs.openvinotoolkit.org/2019_R2/_docs_MO_DG_prepare_model_convert_model_tf_specific_Convert_YOLO_From_Tensorflow.html), but here is the quick way:
 ```sh
 git clone https://github.com/mystic123/tensorflow-yolo-v3.git ~/gva/data/models/non_ir/yolov3  # download yolov3
