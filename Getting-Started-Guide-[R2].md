@@ -109,18 +109,18 @@ cd ~/gva/gst-video-analytics/docker  # was cloned on step 2.1 of current instruc
 ./build_docker_image.sh
 ```
 
-The build process runs automatically. It will build docker image `gstreamer-plugins:latest`.
+The build process runs automatically. It will build docker image `gst-video-analytics:latest`.
 When build process is completed, go to <b>[Run docker image](#run-docker-image)</b>
 
 ### 3.1.2. Run docker image <a name="run-docker-image"></a>
 
-Validate docker image `gstreamer-plugins:latest`:
+Validate docker image `gst-video-analytics:latest`:
 
 ```sh
-docker images | grep gstreamer-plugins | grep latest
+docker images | grep gst-video-analytics | grep latest
 ```
 
-This command will return a line with image `gstreamer-plugins:latest` description.
+This command will return a line with image `gst-video-analytics:latest` description.
 If the image is absent in your output, please take a step back to [Install in docker image](#install-in-docker-image).
 If validation is successfull, the docker image is ready to run. There are two options to run the docker image:
 
@@ -155,7 +155,7 @@ docker run -it --privileged --net=host \
 -v ~/gva/data/video:/root/video-examples:ro \
 -e VIDEO_EXAMPLES_DIR=/root/video-examples \
 \
-gstreamer-plugins:latest
+gst-video-analytics:latest
 ```
 
 Here is the meaning of some options in the command:
@@ -201,7 +201,7 @@ Run script:
 ```sh
 cd ~/gva/gst-video-analytics/docker  # essential
 export DATA_PATH=~/gva/data  # essential
-sudo ./run_docker_container.sh --video-examples-path=$DATA_PATH/video --intel-models-path=$DATA_PATH/models/intel --models-path=$DATA_PATH/models/common --image-name=gstreamer-plugins:latest
+sudo ./run_docker_container.sh --video-examples-path=$DATA_PATH/video --intel-models-path=$DATA_PATH/models/intel --models-path=$DATA_PATH/models/common --image-name=gst-video-analytics:latest
 ```
 
 After running the script, you should be inside the docker image with GVA plugin installed. Now go to <b>[Run samples](#run-samples)</b>.
