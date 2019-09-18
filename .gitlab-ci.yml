@@ -18,7 +18,8 @@ push_to_wiki:
             else 
                 git config user.name ${me}
                 git config user.email gitlab-runner@intel.com
-                cp ../wiki/* ./ && cp ../wiki_internal/* ./
+                cp -r ../wiki/* ./ 
+                cp ../wiki_internal/* ./
                 ls > tmp
                 cat tmp
                 rm -rf tmp
