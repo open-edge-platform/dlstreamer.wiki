@@ -81,8 +81,8 @@ Element Properties:
   gpu-streams         : Use multiple inference streams/instances for better 
                         parallelization and affinity on GPU. Default mode is auto
                         flags: readable, writable
-                        Unsigned Integer. Range: 0 - 4294967295 Default: 0
-  infer-config        : Comma separated list of KEY=VALUE parameters for Inference
+                        Unsigned Integer. Range: 0 - 4294967295 Default: 0 
+  infer-config        : Comma separated list of KEY=VALUE parameters for Inference 
                         Engine configuration
                         flags: readable, writable
                         String. Default: ""
