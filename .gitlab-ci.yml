@@ -9,7 +9,7 @@ push_to_wiki:
         - rm -f ./gst-video-analytics.wiki/.gitlab-ci.yml
         - cd gst-video-analytics.wiki/
         - git status
-        - git config user.name ${me}
+        - git config user.name
         - git config user.email gitlab-runner@intel.com
         - git add .
         - git commit -m "Common update"
