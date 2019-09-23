@@ -6,3 +6,4 @@ Click to the following links for list and description of element properties, in 
 * [gvametaconvert](gvametaconvert)
 * [gvametapublish](gvametapublish)
 * [gvawatermark](gvawatermark)
+* [gvafpscounter](gvafpscounter)
