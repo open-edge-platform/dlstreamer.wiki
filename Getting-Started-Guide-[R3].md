@@ -314,7 +314,7 @@ Check GVA plugin installation:
 The last command should output GVA elements like `gvadetect`, `gvaclassify`, etc. If not, the environment is not ready to run samples. Please check if the folders set by `GST_PLUGIN_PATH` variable and the content in these folders with GVA plugin `.so` files exist.
 
 ## Run samples
-Use the following command to run the basic samples:
+If you used host machine to build GVA plugin, please use the following command to run the basic samples:
 
 ```sh
 cd ~/gva/gst-video-analytics  # was cloned on step 2.1 of current instruction
