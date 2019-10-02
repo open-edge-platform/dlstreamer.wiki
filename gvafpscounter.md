@@ -1,9 +1,10 @@
+```
 Pad Templates:
   SINK template: 'sink'
     Availability: Always
     Capabilities:
       ANY
-  
+
   SRC template: 'src'
     Availability: Always
     Capabilities:
@@ -33,4 +34,5 @@ Element Properties:
                         String. Default: "1" Write only
   skip-frames         : The number of frames that will be skipped before measuring fps
                         flags: readable, writable
-                        Unsigned Integer. Range: 0 - 4294967295 Default: 0 
+                        Unsigned Integer. Range: 0 - 4294967295 Default: 0
+```

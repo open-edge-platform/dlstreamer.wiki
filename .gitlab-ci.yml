@@ -1,30 +1,19 @@
 push_to_wiki:
     only:
-        - master
+        - internal
     script:
         - git clone https://${me}:${me_tocken_pass}@gitlab.devtools.intel.com/video-analytics/wiki.git
-        - git clone https://${me}:${me_tocken_pass}@gitlab.devtools.intel.com/video-analytics/wiki_internal.git
         - git clone https://${me}:${me_tocken_pass}@gitlab.devtools.intel.com/video-analytics/gst-video-analytics.wiki.git
+        - mkdir tmp && mv -f ./gst-video-analytics.wiki/* ./tmp && rm -rf ./tmp
+        - cp -r ./wiki/* ./gst-video-analytics.wiki
+        - rm -f ./gst-video-analytics.wiki/.gitlab-ci.yml
         - cd gst-video-analytics.wiki/
-        - git remote add source https://${me}:${me_tocken_pass}@gitlab.devtools.intel.com/video-analytics/gst-video-analytics.wiki.git
-        - comm -12 <(ls wiki) <(ls wiki_internal) > diff
-        - val=`cat diff`
-        - |
-            if [ -s diff ] && [ ${val} != _Sidebar.md ];  then
-                echo "rename file"
-                rm -rf wiki
-                rm -rf wiki_internal
-                exit 1;
-            else 
-                git config user.name ${me}
-                git config user.email gitlab-runner@intel.com
-                cp -r ../wiki/* ./ 
-                cp ../wiki_internal/* ./
-                ls > tmp
-                cat tmp
-                rm -rf tmp
-                rm -rf .gitlab-ci.yml
-                git add .
-                git commit -m "Common update"
-                git push source HEAD;
-            fi
+        - git status
+        - git config user.name
+        - git config user.email gitlab-runner@intel.com
+        - git add .
+        - git commit -m "Common update"
+        - git push origin HEAD
+        - cd ..
+        - rm -rf wiki
+        - rm -rf gst-video-analytics.wiki
