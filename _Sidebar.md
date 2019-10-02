@@ -5,7 +5,7 @@
 4. [Run samples](Getting-Started-Guide-%5BR3%5D#run-samples)
 5. [Advanced usage](Getting-Started-Guide-%5BR3%5D#advanced-usage)
 
-[GStreamer Video Analytics Plugin](https://gitlab.devtools.intel.com/video-analytics/gst-video-analytics/blob/master/README.md)
+[GStreamer Video Analytics Plugin](https://github.com/opencv/gst-video-analytics/blob/master/README.md)
 * [Data Flow](Data-flow)
 * [Meta Data](Metadata)
 * [Gst Elements](Elements)
