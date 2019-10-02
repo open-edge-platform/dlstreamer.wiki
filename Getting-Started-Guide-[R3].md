@@ -1,19 +1,16 @@
 # Table of contents
 1.&nbsp;&nbsp;[Introduction](#introduction)  
 2.&nbsp;&nbsp;[Acquire data and sources](#acquire-data-and-sources)  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2.1.&nbsp;&nbsp;[Clone Gstreamer Video Analytics repository](#clone-gstreamer-video-analytics-repository)  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2.1.&nbsp;&nbsp;[Clone Gstreamer* Video Analytics repository](#clone-gstreamer-video-analytics-repository)  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2.2.&nbsp;&nbsp;[Download models in IR format](#download-models)  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2.3.&nbsp;&nbsp;[Prepare video files](#prepare-video-files)  
-3.&nbsp;&nbsp;[Install Gstreamer Video Analytics plugin](#install-gstreamer-video-analytics-plugin)  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3.1.&nbsp;&nbsp;[Install in docker image](#install-in-docker-image)  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3.1.1&nbsp;&nbsp;[Build docker image from sources](#build-docker-image-from-sources)  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3.1.2&nbsp;&nbsp;[Download pre-built docker image](#download-pre-built-docker-image)  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3.1.3&nbsp;&nbsp;[Run docker image](#run-docker-image)  
+3.&nbsp;&nbsp;[Install Gstreamer* Video Analytics plugin](#install-gstreamer-video-analytics-plugin)  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3.1.&nbsp;&nbsp;[Install in Docker* image](#install-in-docker-image)  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3.2.&nbsp;&nbsp;[Install on host machine](#install-on-host-machine)  
 4.&nbsp;&nbsp;[Run samples](#run-samples)  
 5.&nbsp;&nbsp;[Advanced usage](#advanced-usage)  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;5.1.&nbsp;&nbsp;[Use Caffe models](#use-caffe-models)  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;5.2.&nbsp;&nbsp;[Use TensorFlow models](#use-tensorflow-models)  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;5.1.&nbsp;&nbsp;[Use Caffe* models](#use-caffe-models)  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;5.2.&nbsp;&nbsp;[Use TensorFlow* models](#use-tensorflow-models)  
 
 # 1. Introduction <a name="introduction"></a>
 
@@ -33,9 +30,9 @@ This article is divided into the following sections:
 
 Paragraph 2 <b>[Acquire data and sources](#acquire-data-and-sources)</b> describes what data to prepare on host machine. GVA plugin uses OpenVINO<sup>&#8482;</sup> Toolkit's Inference Engine which uses CNN (Convolutional Neural Network) models in IR (Intermediate Representation) format. IR format includes a pair of files: .xml for describing topology and .bin containing weights. The input video files will be also required.
 
-Paragraph 3 <b>[Install Gstreamer Video Analytics plugin](#install-gstreamer-video-analytics-plugin)</b> describes two options to install GVA plugin: on a docker image or on host machine. If you choose docker image, you can either build it by yourself or download the pre-built version. If you choose host machine, you will need to build GVA plugin from source.
+Paragraph 3 <b>[Install Gstreamer Video Analytics plugin](#install-gstreamer-video-analytics-plugin)</b> describes two options to install GVA plugin: on a Docker image or on host machine. If you choose Docker image, you can either build it by yourself or download the pre-built version. If you choose host machine, you will need to build GVA plugin from source.
 
-Paragraph 4 <b>[Run samples](#run-samples)</b> describes how to run samples. The data preparation for this section is described in section 2. For docker image, the folders including video files and model files are mounted from host and environment variables are set; for host machine, only environment variables are set.
+Paragraph 4 <b>[Run samples](#run-samples)</b> describes how to run samples. The data preparation for this section is described in section 2. For Docker image, the folders including video files and model files are mounted from host and environment variables are set; for host machine, only environment variables are set.
 
 Paragraph 5 <b>[Advanced usage](#advanced-usage)</b> describes more GVA plugin samples. It will show examples of how to convert the original CNN models in Caffe* and TensorFlow* into IR format by OpenVINO<sup>&#8482;</sup> Toolkit's [Model Optimizer](https://docs.openvinotoolkit.org/latest/_docs_MO_DG_prepare_model_convert_model_Converting_Model.html). The converted models will be used by the GVA inference elements.
 
@@ -54,7 +51,7 @@ mkdir ~/gva/data/video
 ## 2.1. Clone Gstreamer Video Analytics repository <a name="clone-gstreamer-video-analytics-repository"></a>
 ```sh
 # Download GVA repository
-git clone https://gitlab.devtools.intel.com/video-analytics/gst-video-analytics.git ~/gva/gst-video-analytics
+git clone https://github.com/opencv/gst-video-analytics ~/gva/gst-video-analytics
 cd ~/gva/gst-video-analytics
 git submodule init
 git submodule update
@@ -82,16 +79,16 @@ GVA plugin is not distributed with any video files. Make sure videos are in h264
 
 There are two options to install GVA plugin:
 
-* <b>[Install in docker image](#install-in-docker-image)</b> (recommended). Installation of GVA plugin and its dependencies will be performed in a docker image on the host. Host environment will not be mofidied; GVA plugin will be used from inside a running docker container. 
+* <b>[Install in Docker image](#install-in-docker-image)</b> (recommended). Installation of GVA plugin and its dependencies will be performed in a docker image on the host. Host environment will not be mofidied; GVA plugin will be used from inside a running docker container. 
 * <b>[Install on host machine](#install-on-host-machine)</b> GVA plugin and its dependencies will be installed and built directly on host. This will modify the host system. Installation process will take more time.
 
-## 3.1. Install in docker image <a name="install-in-docker-image"></a>
+## 3.1. Install in Docker image <a name="install-in-docker-image"></a>
 
 ### 3.1.1. Install [Docker CE](https://docs.docker.com/install/)
 
-### 3.1.2. Acquire docker image
+### 3.1.2. Acquire Docker image
 
-#### Build docker image from sources <a name="build-docker-image-from-sources"></a>
+#### Build Docker image from sources <a name="build-docker-image-from-sources"></a>
 Run the following commands to start build process:
 
 1. If you want to use open source version of OpenVINO<sup>&#8482;</sup> Toolkit, please use this command:
@@ -106,23 +103,23 @@ cd ~/gva/gst-video-analytics/docker  # was cloned on step 2.1 of current instruc
 ```
 <b>Note: if you want to use HDDL device, you should use binary version (option #2)</b>
 
-The build process runs automatically. It will build docker image `gst-video-analytics:latest`.  
-When build process is completed, go to <b>[Run docker image](#run-docker-image)</b>
+The build process runs automatically. It will build Docker image `gst-video-analytics:latest`.  
+When build process is completed, go to <b>[Run Docker image](#run-docker-image)</b>
 
-### 3.1.3. Run docker image <a name="run-docker-image"></a>
+### 3.1.3. Run Docker image <a name="run-docker-image"></a>
 
-Validate docker image `gst-video-analytics:latest`:
+Validate Docker image `gst-video-analytics:latest`:
 ```sh
 docker images | grep gst-video-analytics | grep latest
 ```
 This command will return a line with image `gst-video-analytics:latest` description. 
-If the image is absent in your output, please take a step back to [Install in docker image](#install-in-docker-image).  
-If validation is successfull, the docker image is ready to run. There are two options to run the docker image:
-* <b>[Run docker image with command](#run-docker-container-with-command)</b>
-* <b>[Run docker image with script](#run-docker-container-with-script)</b>
+If the image is absent in your output, please take a step back to [Install in Docker image](#install-in-docker-image).  
+If validation is successfull, the docker image is ready to run. There are two options to run the Docker image:
+* <b>[Run Docker image with command](#run-docker-container-with-command)</b>
+* <b>[Run Docker image with script](#run-docker-container-with-script)</b>
 
-#### Run docker image with command <a name="run-docker-image-with-command"></a>
-Some GVA plugin samples use display, so the following command should be used to connect the host's system X server from the docker image:
+#### Run Docker image with command <a name="run-docker-image-with-command"></a>
+Some GVA plugin samples use display, so the following command should be used to connect the host's system X server from the Docker image:
 ```sh
 xhost local:root
 ```
@@ -149,13 +146,13 @@ docker run -it --privileged --net=host \
 gst-video-analytics:latest
 ```
 Here is the meaning of some options in the command:
-* Option `--privileged` is required for docker container to access the host system's GPU
+* Option `--privileged` is required for Docker container to access the host system's GPU
 * Option `--net=host` provides host network access to container. It is needed for correct interaction with X server
 * Files `~/.Xauthority` and `/tmp/.X11-unix` mapped to the container are needed to ensure smooth authentication with X server
-* `-v` instances are needed to map host system directories inside docker container
-* `-e` instances set docker container environment variables. Samples need them some of them set correctly to operate. Proxy variables are needed if host is behind firewall.
+* `-v` instances are needed to map host system directories inside Docker container
+* `-e` instances set Docker container environment variables. Samples need them some of them set correctly to operate. Proxy variables are needed if host is behind firewall.
 
-After command `docker run`, you should be inside the docker image with GVA plugin installed; now go to <b>[Run samples](#run-samples)</b>.
+After command `docker run`, you should be inside the Docker image with GVA plugin installed; now go to <b>[Run samples](#run-samples)</b>.
 
 <b>Note:</b> if you want to use video from web camera as an input in sample `face_detection_and_classification.sh` you should mount the device with this command (add this command when running the container):   
 ```sh
@@ -165,7 +162,7 @@ Now you can run the sample with video from web camera:
 ```sh
 ./face_detection_and_classification.sh /dev/video0
 ```
-#### Run docker image with script <a name="run-docker-image-with-script"></a>
+#### Run Docker image with script <a name="run-docker-image-with-script"></a>
 
 Run help message and print the script usage:
 ```sh
@@ -183,7 +180,7 @@ cd ~/gva/gst-video-analytics/docker  # essential
 export DATA_PATH=~/gva/data  # essential
 sudo ./run_docker_container.sh --video-examples-path=$DATA_PATH/video --intel-models-path=$DATA_PATH/models/intel --models-path=$DATA_PATH/models/common --image-name=gst-video-analytics:latest
 ```
-After running the script, you should be inside the docker image with GVA plugin installed. Now go to <b>[Run samples](#run-samples)</b>.
+After running the script, you should be inside the Docker image with GVA plugin installed. Now go to <b>[Run samples](#run-samples)</b>.
 
 ## 3.2. Install on host machine <a name="install-on-host-machine"></a>
 The instruction of this section is validated on Ubuntu 18.04
@@ -298,7 +295,7 @@ export GST_PLUGIN_PATH=$GST_PLUGIN_PATH:~/gva/gst-video-analytics/build/intel64/
 ```
 <b>Note:</b> the commands in "export environment variables" section are required each time to use GVA plugin. To set these environment variables automatically, you can add these commands to file `~/.bashrc`.
 
-The manual installation on the host machine may have environment issues; if this happens, please consider other ways we recommend - <b>[Install in docker image](#install-in-docker-image)</b>.
+The manual installation on the host machine may have environment issues; if this happens, please consider other ways we recommend - <b>[Install in Docker image](#install-in-docker-image)</b>.
 
 Also, you can create an issue on GitHub [here](https://github.com/opencv/gst-video-analytics/issues).
 
@@ -336,7 +333,7 @@ Sample `face_detection_and_classification.sh` supports input from web camera. To
 ./face_detection_and_classification.sh /dev/video0
 ```
 
-Folder ~/gva/gst-video-analytics (was cloned during step 2.1) should include a list of shell samples in sub-directory ~/gva/gst-video-analytics/samples/shell which is described in README.md file. You can also check this document [online](https://gitlab.devtools.intel.com/video-analytics/gstreamer-plugins/blob/master/samples/shell/README.md).
+Folder ~/gva/gst-video-analytics (was cloned during step 2.1) should include a list of shell samples in sub-directory ~/gva/gst-video-analytics/samples/shell which is described in README.md file. You can also check this document [online](https://github.com/opencv/gst-video-analytics/blob/master/samples/shell/README.md).
 
 <b>Note:</b> 
 * Always make sure to configure OpenVINO<sup>&#8482;</sup> Toolkit environment variables with file "setupvars.sh" before running samples:
