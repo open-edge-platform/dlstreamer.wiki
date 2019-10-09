@@ -1,9 +1,9 @@
-[Getting Started Guide [R3]](Getting-Started-Guide-%5BR3%5D)
-1. [Introduction](Getting-Started-Guide-%5BR3%5D#introduction)
-2. [Acquire data and sources](Getting-Started-Guide-%5BR3%5D#acquire-data-and-sources)
-3. [Install Gstreamer Video Analytics plugin](Getting-Started-Guide-%5BR3%5D#install-gstreamer-video-analytics-plugin)
-4. [Run samples](Getting-Started-Guide-%5BR3%5D#run-samples)
-5. [Advanced usage](Getting-Started-Guide-%5BR3%5D#advanced-usage)
+[Getting Started Guide [R3.1 2019]](Getting-Started-Guide-%5BR3.1%202019%5D)
+1. [Introduction](Getting-Started-Guide-%5BR3.1%202019%5D#introduction)
+2. [Acquire data and sources](Getting-Started-Guide-%5BR3.1%202019%5D#acquire-data-and-sources)
+3. [Install Gstreamer Video Analytics plugin](Getting-Started-Guide-%5BR3.1%202019%5D#install-gstreamer-video-analytics-plugin)
+4. [Run samples](Getting-Started-Guide-%5BR3.1%202019%5D#run-samples)
+5. [Advanced usage](Getting-Started-Guide-%5BR3.1%202019%5D#advanced-usage)
 
 [GStreamer Video Analytics Plugin](https://github.com/opencv/gst-video-analytics/blob/master/README.md)
 * [Data Flow](Data-flow)
@@ -20,9 +20,10 @@
 * [API reference](https://opencv.github.io/gst-video-analytics/)
 
 Getting Started Guides archive:
-* [Getting Started Guide [R2]](Getting-Started-Guide-%5BR2%5D)
-* [Getting Started Guide [R1.2]](Getting-Started-Guide-%5BR1.2%5D)
-* [Getting Started Guide [R1]](Getting-started-guide-%5Br1%5D)
+* [Getting Started Guide [R3 2019]](Getting-Started-Guide-%5BR3%202019%5D)
+* [Getting Started Guide [R2 2019]](Getting-Started-Guide-%5BR2%202019%5D)
+* [Getting Started Guide [R1.2 2019]](Getting-Started-Guide-%5BR1.2%202019%5D)
+* [Getting Started Guide [R1 2019]](Getting-started-guide-%5Br1%5D)
 
 
 [Contribute](contribute)
