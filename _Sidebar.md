@@ -12,6 +12,7 @@
   * [gvainference](gvainference)
   * [gvadetect](gvadetect)
   * [gvaclassify](gvaclassify)
+  * [gvatrack](gvatrack)
   * [gvaidentify](gvaidentify)
   * [gvametaconvert](gvametaconvert)
   * [gvawatermark](gvawatermark)
