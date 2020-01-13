@@ -1,12 +1,12 @@
-The DL model inference in general takes tensor data on input and output.
-The tensor is abstract N-dimension array, in GStreamer plugins it stored under frame [Metadata](Metadata) using flexible key-value container GstStructure.
+The DL model inference in general works with tensor data on input and output.
+The tensor is abstract N-dimension array, in GStreamer inference plugins it stored under frame [Metadata](Metadata) using flexible key-value container [GstStructure](https://gstreamer.freedesktop.org/documentation/gstreamer/gststructure.html).
 The C++ class **GVA::Tensor** with [**header-only implementation**](blob/master/gst-libs/gst/videoanalytics/gva_roi_meta.h#L59) helps C++ applications access the tensor data.
 
-The DL model inference integration into real application typically involves model-specific pre-processing and post-processing logic.
-GStreamer plugins support pre-/post-processing for most popular model topologies and use-cases, configurable via JSON file format as described in [Model-preparation](Model-preparation)
-There are several options in case your GStreamer pipeline contains model with pre-/post-processing not supported natively by gvadetect/gvaclassify elements.
+The DL model inference integration into real application typically involves model specific pre-processing and post-processing logic.
+GStreamer inference plugins support pre-/post-processing for many popular model topologies and use-cases, configurable via JSON file format as described in [Model-preparation](Model-preparation).
 
-1. Consume tensor data and parse/convert it on application side
+If specific model pre-/post-processing not supported, there are several options to customize GStreamer pipeline or offload processing logic to application:
+1. Consume tensor data and parse/convert/process it on application side
 2. Set C/Python callback in the middle of GStreamer pipeline
 3. Insert gvapython element and provide Python callback function
 4. Insert new GStreamer element implemented on C/C++
