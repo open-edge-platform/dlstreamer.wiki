@@ -119,4 +119,4 @@ source /opt/intel/openvino/bin/setupvars.sh
 
 ## Build GVA plugins
 
-Now you're able to continue and [build GVA plugins](Build-on-host-machine#build-gva-plugins)
+Now you're able to continue and [build GVA plugins](Build-on-host-machine#2-build-gva-plugins)
