@@ -37,7 +37,7 @@ docker run -it --privileged --net=host \
 -v <video_datasets_path>:/root/video-examples:ro \
 -e VIDEO_EXAMPLES_DIR=/root/video-examples \
 \
-gstreamer-plugins:latest
+gst-video-analytics:latest
 ```
 
 > If you are working under home directory, example below demonstrates how to run container
@@ -62,9 +62,9 @@ docker run -it --privileged --net=host \
 -v ~/gstva/video:/root/video-examples:ro \
 -e VIDEO_EXAMPLES_DIR=/root/video-examples \
 \
-gstreamer-plugins:latest
+gst-video-analytics:latest
 ```
 
 ## Run samples
 
-Now you're able to [run samples](Build-and-Run#run-samples)
+Now go to [Run samples](Build-and-Run#run-samples)

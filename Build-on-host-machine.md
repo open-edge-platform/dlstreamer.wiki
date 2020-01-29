@@ -1,14 +1,14 @@
-## Build dependencies
+Currently we support Ubuntu 18.04. It allows to get full GVA plugins experience on physical machine with Ubuntu 18.04. It uses default Gstreamer* version from Ubuntu repos and iHD driver, which engage media acceleration for encode/decode operations.
 
-Currently we support building on Ubuntu 18.04. It allows you to get full GVA plugins experience on physical machine with Ubuntu 18.04. It uses default Gstreamer version from Ubuntu repos and iHD driver. These engage media acceleration for encode/decode operations.
+## 1. Build dependencies
 
-For instruction how to build dependencies on Ubuntu 18.04 follow this [link](Build-dependencies-Ubuntu-18.04,-Gstreamer-pre-built,-software-and-hardware-decode)
+Follow [instructions](Build-dependencies-Ubuntu-18.04,-Gstreamer-pre-built,-software-and-hardware-decode) on how to build dependencies on Ubuntu 18.04.
 
-## Build GVA plugins
+## 2. Build GVA plugins
 
-After you went through one of above instructions and built dependencies, you must build GVA plugins:
+Please make sure that you built dependencies (previous step). Now build GVA plugins:
 
-- Clone this repo, if you haven't done this yet:
+- Clone repository:
 
   ```sh
   cd ~
@@ -21,24 +21,23 @@ After you went through one of above instructions and built dependencies, you mus
   export GST_PLUGIN_PATH=$GST_PLUGIN_PATH:~/gst-video-analytics/build/intel64/Release/lib
   ```
 
-- Before you start building a project, you need:
+- Download the gtest submodule for testing. To do this, go to the project folder and execute the following commands:
 
-  - to download the gtest submodule for testing. To do this, go to the project folder and execute the following commands:
 
     ```sh
     git submodule init
     git submodule update
     ```
 
-  - and to set the environment variables needed for IE OpenVINO:
+- Set the environment variables needed for OpenVINO<sup>&#8482;</sup> Toolkit's Inference Engine:
 
     ```sh
-    source /opt/intel/computer_vision_sdk/bin/setupvars.sh
+    source /opt/intel/openvino/bin/setupvars.sh
     ```
 
-- Build
+- Build:
 
-  - Release:
+  - Usign Cmake:
 
     ```sh
     cd ~/gst-video-analytics
@@ -48,18 +47,19 @@ After you went through one of above instructions and built dependencies, you mus
     make -j8
     ```
 
-    or just run script
+   - Usign script:
 
     ```sh
     cd ~/gst-video-analytics/scripts/
     ./build.sh
     ```
 
-## Acquire datasets, models and more
+## 3. Acquire datasets, models and video files
 
 Before running samples, you should make sure you have video files, models, etc. which are needed:
 
-1. Create folders next to gst-video-analytics:
+
+*  Create folders next to gst-video-analytics:
 
    ```sh
    cd ~
@@ -68,10 +68,10 @@ Before running samples, you should make sure you have video files, models, etc. 
    mkdir video-examples
    mkdir datasets
    ```
+   
+*  Get models:
 
-2. Get models:
-
-   - Use model_downloader from installed openvino package. More information about model_downloader [here](https://github.com/opencv/open_model_zoo).
+   - Use model_downloader from installed OpenVINO<sup>&#8482;</sup> package. More information about model_downloader can be found [here](https://github.com/opencv/open_model_zoo).
 
    ```sh
    # Navigate to model_downloader.py
@@ -85,22 +85,20 @@ Before running samples, you should make sure you have video files, models, etc. 
    python3 downloader.py --list ~/gst-video-analytics/samples/model_downloader_configs/raw_models.LST -o ~/gstva/raw_models
    ```
 
-   Intel models can be used without convertation.
-
-   For download other models use:
+   Intel® models can be used without convertation. To download other models use:
 
    ```sh
    python3 downloader.py --name <model-name> -o <output_models_dir>
    ```
 
-   - Convert arbitrary model to IR format with model-optimizer from installed openvino package. More information about model_optimizer [here](https://software.intel.com/en-us/articles/OpenVINO-ModelOptimizer).
+   - Convert arbitrary model to IR (Intermediate Representation) format with Model Optimizer from installed OpenVINO<sup>&#8482;</sup> package. More information about Model Optimizer please visit [this page](https://software.intel.com/en-us/articles/OpenVINO-ModelOptimizer).
 
    ```sh
    # Navigate to model_optimizer
    cd /opt/intel/openvino/deployment_tools/model_optimizer/
    ```
 
-   Setup environment using [Installation instructions](https://github.com/opencv/dldt/blob/2018/model-optimizer/README.md).
+   - Setup environment using [Installation instructions](https://github.com/opencv/dldt/blob/2019/model-optimizer/README).
 
    Convert ssd300 model:
 
@@ -119,9 +117,9 @@ Before running samples, you should make sure you have video files, models, etc. 
    python mo.py --framework caffe --input_model  ~/gstva/raw_models/mobilenet-ssd/mobilenet-ssd.caffemodel --input_proto ~/gstva/raw_models/mobilenet-ssd/mobilenet-ssd.prototxt --data_type FP32 --mean_values data[127.5,127.5,127.5] --scale_values data[127.50223128904757] --output_dir ~/gstva/models/common/mobilenet-ssd-fp32/
    ```
 
-   Get and convert yolov3 model. More detailed instructions [here](https://docs.openvinotoolkit.org/2019_R1/_docs_MO_DG_prepare_model_convert_model_tf_specific_Convert_YOLO_From_Tensorflow.html).
+   Get and convert Yolov3 model. More detailed instructions [here](https://docs.openvinotoolkit.org/latest/_docs_MO_DG_prepare_model_convert_model_tf_specific_Convert_YOLO_From_Tensorflow.html).
 
-   Use model optimizer virtualenv.
+   Use Model Optimizer's virtualenv.
 
    ```sh
    cd ~/gstva/raw_models
@@ -137,7 +135,7 @@ Before running samples, you should make sure you have video files, models, etc. 
    python convert_weights_pb.py --class_names coco.names --data_format NHWC --weights_file yolov3.weights --size 416
    ```
 
-   To generate the IR of the YOLOv3 TensorFlow model, run:
+   To generate the IR of the Yolov3 TensorFlow* model, run:
 
    ```sh
    # Optimize model
@@ -158,22 +156,25 @@ Before running samples, you should make sure you have video files, models, etc. 
    ...
    ```
 
-   Install the following version of tensorflow:
+   Install the following version of TensorFlow*:
 
    ```sh
    pip install tensorflow==1.12.0 --upgrade
    ```
 
-3. GVA plugin is not distributed with any video files. Make sure videos are in h264 or mp4 format. You can supply your own or use freely licensed content from sites like Pexels. Any video with cars, pedestrians, humans, human faces can be used. Refer to following commands to copy downloaded video files to ~/gva/data/video directory:
+
+*  Prepare video files
+
+   GVA plugin is not distributed with any video files. Make sure videos are in h264 or mp4 format. You can supply your own or use freely licensed content from websites like [Pexels](https://www.pexels.com/videos). Any video with cars, pedestrians, humans, human faces can be used. Refer to following commands to copy downloaded video files to ~/gva/data/video directory:
 
 ```sh
 # uncomment below and use with appropriate videos path
 # cp <path/to/downloaded/videos/folder>/* ~/gva/data/video
 ```
 
-## Run tests [OPTIONAL]
+## 4. Run tests [OPTIONAL]
 
-For testing, the set environment variables are required:
+For testing, set environment variables are required:
 
 - MODELS_PATH - folder or their set, which contains the models obtained using model_downloader or your own, converted using model_optimizer.
 - VIDEO_EXAMPLES_DIR - a folder with videos in which you want to test the operation of our plugin.
@@ -183,7 +184,7 @@ For testing, the set environment variables are required:
   export MODELS_PROC_PATH=~/gst-video-analytics/samples/model_proc
   ```
 
-A detailed description can be found below.
+Detailed description can be found below.
 
 Run tests:
 
@@ -199,12 +200,12 @@ cd ~/gst-video-analytics/build
 ctest
 ```
 
-## Run samples
+## 5. Run samples
 
 ### Setup environment
 
-**Before you run the examples, you must properly configure the environment variables.**
-To do this, you must define the following variables:
+**Before you run the examples, please properly configure the environment variables.**
+To do this, define the following variables:
 
 - MODELS_PATH - folder or their set, which contains the models obtained using model_downloader or your own, converted using model_optimizer. For example:
 
@@ -224,4 +225,8 @@ To do this, you must define the following variables:
   export GST_PLUGIN_PATH=$GST_PLUGIN_PATH:~/gst-video-analytics/build/intel64/Release/lib
   ```
 
-Now you're able to [run samples](Build-and-Run#run-samples)
+Now go to [Run samples](Build-and-Run#run-samples)
+
+```sh
+* Other names and brands may be claimed as the property of others.
+```

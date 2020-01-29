@@ -6,12 +6,12 @@ cd gst-video-analytics/docker
 ./build_docker_image.sh
 ```
 
-You can go and take a cup of coffee while it is being built. Above command will build docker image named `gstreamer-plugins:latest`.
+You can go and take a cup of coffee while it is being built. Above command will build docker image named `gst-video-analytics:latest`.
 You will be able to run this via instructions below.
 
 ## Acquire datasets, models and more
 
-Now, after you acquired `gstreamer-plugins` image, you are ready to run container. But before doing such, you should do some pre-actions to be able to mount video files, models, etc. to container:
+Now, after you acquired `gst-video-analytics` image, you are ready to run container. But before doing such, you should do some pre-actions to be able to mount video files, models, etc. to container:
 
 1. Create temporary folder somewhere you would like to work (e.g. `~`) and a few more for models and datasets:
 
@@ -56,7 +56,7 @@ Now, after you acquired `gstreamer-plugins` image, you are ready to run containe
      cd ~/dldt/model-optimizer
      ```
 
-     Setup environment using [Installation instructions](https://github.com/opencv/dldt/blob/2018/model-optimizer/README.md).
+     Setup environment using [Installation instructions](https://github.com/opencv/dldt/blob/2019/model-optimizer/README).
 
      Convert ssd300 model:
 
@@ -133,7 +133,7 @@ Now, after you acquired `gstreamer-plugins` image, you are ready to run containe
 
 ## Run docker container
 
-Now you're all set and ready to run container. You can do it two ways:
+Now run container by two possible ways:
 
 - [With plain `docker run` command](https://github.com/opencv/gst-video-analytics/wiki/Docker-Run)
 - [With user-friendly shell script that hides details of `docker run`](https://github.com/opencv/gst-video-analytics/wiki/Docker-Run-Script)
