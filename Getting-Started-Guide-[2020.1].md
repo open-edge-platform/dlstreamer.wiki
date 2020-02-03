@@ -333,6 +333,9 @@ Folder ~/gva/gst-video-analytics (was cloned during step 2.1) includes a number 
 ```sh
 source /opt/intel/openvino/bin/setupvars.sh
 ```
+* Some samples require converting of models, and these steps are described [here](GStreamer%20Video%20Analytics%20Advanced%20Usage%20Tutorial#convert-convolutional-neural-network-cnn-models-to-intermediate-representation-ir-for-gva-pipelines) 
+
+
 ## Next Step
 
 [GStreamer Video Analytics Tutorial](GStreamer%20Video%20Analytics%20Tutorial)
