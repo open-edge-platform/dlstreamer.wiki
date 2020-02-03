@@ -108,8 +108,8 @@ docker images | grep gst-video-analytics | grep latest
 This command will return a line with image `gst-video-analytics:latest` description. 
 If the image is absent in your output, please take a step back to [Install in Docker image](#install-in-docker-image).  
 If validation is successfull, the docker image is ready to run. There are two options to run the Docker image:
-* <b>[Run Docker image with command](#run-docker-container-with-command)</b>
-* <b>[Run Docker image with script](#run-docker-container-with-script)</b>
+* <b>[Run Docker image with command](#run-docker-image-with-command)</b>
+* <b>[Run Docker image with script](#run-docker-image-with-script)</b>
 
 #### Run Docker image with command <a name="run-docker-image-with-command"></a>
 Some GVA plugin samples use display, so the following command should be used to connect the host's system X server from the Docker image:
