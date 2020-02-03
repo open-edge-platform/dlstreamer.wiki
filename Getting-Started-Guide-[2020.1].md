@@ -326,7 +326,7 @@ Sample `face_detection_and_classification.sh` supports input from web camera. To
 ./face_detection_and_classification.sh /dev/video0
 ```
 
-Folder ~/gva/gst-video-analytics (was cloned during step 2.1) should include a list of shell samples in sub-directory ~/gva/gst-video-analytics/samples/shell which is described in README.md file. You can also check this document [online](https://github.com/opencv/gst-video-analytics/blob/master/samples/shell/README.md).
+Folder ~/gva/gst-video-analytics (was cloned during step 2.1) includes a number of shell samples in sub-directory ~/gva/gst-video-analytics/samples/shell. 
 
 <b>Note:</b> 
 * Always make sure to configure OpenVINO<sup>&#8482;</sup> Toolkit environment variables with file "setupvars.sh" before running samples:
