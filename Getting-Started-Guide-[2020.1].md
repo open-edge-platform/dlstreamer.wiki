@@ -335,7 +335,7 @@ source /opt/intel/openvino/bin/setupvars.sh
 ```
 ## Next Step
 
-[GStreamer Video Analytics Tutorial](GStreamer%20Video%20Analytics%20Tutorial.md)
+[GStreamer Video Analytics Tutorial](GStreamer%20Video%20Analytics%20Tutorial)
 
 ```sh
 * Other names and brands may be claimed as the property of others.
