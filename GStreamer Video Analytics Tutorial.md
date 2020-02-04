@@ -49,7 +49,7 @@ The video `cut.mp4` is loaded and converted to a data format suitable for Gstrea
 The objective of this exercise is to create simple Gstreamer pipelines that run detection using specific models in converted Intermediate Representation (IR) format on a video file. The scenario for this exercise is to detect people and vehicles in a video.
 
 **NOTE**: </br>
-__A video is need for this exercise__. Refer to [Prepare Video Files](Getting-Started-Guide-%5B2020.1%5D#23-prepare-video-files) from the getting started guide for how to get your own videos. Some IR models and model-proc files are already downloaded from [OMZ](Getting-Started-[R2]#download-models) in the Getting Started Guide, and they are leveraged to create the pipeline in this exercise.
+__A video is needed for this exercise__. Refer to [Prepare Video Files](Getting-Started-Guide-%5B2020.1%5D#23-prepare-video-files) from the getting started guide for how to get your own videos. Some IR models and model-proc files were already downloaded from [OMZ](https://github.com/opencv/open_model_zoo) in [Getting Started Guide](Getting-Started-Guide-%5B2020.1%5D#22-download-models-in-ir-format), and they are leveraged to create the pipeline in this exercise.
 
 Before a pipeline can be created, make sure the environments are set:
 
@@ -75,7 +75,7 @@ cp ~/gva/gst-video-analytics/samples/model_proc/person-vehicle-bike-detection-cr
 cp <path/to/video/filename> ~/exercise1
 ``` -->
 
-The GVA plugin elements that use inference require trained models in IR format as described in [Getting Started Guide](Getting-Started-Guide-%5B2020.1%5D#22-download-models-in-ir-format). The manually created model-proc `JSON` file is an optional parameter that inference elements in GVA plugin accept. These model-proc files describe model input and output layer format. The model-proc file above describes the output layer name and labels (person, vehicle, and bike) on objects it can detect. Examine the [model-proc](https://github.com/opencv/gst-video-analytics/blob/master/samples/model_proc/person-vehicle-bike-detection-crossroad-0078.json) for more details.
+The GVA plugin elements that use inference require trained models in IR format as described above. The manually created model-proc `JSON` file is an optional parameter that inference elements in GVA plugin accept. These model-proc files describe model input and output layer format. The model-proc file above describes the output layer name and labels (person, vehicle, and bike) on objects it can detect. Examine the [model-proc](https://github.com/opencv/gst-video-analytics/blob/master/samples/model_proc/person-vehicle-bike-detection-crossroad-0078.json) for more details.
 
 Create and run the pipeline:
 
