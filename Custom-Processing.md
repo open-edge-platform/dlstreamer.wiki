@@ -26,7 +26,7 @@ The C/C++ application can either
 The pad probe callback demostrated in C++ sample [face_attributes](https://github.com/opencv/gst-video-analytics/tree/master/samples/cpp/face_attributes/main.cpp)
 
 # 2. Set C/Python callback in the middle of GStreamer pipeline
-Simular to 1.1, pad probe callback could be set in the middle of pipeline
+Simular to 1, pad probe callback could be set in the middle of pipeline.
 
 Note that GstBuffer on source pad (output pad) of all inference elements guaranteed to be writable (gst_buffer_is_writable returns true)
 so application specific C++/Python callback or custom element can attach/modify GstVideoRegionOfInterestMeta or other metadata to the GstBuffer.
