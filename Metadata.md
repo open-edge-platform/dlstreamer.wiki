@@ -80,6 +80,7 @@ The following table summarizes the input and output of various elements
 | gvadetect         | Object detection                     | GstBuffer                                | INPUT + GstVideoRegionOfInterestMeta          |
 | gvaclassify       | Object classification                | GstBuffer + GstVideoRegionOfInterestMeta | INPUT + extended GstVideoRegionOfInterestMeta |
 | gvaidentify       | Object identification                | GstBuffer + GstVideoRegionOfInterestMeta | INPUT + extended GstVideoRegionOfInterestMeta |
+| gvatrack          | Object tracking                      | GstBuffer [ + GstVideoRegionOfInterestMeta] | INPUT + GstVideoRegionOfInterestMeta       |
 | gvametaconvert    | Metadata conversion                  | GstBuffer + GstVideoRegionOfInterestMeta | INPUT + GstGVAJSONMeta                        |
 | gvametapublish    | Metadata publishing to Kafka or MQTT | GstBuffer + GstGVAJSONMeta               | INPUT                                         |
 | gvawatermark      | Overlay                              | GstBuffer + GstVideoRegionOfInterestMeta | GstBuffer with modified image                 |
