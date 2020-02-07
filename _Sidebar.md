@@ -12,6 +12,8 @@ GStreamer Video Analytics Tutorials:
 [GStreamer Video Analytics Plugin](https://github.com/opencv/gst-video-analytics/blob/master/README.md)
 * [Data Flow](Data-flow)
 * [Meta Data](Metadata)
+* [Model Preparation](Model-preparation)
+* [Custom Processing](Custom-Processing)
 * [Gst Elements](Elements)
   * [gvainference](gvainference)
   * [gvadetect](gvadetect)
