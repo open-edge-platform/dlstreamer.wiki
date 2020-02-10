@@ -33,9 +33,6 @@ Getting Started Guides archive:
 * [Getting Started Guide [2020.1]](Getting-Started-Guide-%5B2020.1%5D)
 * [Getting Started Guide [R3.1 2019]](Getting-Started-Guide-%5BR3.1%202019%5D)
 * [Getting Started Guide [R3 2019]](Getting-Started-Guide-%5BR3%202019%5D)
-* [Getting Started Guide [R2 2019]](Getting-Started-Guide-%5BR2%202019%5D)
-* [Getting Started Guide [R1.2 2019]](Getting-Started-Guide-%5BR1.2%202019%5D)
-* [Getting Started Guide [R1 2019]](Getting-started-guide-%5Br1%5D)
 
 
 [Contribute](contribute)
