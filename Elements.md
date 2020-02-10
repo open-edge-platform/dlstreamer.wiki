@@ -8,3 +8,4 @@ Click to the following links for list and description of element properties, in 
 * [gvametapublish](gvametapublish)
 * [gvawatermark](gvawatermark)
 * [gvafpscounter](gvafpscounter)
+* [gvapython](gvapython)
