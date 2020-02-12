@@ -46,13 +46,15 @@ Element Properties:
   clientid            : [method= kafka | mqtt] Broker client identifier
                         flags: readable, writable
                         String. Default: null
-  filepath            : [method= file] Absolute path to output file for                               published inferences.
+  filepath            : [method= file] Absolute path to output file for 
+                        published inferences.
                         flags: readable, writable
                         String. Default: "stdout"
   host                : [method= kafka | mqtt] Broker host
                         flags: readable, writable
                         String. Default: null
-  method              : Publishing method. Set to one of: 'file', 'mqtt',                             'kafka'
+  method              : Publishing method. Set to one of: 'file', 'mqtt', 
+                        'kafka'
                         flags: readable, writable
                         Enum "GstGVAMetaPublishMethodType" Default: 1, "file"
                            (1): file             - File publish
@@ -61,7 +63,9 @@ Element Properties:
   name                : The name of the object
                         flags: readable, writable
                         String. Default: "gvametapublish0"
-  outputformat        : [method= file] Output format of published file. Set to                        one of: 'stream' (raw inference per line) or 'batch'                          (each file holds array of JSON inferences)
+  outputformat        : [method= file] Output format of published file. Set to 
+                        one of: 'stream' (raw inference per line) or 'batch' 
+                        (each file holds array of JSON inferences)
                         flags: readable, writable
                         String. Default: "batch"
   parent              : The parent of the object
@@ -76,7 +80,8 @@ Element Properties:
   timeout             : [method= kafka | mqtt] Broker timeout
                         flags: readable, writable
                         String. Default: null
-  topic               : [method= kafka | mqtt] Topic on which to send broker                          messages
+  topic               : [method= kafka | mqtt] Topic on which to send broker 
+                        messages
                         flags: readable, writable
                         String. Default: null
 

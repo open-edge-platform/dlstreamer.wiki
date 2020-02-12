@@ -40,7 +40,8 @@ Pads:
     Pad Template: 'src'
 
 Element Properties:
-  gallery             : JSON file with list of image examples for each known                          object/face/person. See samples for JSON format examples
+  gallery             : JSON file with list of image examples for each known 
+                        object/face/person. See samples for JSON format examples
                         flags: readable, writable
                         String. Default: ""
   model               : Inference model file path
@@ -55,7 +56,8 @@ Element Properties:
   qos                 : Handle Quality-of-Service events
                         flags: readable, writable
                         Boolean. Default: false
-  threshold           : Identification thresholdfor object comparison versus                          objects in the gallery
+  threshold           : Identification thresholdfor object comparison versus 
+                        objects in the gallery
                         flags: readable, writable
                         Float. Range:              -1 -               1 Default:             0.3 
 
