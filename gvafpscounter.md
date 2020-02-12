@@ -22,7 +22,8 @@ Pads:
     Pad Template: 'src'
 
 Element Properties:
-  interval            : The time interval in seconds for which the fps will be                        measured
+  interval            : The time interval in seconds for which the fps will be 
+                        measured
                         flags: writable
                         String. Default: "1" Write only
   name                : The name of the object
@@ -34,7 +35,8 @@ Element Properties:
   qos                 : Handle Quality-of-Service events
                         flags: readable, writable
                         Boolean. Default: false
-  skip-frames         : The number of frames that will be skipped before                              measuring fps
+  skip-frames         : The number of frames that will be skipped before 
+                        measuring fps
                         flags: readable, writable
                         Unsigned Integer. Range: 0 - 4294967295 Default: 0 
 
