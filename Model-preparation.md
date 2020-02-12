@@ -14,9 +14,9 @@ In case of pre-trained model from Intel Model Zoo, consider handy tool
 to facilitate model downloading process.
 
 In case of converting custom model, you can optionally utilize
-[**Model Calibration**](https://docs.openvinotoolkit.org/latest/_inference_engine_tools_calibration_tool_README.html)
-tool for model quantization from original 32-bit or 16-bit floating point precision into more efficient inference on 8-bit integer precision.
-This gives significant performance boost (up to 4x) on some hardware platforms including CPU, with minor accuracy drop.
+[**Post-Training Optimization Toolkit**](https://docs.openvinotoolkit.org/latest/_README.html)
+for converting the model into performance efficient and more hardware-friendly representation, for example quantize from 32-bit floating point precision into 8-bit integer precision.
+This gives significant performance boost (up to 4x) on some hardware platforms including CPU, with only minor accuracy drop.
 
 If you prefer graphical UI over command-line tools, consider web-based tool
 [**OpenVINO DL Workbench**](https://docs.openvinotoolkit.org/latest/_docs_Workbench_DG_Introduction.html) which provides all the functionality mentioned above and more in web-browser graphical interface 
