@@ -113,8 +113,6 @@ mkdir -p ~/gva
 # Download GVA repository
 git clone https://github.com/opencv/gst-video-analytics ~/gva/gst-video-analytics
 cd ~/gva/gst-video-analytics
-git submodule init
-git submodule update
 ```
 #### Install Media Driver, GStreamer, GStreamer VA-API from PPA
 Install dependencies:
