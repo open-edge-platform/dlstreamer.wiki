@@ -24,9 +24,9 @@ gst-launch-1.0 --gst-plugin-path ${GST_PLUGIN_PATH} \
     gvawatermark ! videoconvert ! fpsdisplaysink sync=false
 ```
 
-The gvadetect detected three faces, it will attach three metadata objects each containing one GstStructure with detection results, the next gvaclassify will add two more GstStructure (model contains two output layers, age and gender) into each meta, and another gvaclassify will add one more GstStructure (emotion), resulting in three metadata objects each containing four GstStructure in 'GList \*params' field: detection, age, gender, emotions.
+If gvadetect element detected three faces, it will attach three metadata objects each containing one GstStructure with detection results, then gvaclassify will add two more GstStructure (model contains two output layers, age and gender) into each meta, and another gvaclassify will add one more GstStructure (emotion), resulting in three metadata objects each containing four GstStructure in 'GList \*params' field: detection, age, gender, emotions.
 
-"C"/C++ application can iterate objects and inference results using GStreamer API similar to code snapshot below
+"C" application can iterate objects and inference results using GStreamer API similar to code snapshot below
 
 ```
 #include <gst/video/video.h>
@@ -53,20 +53,19 @@ void print_meta(GstBuffer *buffer) {
     }
 }
 ```
-
-For C++ application the the header-only C++ utility gva_roi_meta.h helps to simplify the code above by C++ classes with get/set functions and C++ iterators for GstVideoRegionOfInterestMeta.
-
+C++ application can access metadata much simpler utilizing C++ interface
 ```
-#include "gva_roi_meta.h"
+#include "gst/videoanalytics/video_frame.h"
+
 void PrintMeta(GstBuffer *buffer) {
-    GVA::RegionOfInterestList roi_list(buffer);
-    for (GVA::RegionOfInterest &roi : roi_list) {
-        GstVideoRegionOfInterestMeta *meta = roi.meta();
-        std::cout << "Object bounding box " << meta->x << "," << meta->y << "," << meta->w << "," << meta->h << "," << std::endl;
-        for (GVA::Tensor &tensor : roi) {
+    GVA::VideoFrame video_frame(buffer);
+    for (GVA::RegionOfInterest &roi : video_frame.regions()) {
+        auto rect = roi.rect();
+        std::cout << "Object bounding box " << rect.x << "," << rect.y << "," << rect.w << "," << rect.h << "," << std::endl;
+        for (GVA::Tensor &tensor : roi.tensors()) {
             std::cout << "  Attribute " << tensor.name() << std::endl;
             std::cout << "    label=" << tensor.label() << std::endl;
-            std::cout << "    confidence=" << tensor.confidence() << std::endl;
+            std::cout << "    model=" << tensor.model_name() << std::endl;
         }
     }
 }
