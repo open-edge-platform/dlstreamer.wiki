@@ -1,8 +1,11 @@
-# Gstreamer Video Analytics Plugin
+# DL Streamer Wiki
 
-Welcome to Gstreamer Video Analytics Plugin wiki pages! Here are some links you might consider useful:
+Welcome to DL Streamer wiki pages! Here are some useful links:
 
-* [Gstreamer Video Analytics plugin overview](https://github.com/opencv/gst-video-analytics/blob/master/README.md)
-* [Getting Started Guide [2020.1]](Getting-Started-Guide-%5B2020.1%5D)
-* [Gstreamer Video Analytics Tutorial](GStreamer%20Video%20Analytics%20Tutorial)
+* [DL Streamer overview](https://github.com/opencv/gst-video-analytics/blob/master/README)
+* [DL Streamer Install Guide](./Install-Guide)
+* [DL Streamer Samples](./samples_README#dl-streamer-samples)
+* [DL Streamer Video Analytics Tutorial](./GStreamer%20Video%20Analytics%20Tutorial)
 * [API reference](https://opencv.github.io/gst-video-analytics/)
+
+DL Streamer is also available with [Intel® Distribution of OpenVINO<sup>&#8482;</sup> Toolkit](https://software.intel.com/en-us/openvino-toolkit)
