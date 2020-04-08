@@ -15,7 +15,7 @@ This document is organized as follows:
 
 [**Next Step. Advanced Usage Tutorial**](#next-step)
 
-Prerequisite: [Getting Started Guide](Getting-Started-Guide-%5B2020.1%5D)
+Prerequisite: [Install Guide](Install-Guide)
 
 # Section 1. Typical Video Analytics pipeline with GVA elements <a name="gva-pipeline"></a> 
 
@@ -54,7 +54,7 @@ The video `cut.mp4` is loaded and decoded using `filesrc` and `decodebin`. Infer
 The objective of this exercise is to create simple Gstreamer pipelines that run detection using specific models in converted Intermediate Representation (IR) format on a video file. The scenario for this exercise is to detect people and vehicles in a video.
 
 **NOTE**: </br>
-__A video is needed for this exercise__. Refer to [Prepare Video Files](Getting-Started-Guide-%5B2020.1%5D#23-prepare-video-files) from the getting started guide for how to get your own videos. Some IR models and model-proc files were already downloaded from [OMZ](https://github.com/opencv/open_model_zoo) in [Getting Started Guide](Getting-Started-Guide-%5B2020.1%5D#22-download-models-in-ir-format), and they are leveraged to create the pipeline in this exercise.
+__A video is needed for this exercise__. Refer to [Prepare Video Files](Install-Guide#33-prepare-video-files) from the getting started guide for how to get your own videos. Some IR models and model-proc files were already downloaded from [OMZ](https://github.com/opencv/open_model_zoo) in [Getting Started Guide](Install-Guide#32-download-models-in-ir-format), and they are leveraged to create the pipeline in this exercise.
 
 Before a pipeline can be created, make sure the environments are set:
 
@@ -158,7 +158,7 @@ fi
 source $BASEDIR/scripts/setlocale.sh
 ```
 
-After setting up the environment variables, we must locate IR models and model-proc files that are downloaded from the [Getting Started Guide](Getting-Started-Guide-%5B2020.1%5D) to be used in this pipeline. We also need to check if a video file path is given when running the script, and set that as the file source:
+After setting up the environment variables, we must locate IR models and model-proc files that are downloaded from the [Install Guide](Install-Guide) to be used in this pipeline. We also need to check if a video file path is given when running the script, and set that as the file source:
 
 <!-- The `GET_MODEL_PATH` and `PROC_PATH` helper functions from `path_extractor.sh` helps us find the models and model-proc by using the given model names. The model we are using for detection is: `person-vehicle-bike-detection-crossroad-0078`. The two models for classification are: `person-attributes-recognition-crossroad-0230` and `vehicle-attributes-recognition-barrier-0039`. The model-proc files for the models have the same name but in `.json` format. The script also checks if a second arugment is given  -->
 
@@ -221,17 +221,17 @@ source /opt/intel/openvino/bin/setupvars.sh
 export MODELS_PATH=~/gva/data/models/intel:~/gva/data/models/common
 
 #run script with a video file. 
-./gva/gst-video-analytics/samples/shell/vehicle_and_pedestrian_classification.sh $VIDEO_EXAMPLES_DIR/<video>
+./gva/gst-video-analytics/samples/gst-launch/vehicle_and_pedestrian_classification/vehicle_and_pedestrian_classification.sh $VIDEO_EXAMPLES_DIR/<video>
 ```
 
 After running the script, a video with bounding boxes around ROIs should appear with different labels on them.
 
 ## Multi-classification using Various Video Stream Inputs [OPTIONAL]
 
-Sample shell script [`face_detection_and_classification.sh`](https://github.com/opencv/gst-video-analytics/blob/master/samples/shell/face_detection_and_classification.sh) located in `gva` folder supports multi-classification and various video stream inputs:
+Sample shell script [`face_detection_and_classification.sh`](https://github.com/opencv/gst-video-analytics/blob/master/samples/gst-launch/face_detection_and_classification/face_detection_and_classification.sh) located in `gva` folder supports multi-classification and various video stream inputs:
 
 ```sh
-~/gva/gst-video-analytics/samples/shell/face_detection_and_classification.sh
+~/gva/gst-video-analytics/samples/gst-launch/face_detection_and_classification/face_detection_and_classification.sh
 
 ```
 
@@ -263,7 +263,7 @@ Usage with RTSP device:
 ./face_detection_and_classification.sh rtsp://<url>
 ```
 
-Refer to [shell scripts](https://github.com/opencv/gst-video-analytics/tree/master/samples/shell) or `~/gva/gst-video-analytics/samples/shell` folder for more scripts and pipeline examples.
+Refer to [Command Line scripts](https://github.com/opencv/gst-video-analytics/tree/master/samples/gst-launch) or `~/gva/gst-video-analytics/samples/gst-launch` folder for more scripts and pipeline examples.
 
 ## Next Step <a name="next-step"></a>
 
