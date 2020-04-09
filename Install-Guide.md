@@ -35,12 +35,9 @@ There are two options to install GVA plugin:
 
 ### 2.1.2. Build Docker image from sources <a name="build-docker-image-from-sources"></a>
 
-
 Please follow the instructions to install [Intel® Distribution of OpenVINO<sup>&#8482;</sup> Toolkit for Linux from a Docker image](https://docs.openvinotoolkit.org/latest/_docs_install_guides_installing_openvino_docker_linux.html). The Docker image also contains DL Streamer - GVA plugin.
 
 ### 2.1.3. Run Docker image <a name="run-docker-image"></a>
-
-**TODO: Please provide instructions for running OpenVINO Docker.**
 
 After command `docker run`, you should be inside the Docker image with GVA plugin installed; now go to <b>[Acquire models and videos](#acquire-data-and-sources)</b>.
 
@@ -50,13 +47,13 @@ After command `docker run`, you should be inside the Docker image with GVA plugi
 ```
 
 ## 2.2. Install on host machine <a name="install-on-host-machine"></a>
+
 There are two ways to get the binary package:
 * Install using Intel® Distribution of OpenVINO<sup>&#8482;</sup> Toolkit installer (recommended)
 * Build GVA source and install
 
 <b>Note:</b> For using the preview features, you must build from source and install.
 
-<b>TODO: update based on preview feature strategy</b>
 ### 2.2.1. Install OpenVINO Toolkit<a name="install-openvino-toolkit"></a>
 
 Please register and download [Intel® Distribution of OpenVINO<sup>&#8482;</sup> Toolkit for Linux](https://software.intel.com/en-us/openvino-toolkit/choose-download/free-download-linux) and then isntall it by following the OpenVINO [installation guide](http://docs.openvinotoolkit.org/2020.1/_docs_install_guides_installing_openvino_linux.html). During installation, make sure to include 'DL Streamer' component if you choose customizable package.
