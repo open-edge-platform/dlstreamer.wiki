@@ -1,8 +1,8 @@
 Metadata converter
 
-```sh
+```
 Pad Templates:
-  SRC template: 'src'
+  SINK template: 'sink'
     Availability: Always
     Capabilities:
       video/x-raw
@@ -15,8 +15,8 @@ Pad Templates:
                   width: [ 1, 2147483647 ]
                  height: [ 1, 2147483647 ]
               framerate: [ 0/1, 2147483647/1 ]
-  
-  SINK template: 'sink'
+
+  SRC template: 'src'
     Availability: Always
     Capabilities:
       video/x-raw
@@ -40,62 +40,35 @@ Pads:
     Pad Template: 'src'
 
 Element Properties:
-  converter           : Conversion group
+  add-empty-results   : Add metadata when inference is run but no results meet the detection threshold
                         flags: readable, writable
-                        Enum "GstGVAMetaconvertConverterType" Default: 1, "json"
-                           (0): tensor2text      - Tensor to text conversion
-                           (1): json             - Conversion to GstGVAJSONMeta
-                           (2): tensors-to-file  - Tensors to file
-                           (3): dump-detection   - Dump detection to GST debug 
-                                                   log
-                           (4): dump-classification - Dump classification to 
-                                                      GST debug log
-                           (5): dump-tensors     - Dump tensors to GST debug log
-                           (6): add-fullframe-roi - Add fullframe ROI
-  include-no-detections: Convert a JSON message with no detections
-                         flags: readable, writable
-                         Boolean. Default: false
-  inference-id         : Select/filter tensor to be converted by GStreamer 
-                         element name
-                         flags: readable, writable
-                         String. Default: null
-  layer-name           : Select/filter tensor to be converted by output layer 
-                         name
-                         flags: readable, writable
-                         String. Default: null
-  location             : Path to folder
-                         flags: readable, writable
-                         String. Default: "."
-  method               : Conversion method
-                         flags: readable, writable
-                         Enum "GstGVAMetaconvertMethodType" Default: 0, "all"
-                            (0): all              - All conversion
-                            (1): detection        - Detection conversion
-                            (2): tensor           - Tensor conversion
-                            (3): max              - Max conversion
-                            (4): index            - Index conversion
-                            (5): compound         - Compound conversion
-  model                : Select/filter tensor to be converted by model name
-                         flags: readable, writable
-                         String. Default: null
-  name                 : The name of the object
-                         flags: readable, writable
-                         String. Default: "gvametaconvert0"
-  parent               : The parent of the object
-                         flags: readable, writable
-                         Object of type "GstObject"
-  qos                  : Handle Quality-of-Service events
-                         flags: readable, writable
-                         Boolean. Default: false
-  signal-handoffs      : Send signal before pushing the buffer
-                         flags: readable, writable
-                         Boolean. Default: false
-  source               : Source URI
-                         flags: readable, writable
-                         String. Default: null
-  tags                 : JSON object of custom values added to json message
-                         flags: readable, writable
-                         String. Default: null
+                        Boolean. Default: false
+  add-tensor-data     : Add raw tensor data in addition to detection and classification labels.
+                        flags: readable, writable
+                        Boolean. Default: false
+  format              : Output format for conversion. Enum: (1) json GstGVAJSONMeta representing inference results. For details on the schema please see the user guide.
+                        flags: readable, writable
+                        Enum "GstGVAMetaconvertFormatType" Default: 0, "json"
+                           (0): json             - Conversion to GstGVAJSONMeta
+                           (1): dump-detection   - Dump detection to GST debug log
+  name                : The name of the object
+                        flags: readable, writable
+                        String. Default: "gvametaconvert0"
+  parent              : The parent of the object
+                        flags: readable, writable
+                        Object of type "GstObject"
+  qos                 : Handle Quality-of-Service events
+                        flags: readable, writable
+                        Boolean. Default: false
+  signal-handoffs     : Send signal before pushing the buffer
+                        flags: readable, writable
+                        Boolean. Default: false
+  source              : User supplied URI identifying the media source associated with the inference results
+                        flags: readable, writable
+                        String. Default: null
+  tags                : User supplied JSON object of additional properties added to each frame's inference results
+                        flags: readable, writable
+                        String. Default: null
 
 Element Signals:
   "handoff" :  void user_function (GstElement* object,

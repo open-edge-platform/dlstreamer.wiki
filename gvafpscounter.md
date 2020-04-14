@@ -2,12 +2,12 @@ Measure Frames Per Second across multiple streams with output to console
 
 ```
 Pad Templates:
-  SRC template: 'src'
+  SINK template: 'sink'
     Availability: Always
     Capabilities:
       ANY
-  
-  SINK template: 'sink'
+
+  SRC template: 'src'
     Availability: Always
     Capabilities:
       ANY
@@ -22,8 +22,7 @@ Pads:
     Pad Template: 'src'
 
 Element Properties:
-  interval            : The time interval in seconds for which the fps will be 
-                        measured
+  interval            : The time interval in seconds for which the fps will be measured
                         flags: writable
                         String. Default: "1" Write only
   name                : The name of the object
@@ -35,9 +34,8 @@ Element Properties:
   qos                 : Handle Quality-of-Service events
                         flags: readable, writable
                         Boolean. Default: false
-  skip-frames         : The number of frames that will be skipped before 
-                        measuring fps
+  starting-frame      : Start collecting fps measurements after the specified number of frames have been processed to remove the influence of initialization cost
                         flags: readable, writable
-                        Unsigned Integer. Range: 0 - 4294967295 Default: 0 
+                        Unsigned Integer. Range: 0 - 4294967295 Default: 0
 
 ```
