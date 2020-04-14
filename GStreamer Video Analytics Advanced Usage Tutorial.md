@@ -5,77 +5,61 @@ This tutorial demonstrates advanced usages for Gstreamer Video Analytics (GVA) P
 
 **Prerequisites**:
 
-- [Getting Started Guide](Getting-Started-Guide-%5B2020.1%5D)
+- [Install Guide](Install-Guide)
 - [Gstreamer Video Analytics Tutorial](GStreamer%20Video%20Analytics%20Tutorial)
   
 # Publish Inference Results
 
-This section demonstrates the use of [`gvametaconvert`](https://github.com/opencv/gst-video-analytics/wiki/gvametaconvert) along with [`gvametapublish`](https://github.com/opencv/gst-video-analytics/wiki/gvametapublish) to save inference results. We will create a script that publishes vehicle license plate detection results to a `JSON` file from a Gstreamer Pipeline using GVA elements `gvadetect`, `gvametaconvert`, `gvametapublish`.
+This section demonstrates the use of [`gvametaconvert`](https://github.com/opencv/gst-video-analytics/wiki/gvametaconvert) along with [`gvametapublish`](https://github.com/opencv/gst-video-analytics/wiki/gvametapublish) to save inference results. We will extent the pipeline from [Exercise 2](GStreamer%20Video%20Analytics%20Tutorial#classification-pipeline) for publishing detection and classification results to a `JSON` file from a Gstreamer Pipeline using GVA elements `gvadetect`, `gvametaconvert`, `gvametapublish`.
 
 **NOTE**:</br>
-A video with vehicles that has visible license plates is needed for inference by GVA elements. This script uses IR files downloaded from OMZ like in Exercises 1 and 2.
+The same video from [Exercise 1](GStreamer%20Video%20Analytics%20Tutorial#simple-pipeline) can be used for this exercise. This exercise will be using IR files downloaded from OMZ in [Exercise 1](GStreamer%20Video%20Analytics%20Tutorial#simple-pipeline).
 
-We need to to exit immediately if pipeline returns a non-zero status, set the environment variables, and call helper function to find IR model files:
+Before a pipeline can be created, make sure the environments are set:
 
 ```sh
-set -e
-
-BASEDIR=$(dirname "$0")/../../..
-if [ -n ${GST_SAMPLES_DIR} ]
-then
-    source $BASEDIR/scripts/setup_env.sh
-fi
-source $BASEDIR/scripts/setlocale.sh
-
-#import GET_MODEL_PATH and PROC_PATH. Helper functions that help locate the model and model-proc files from the model names
-source $BASEDIR/scripts/path_extractor.sh
+source /opt/intel/openvino/bin/setupvars.sh
+source ~/gva/gst-video-analytics/scripts/setup_env.sh
 ```
 
-After setting the environment variables and getting the helper functions, we need to check if a video file path is given when running the script, and set that as the file source. If video path is not given, we need to return an error and a usage statement. Optional third and fourth arguments are checked, and are set to output file -- newly created file with inference results, and output format -- format the pubished results are in, to be used by `gvametapublish`. If the third and fourth arguments are not given, use the default values. The helper function is also used to find the correct model after downloading from OMZ.
+Export the model and model_proc files for easy navigation:
 
 ```sh
-# check if second argument is given. Returns an error and usage if none found
-if [ -z ${1} ]; then
-  echo "ERROR set path to video"
-  echo "Usage: ./vehicle_detection_publish_file.sh <path/to/your/video/sample>"
-  exit
-fi
-
-# set second argument as the video source
-FILE=${1}
-
-# model name
-MODEL=vehicle-license-plate-detection-barrier-0106
-
-# set third argument as the output file 
-OUTFILE=${2:-"metapublish_report.json"}
-
-#set fourth argument as the output format
-OUTFORMAT=${3:-"batch"}  # values: batch, stream
-
-#find model path using model name and helper function GET_MODEL_PATH
-DETECT_MODEL_PATH=$(GET_MODEL_PATH $MODEL)
+export DETECTION_MODEL=~/intel/dl_streamer/models/intel/person-vehicle-bike-detection-crossroad-0078/FP32/person-vehicle-bike-detection-crossroad-0078.xml
+export DETECTION_MODEL_PROC=~/gva/gst-video-analytics/samples/gst-launch/vehicle_pedestrian_tracking/model_proc/person-vehicle-bike-detection-crossroad-0078.json
+export VEHICLE_CLASSIFICATION_MODEL=~/intel/dl_streamer/models/intel/vehicle-attributes-recognition-barrier-0039/FP32/vehicle-attributes-recognition-barrier-0039.xml
+export VEHICLE_CLASSIFICATION_MODEL_PROC=~/gva/gst-video-analytics/samples/gst-launch/vehicle_pedestrian_tracking/model_proc/vehicle-attributes-recognition-barrier-0039.json
 ```
 
-Write the pipeline:
+Export the video file path:
 
 ```sh
-# Note that two pipelines create instances of singleton element 'inf0', so we can specify parameters only in first instance
-gst-launch-1.0 --gst-plugin-path ${GST_PLUGIN_PATH} \
-    filesrc location=$FILE ! decodebin ! video/x-raw ! videoconvert ! \
-    gvadetect inference-id=inf0 model=$DETECT_MODEL_PATH device=CPU every-nth-frame=1 batch-size=1 ! queue ! \
-    gvawatermark ! videoconvert ! fakesink \
-    filesrc location=${FILE} ! decodebin ! video/x-raw ! videoconvert ! gvadetect inference-id=inf0 ! \
+# replace <path/to/video> with video file
+export VIDEO_EXAMPLE=<path/to/video>
+```
+
+```sh
+# replace <path/to/output/file> with output file 
+export OUTFILE=<path/to/output/file>
+```
+
+Create and run the pipeline:
+
+```sh
+gst-launch-1.0 \
+    filesrc location=${VIDEO_EXAMPLE} ! decodebin ! video/x-raw ! videoconvert ! \
+    gvadetect model=${DETECTION_MODEL} model_proc=${DETECTION_MODEL_PROC} device=CPU ! queue ! \
+    gvaclassify model=${VEHICLE_CLASSIFICATION_MODEL} model-proc=${VEHICLE_CLASSIFICATION_MODEL_PROC} device=CPU object-class=vehicle ! queue ! \
     gvametaconvert converter=json method=all ! \
-    gvametapublish method=file filepath=${OUTFILE} outputformat=${OUTFORMAT}  ! \
-    queue ! gvawatermark ! videoconvert ! fakesink
+    gvametapublish method=file filepath=${OUTFILE} outputformat=stream  ! \
+    fakesink
 ```
 
 `gvametaconvert` uses optional parameters `converter=json` to convert inferenced data to `GstGVAJSONMeta`, a custom data structure that represents `JSON` metadata. `gvametapublish` uses optional parameters `method=file` to publish inference results to a file, and `filepath=${OUTFILE}`, to designate the file that stores the inference results. </br>
 
 The above pipeline takes the output `GstGVAJSONMeta` from `gvametaconvert` and saves it into a newly created file represented by `${OUTFILE}`. Visit GVA elements [`gvametaconvert`](gvametaconvert) and [`gvametapublish`](gvametapublish) documentations for more information about those gva elements and their optional parameters.
 
-Run the script along with the needed arguments, and wait for the pipeline to finish running, indicated by the terminal messagges. After the pipeline finishes running, a `JSON` file with inference results is created. The script above can be found in the [`metapublish`](https://github.com/opencv/gst-video-analytics/blob/master/samples/shell/metapublish/vehicle_detection_publish_file.shfolder) folder of GVA plugins sample scripts. The same folder also shows how to publish results to Kafka* and MQTT*.
+Run the pipeline and wait for the pipeline to finish running, indicated by the terminal messagges. After the pipeline finishes running, a `JSON` file with inference results is created. The script above can be found in the [`metapublish`](https://github.com/opencv/gst-video-analytics/blob/master/samples/shell/metapublish/vehicle_detection_publish_file.shfolder) folder of GVA plugins sample scripts. The same folder also shows how to publish results to Kafka* and MQTT*.
 
 # Convert Convolutional Neural Network (CNN) Models to Intermediate Representation (IR) for GVA Pipelines <a name="convert-CNN"></a>
 
@@ -97,9 +81,9 @@ git clone https://github.com/opencv/dldt.git ~/gva/dldt  # contains folder model
 pip install tensorflow==1.12.0 --upgrade
 ```
 
-## Use Caffe* models <a name="use-caffe-models"></a>
+## Convert Caffe* models <a name="convert-caffe-models"></a>
 
-### Example 1. Run object detection with ssd300 model
+### Example 1. Convert ssd300 model
 
 ```sh
 mkdir -p ~/gva/data/models/non_ir/ssd300  # to hold downloads
@@ -116,13 +100,10 @@ mv ~/gva/data/models/common/ssd300-fp32/VGG_VOC0712Plus_SSD_300x300_ft_iter_1600
 
 rm -rf ~/gva/data/models/non_ir/ssd300  # delete ssd300 in Caffe format
 
-# run object detection sample
-cd ~/gva/gst-video-analytics  # was cloned on step 2.1 of current instruction
-source /opt/intel/openvino/bin/setupvars.sh
-./samples/shell/object_detection_ssd.sh $VIDEO_EXAMPLES_DIR/your-video
+# done
 ```
 
-### Example 2. Run object detection with mobilenet-ssd model
+### Example 2. Convert mobilenet-ssd model
 
 ```sh
 mkdir -p ~/gva/data/models/non_ir/mobilenet-ssd  # to hold downloads
@@ -135,15 +116,12 @@ python3 mo.py --framework caffe --input_model ~/gva/data/models/non_ir/mobilenet
 
 rm -rf ~/gva/data/models/non_ir/mobilenet-ssd  # delete mobilenet-ssd in Caffe format
 
-# run object detection sample
-cd ~/gva/gst-video-analytics  # was cloned on step 2.1 of current instruction
-source /opt/intel/openvino/bin/setupvars.sh
-./samples/shell/object_detection_and_transcode.sh $VIDEO_EXAMPLES_DIR/your-video
+# done
 ```
 
-## Use TensorFlow* models <a name="use-tensorflow-models"></a>
+## Convert TensorFlow* models <a name="use-tensorflow-models"></a>
 
-### Example 1. Run object detection with Yolov3 model
+### Example 1. Convert Yolov3 model
 
 You can find more detailed instructions [here](https://docs.openvinotoolkit.org/latest/_docs_MO_DG_prepare_model_convert_model_tf_specific_Convert_YOLO_From_Tensorflow.html), but here is the quick way:
 
@@ -163,10 +141,7 @@ python3 mo.py --framework tf --input_model ~/gva/data/models/non_ir/yolov3/froze
 
 rm -rf ~/gva/data/models/non_ir/yolov3  # delete yolov3 in TensorFlow format
 
-# Run object detection sample
-cd ~/gva/gst-video-analytics  # was cloned on step 2.1 of current instruction
-source /opt/intel/openvino/bin/setupvars.sh
-./samples/cpp/object_detection_demo_yolov3_async/build_and_run.sh $VIDEO_EXAMPLES_DIR/your-video
+# done
 ```
 
 ## Other CNN Models
