@@ -1,8 +1,8 @@
-Object tracker (generates GstGvaObjectTrackerMeta, GstVideoRegionOfInterestMeta)
+Object tracker (generates GstVideoRegionOfInterestMeta)
 
 ```
 Pad Templates:
-  SRC template: 'src'
+  SINK template: 'sink'
     Availability: Always
     Capabilities:
       video/x-raw
@@ -10,8 +10,8 @@ Pad Templates:
                   width: [ 1, 2147483647 ]
                  height: [ 1, 2147483647 ]
               framerate: [ 0/1, 2147483647/1 ]
-  
-  SINK template: 'sink'
+
+  SRC template: 'src'
     Availability: Always
     Capabilities:
       video/x-raw
@@ -39,11 +39,10 @@ Element Properties:
   qos                 : Handle Quality-of-Service events
                         flags: readable, writable
                         Boolean. Default: false
-  tracking-type       : Tracking type
+  tracking-type       : Tracking algorithm used to identify the same object in multiple frames. Please see user guide for more details
                         flags: readable, writable
-                        Enum "GstGvaTrackingType" Default: 0, "iou"
-                           (0): iou              - IOU tracker
-                           (1): short-term       - Short-term tracker
-                           (2): zero-term        - Zero-term tracker
+                        Enum "GstGvaTrackingType" Default: 0, "short-term"
+                           (0): short-term       - Short-term tracker
+                           (1): zero-term        - Zero-term tracker
 
 ```

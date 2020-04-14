@@ -1,8 +1,8 @@
 Generic metadata publisher
 
-```sh
+```
 Pad Templates:
-  SRC template: 'src'
+  SINK template: 'sink'
     Availability: Always
     Capabilities:
       video/x-raw
@@ -15,8 +15,8 @@ Pad Templates:
                   width: [ 1, 2147483647 ]
                  height: [ 1, 2147483647 ]
               framerate: [ 0/1, 2147483647/1 ]
-  
-  SINK template: 'sink'
+
+  SRC template: 'src'
     Availability: Always
     Capabilities:
       video/x-raw
@@ -43,31 +43,26 @@ Element Properties:
   address             : [method= kafka | mqtt] Broker address
                         flags: readable, writable
                         String. Default: null
-  clientid            : [method= kafka | mqtt] Broker client identifier
+  file-format         : [method= file] The following values are acceptable:
+                            'json' (the whole file is valid JSON array element is inference results per frame),
+                            'json-lines' (each line is valid JSON with inference results per frame)
                         flags: readable, writable
-                        String. Default: null
-  filepath            : [method= file] Absolute path to output file for 
-                        published inferences.
+                        String. Default: "json"
+  file-path           : [method= file] Absolute path to output file for publishing inferences.
                         flags: readable, writable
                         String. Default: "stdout"
-  host                : [method= kafka | mqtt] Broker host
-                        flags: readable, writable
-                        String. Default: null
-  method              : Publishing method. Set to one of: 'file', 'mqtt', 
-                        'kafka'
+  method              : Publishing method. Set to one of: 'file', 'mqtt', 'kafka'
                         flags: readable, writable
                         Enum "GstGVAMetaPublishMethodType" Default: 1, "file"
                            (1): file             - File publish
                            (2): mqtt             - MQTT publish
                            (3): kafka            - Kafka publish
+  mqtt-client-id      : [method= mqtt] Unique identifier for the MQTT client
+                        flags: readable, writable
+                        String. Default: null
   name                : The name of the object
                         flags: readable, writable
                         String. Default: "gvametapublish0"
-  outputformat        : [method= file] Output format of published file. Set to 
-                        one of: 'stream' (raw inference per line) or 'batch' 
-                        (each file holds array of JSON inferences)
-                        flags: readable, writable
-                        String. Default: "batch"
   parent              : The parent of the object
                         flags: readable, writable
                         Object of type "GstObject"
@@ -80,8 +75,7 @@ Element Properties:
   timeout             : [method= kafka | mqtt] Broker timeout
                         flags: readable, writable
                         String. Default: null
-  topic               : [method= kafka | mqtt] Topic on which to send broker 
-                        messages
+  topic               : [method= kafka | mqtt] Topic on which to send broker messages
                         flags: readable, writable
                         String. Default: null
 
