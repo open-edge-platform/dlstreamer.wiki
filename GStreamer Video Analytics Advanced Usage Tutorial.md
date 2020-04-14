@@ -10,7 +10,7 @@ This tutorial demonstrates advanced usages for Gstreamer Video Analytics (GVA) P
   
 # Publish Inference Results
 
-This section demonstrates the use of [`gvametaconvert`](https://github.com/opencv/gst-video-analytics/wiki/gvametaconvert) along with [`gvametapublish`](https://github.com/opencv/gst-video-analytics/wiki/gvametapublish) to save inference results. We will extent the pipeline from [Exercise 2](GStreamer%20Video%20Analytics%20Tutorial#classification-pipeline) for publishing detection and classification results to a `JSON` file from a Gstreamer Pipeline using GVA elements `gvadetect`, `gvametaconvert`, `gvametapublish`.
+This section demonstrates the use of [`gvametaconvert`](gvametaconvert) along with [`gvametapublish`](gvametapublish) to save inference results. We will extent the pipeline from [Exercise 2](GStreamer%20Video%20Analytics%20Tutorial#classification-pipeline) for publishing detection and classification results to a `JSON` file from a Gstreamer Pipeline using GVA elements `gvadetect`, `gvametaconvert`, `gvametapublish`.
 
 **NOTE**:</br>
 The same video from [Exercise 1](GStreamer%20Video%20Analytics%20Tutorial#simple-pipeline) can be used for this exercise. This exercise will be using IR files downloaded from OMZ in [Exercise 1](GStreamer%20Video%20Analytics%20Tutorial#simple-pipeline).
@@ -59,7 +59,7 @@ gst-launch-1.0 \
 
 The above pipeline takes the output `GstGVAJSONMeta` from `gvametaconvert` and saves it into a newly created file represented by `${OUTFILE}`. Visit GVA elements [`gvametaconvert`](gvametaconvert) and [`gvametapublish`](gvametapublish) documentations for more information about those gva elements and their optional parameters.
 
-Run the pipeline and wait for the pipeline to finish running, indicated by the terminal messagges. After the pipeline finishes running, a `JSON` file with inference results is created. The script above can be found in the [`metapublish`](https://github.com/opencv/gst-video-analytics/blob/master/samples/shell/metapublish/vehicle_detection_publish_file.shfolder) folder of GVA plugins sample scripts. The same folder also shows how to publish results to Kafka* and MQTT*.
+Run the pipeline and wait for the pipeline to finish running, indicated by the terminal messagges. After the pipeline finishes running, a `JSON` file with inference results is created. The script above can be found in the [`metapublish`](https://github.com/opencv/gst-video-analytics/blob/master/samples/gst_launch/metapublish/) folder of GVA plugins sample scripts. The same folder also shows how to publish results to Kafka* and MQTT*.
 
 # Convert Convolutional Neural Network (CNN) Models to Intermediate Representation (IR) for GVA Pipelines <a name="convert-CNN"></a>
 
@@ -73,7 +73,7 @@ The examples in this section include extra steps to download the original model 
 git clone https://github.com/opencv/dldt.git ~/gva/dldt  # contains folder model-optimizer
 ```
 
-- Setup environment using [Installation instructions](https://github.com/opencv/dldt/blob/2019/model-optimizer/README)
+- Setup environment using [Installation instructions](https://github.com/opencv/dldt/blob/2020/model-optimizer/README.md)
 
 - Install Tensorflow* v<b>1.12.0</b>:
 
