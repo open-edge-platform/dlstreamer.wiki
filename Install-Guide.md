@@ -149,22 +149,18 @@ sudo apt update && sudo apt install -y --no-install-recommends \
        wget \
        cpio \
        cmake \
-       sudo \
        lsb-release \
        gcc \
        g++ \
        make \
        mesa-utils \
-       gdb \
-       vim \
-       mc \
        ocl-icd-libopencl1 \
        clinfo \
        vainfo
 ```
 
 #### Download and install Intel® Distribution of OpenVINO<sup>&#8482;</sup> Toolkit
-Please register and download the latest version of [OpenVINO<sup>&#8482;</sup> Toolkit for Linux*](https://software.seek.intel.com/openvino-toolkit). While selecting download options,  choose customizable package. Then, follow OpenVINO [installation guide](http://docs.openvinotoolkit.org/2020.1/_docs_install_guides_installing_openvino_linux.html) and make sure to <b>exclude OpenVX*, Intel® Media SDK and DL Streamer</b> components.
+Please register and download the latest version of [OpenVINO<sup>&#8482;</sup> Toolkit for Linux*](https://software.seek.intel.com/openvino-toolkit). While selecting download options,  choose customizable package. Then, follow OpenVINO [installation guide](http://docs.openvinotoolkit.org/2020.1/_docs_install_guides_installing_openvino_linux.html).
 
 #### Install Intel® Distribution of OpenVINO<sup>&#8482;</sup> Toolkit dependencies
 After successful installation you should get root folder /opt/intel/openvino (if you did not change it during OpenVINO<sup>&#8482;</sup> Toolkit installation). 
@@ -242,7 +238,7 @@ make -j8
 
 # export environment variables
 export MODELS_PATH=~/gva/data/models/intel:~/gva/data/models/common  # to run samples
-export GST_PLUGIN_PATH=$GST_PLUGIN_PATH:~/gva/gst-video-analytics/build/intel64/Release/lib  # for GVA elements to be available system-wide
+export GST_PLUGIN_PATH=~/gva/gst-video-analytics/build/intel64/Release/lib:$GST_PLUGIN_PATH  # for GVA elements to be available system-wide
 ```
 <b>Note:</b> the commands in "export environment variables" section are required each time to use GVA plugin. To set these environment variables automatically, you can add these commands to file `~/.bashrc`.
 
