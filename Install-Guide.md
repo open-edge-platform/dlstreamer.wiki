@@ -10,7 +10,7 @@
 
 # 1. Introduction <a name="introduction"></a>
 
-This Getting Started Guide provides detailed instructions on how to start working with GStreamer* Video Analytics (GVA) plugin, which is part of Intel® Distribution of OpenVINO<sup>&#8482;</sup> Toolkit's DL Streamer component.
+This Install Guide provides detailed instructions on how to start working with open source version of GStreamer* Video Analytics (GVA) plugin, or "DL Streamer", which is a part of Intel® Distribution of OpenVINO<sup>&#8482;</sup> Toolkit.
 The GVA plugin contains multiple GStreamer elements to construct various pipelines. Some elements can run inference operations (detection, classification, tracking), other elements can output inference results to screen (for instance, as overlay on top of the video) or file or publish results to popular message brokers (Kafka* or MQTT*).  
 
 This guide is divided in the following sections:
@@ -19,12 +19,16 @@ This guide is divided in the following sections:
 
 <b>[Acquire models and videos](#acquire-data-and-sources)</b> describes how to get the CNN (Convolutional Neural Network) models in IR (Intermediate Representation) format as requried by GVA plugin and the sample input videos for running the samples. 
 
+<b>Note:</b> The recommended way to intstall DL Streamer is to use Intel® Distribution of OpenVINO<sup>&#8482;</sup> Toolkit installer for Linux. Please register and download [Intel® Distribution of OpenVINO<sup>&#8482;</sup> Toolkit for Linux](https://software.intel.com/en-us/openvino-toolkit/choose-download/free-download-linux) and then isntall it by following the OpenVINO [installation guide](http://docs.openvinotoolkit.org/2020.1/_docs_install_guides_installing_openvino_linux.html). During installation, make sure to include 'DL Streamer' component if you choose customizable package.
+
+<b>Note:</b> For using the preview features, please use this Install Guide.
 
 # 2. Install Gstreamer Video Analytics plugin <a name="install-gstreamer-video-analytics-plugin"></a>
 
 First, clone GVA repository:
 
 ```sh
+mkdir -p ~/gva
 # Download GVA repository
 git clone https://github.com/opencv/gst-video-analytics ~/gva/gst-video-analytics
 cd ~/gva/gst-video-analytics
@@ -45,12 +49,13 @@ Run the following commands to start build process:
 
 1. If you want to use open source version of OpenVINO<sup>&#8482;</sup> Toolkit, please use this command:
 ```sh
-cd ~/gva/gst-video-analytics/docker  # was cloned on step 2.1 of current instruction
+cd ~/gva/gst-video-analytics/docker
 ./build_docker_image.sh opensource
 ```
+
 2. If you want to use binary version, please use this command: 
 ```sh
-cd ~/gva/gst-video-analytics/docker  # was cloned on step 2.1 of current instruction
+cd ~/gva/gst-video-analytics/docker
 ./build_docker_image.sh package
 ```
 <b>Note: if you want to use HDDL device, you should use binary version (option #2)</b>
@@ -136,18 +141,6 @@ sudo ./run_docker_container.sh --video-examples-path=$DATA_PATH/video --intel-mo
 After running the script, you should be inside the Docker image with GVA plugin installed. Now go to <b>[Run samples](#run-samples)</b>.
 
 ## 2.2. Install on host machine <a name="install-on-host-machine"></a>
-
-There are two ways to get the binary package:
-* Install using Intel® Distribution of OpenVINO<sup>&#8482;</sup> Toolkit installer (recommended)
-* Build GVA source and install
-
-<b>Note:</b> For using the preview features, you must build from source and install.
-
-### 2.2.1. Install OpenVINO Toolkit<a name="install-openvino-toolkit"></a>
-
-Please register and download [Intel® Distribution of OpenVINO<sup>&#8482;</sup> Toolkit for Linux](https://software.intel.com/en-us/openvino-toolkit/choose-download/free-download-linux) and then isntall it by following the OpenVINO [installation guide](http://docs.openvinotoolkit.org/2020.1/_docs_install_guides_installing_openvino_linux.html). During installation, make sure to include 'DL Streamer' component if you choose customizable package.
-
-### 2.2.2. Build GVA source and install <a name="build-gva-source"></a>
 The instruction of this section is validated on Ubuntu 18.04
 ### Build dependencies
 Please install the required system packages:
@@ -193,13 +186,6 @@ If output message includes "Number of platforms: 0", the driver is not installed
 source /opt/intel/openvino/bin/setupvars.sh
 ```
 
-#### Clone Gstreamer Video Analytics repository <a name="clone-gstreamer-video-analytics-repository"></a>
-```sh
-mkdir -p ~/gva
-# Download GVA repository
-git clone https://github.com/opencv/gst-video-analytics ~/gva/gst-video-analytics
-cd ~/gva/gst-video-analytics
-```
 #### Install Media Driver, GStreamer, GStreamer VA-API from PPA
 Install dependencies:
 ```sh
