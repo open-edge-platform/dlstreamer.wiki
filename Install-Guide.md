@@ -235,9 +235,9 @@ mkdir ~/gva/gst-video-analytics/build
 cd ~/gva/gst-video-analytics/build
 cmake ..
 make -j8
+sudo make install
 
 # export environment variables
-export MODELS_PATH=~/gva/data/models/intel:~/gva/data/models/common  # to run samples
 export GST_PLUGIN_PATH=~/gva/gst-video-analytics/build/intel64/Release/lib:$GST_PLUGIN_PATH  # for GVA elements to be available system-wide
 ```
 <b>Note:</b> the commands in "export environment variables" section are required each time to use GVA plugin. To set these environment variables automatically, you can add these commands to file `~/.bashrc`.
@@ -250,23 +250,16 @@ Also, you can create an issue on GitHub [here](https://github.com/opencv/gst-vid
 
 In order to run the samples, you need input videos and models. The following steps will guide you through acquiring both.
 
-First, create directories to store the data:
-```sh
-mkdir -p ~/gva/data/models/intel
-mkdir -p ~/gva/data/models/common
-mkdir -p ~/gva/data/video
-```
-
 ## 3.1. Download models in IR format <a name="download-models"></a>
 The GVA plugin uses OpenVINO Deep Learning [Inference Engine](https://software.intel.com/en-us/articles/OpenVINO-InferEngine) as a back-end for getting deep learning inference. The Inference Engine accepts CNN models converted into Intermediate Representation (IR) format, using OpenVINO Deep Learning [Model Optimizer](https://docs.openvinotoolkit.org/latest/_docs_MO_DG_Deep_Learning_Model_Optimizer_DevGuide.html), as an input. You may train your own CNN model and convert it in IR format or leverage free pre-trained models from [Open Model Zoo](https://github.com/opencv/open_model_zoo) (OMZ). OMZ provides [Model Downloader](https://docs.openvinotoolkit.org/2020.1/_tools_downloader_README.html) tool for downloading the IR models, which then can be readily used with GVA elements. Please use the following commands to download:
 
 ```sh
-# Download OMZ to have Model Downloader
-git clone https://github.com/opencv/open_model_zoo.git ~/gva/open_model_zoo
+source /opt/intel/openvino/bin/setupvars.sh
+source ~/gva/gst-video-analytics/scripts/setup_env.sh
 
-# Download models listed in intel_models_for_samples.LST into ~/gva/data/models/intel folder
-cd ~/gva/open_model_zoo/tools/downloader
-python3 downloader.py --list ~/gva/gst-video-analytics/samples/model_downloader_configs/intel_models_for_samples.LST -o ~/gva/data/models
+# Download models listed in models.lst into ~/intel/dl_streamer/models folder
+cd ~/gva/gst-video-analytics/samples
+./download_models.sh
 ```
  Please note that each IR model consists of two files:
 
@@ -274,6 +267,11 @@ python3 downloader.py --list ~/gva/gst-video-analytics/samples/model_downloader_
 * a .bin file that contains the weights
 
 ## 3.2. Prepare video files <a name="prepare-video-files"></a>
+
+First, create directory to store the data:
+```sh
+mkdir -p ~/gva/data/video
+```
 
 If you provide your own video file as an input, please make sure that it is in h264 or mp4 format. You can also download and use freely licensed content from the websites such as [Pexels](https://www.pexels.com/videos). Any video with cars, pedestrians, humans, human faces can be used with the samples. After downloading a video file, you can use the following command and copy the downloaded video file to the directory `~/gva/data/video`:
 ```sh
