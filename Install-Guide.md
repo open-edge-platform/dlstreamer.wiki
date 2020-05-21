@@ -189,6 +189,22 @@ cd ~/gva/gst-video-analytics/scripts
 ./install_dependencies.sh
 ```
 
+#### Install Python dependencies
+If you intend to use Python elements or samples, you need to install the necessary dependencies using the following commands:
+
+* Create a virtual environment and activate it. Skip this step if you want to install all the dependencies globally:
+   ```sh
+   cd ~/gva/gst-video-analytics
+   virtualenv -p /usr/bin/python3 .env3 --system-site-packages
+   source .env3/bin/activate
+   ```
+
+* Install requirements:
+   ```sh
+   cd ~/gva/gst-video-analytics
+   python3 -m pip install -r requirements.txt
+   ```
+
 #### Check components installation
 Before proceeding further, <b>please reboot your machine.</b>
 After the reboot please check components installation as shown below. 
