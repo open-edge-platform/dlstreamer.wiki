@@ -138,7 +138,6 @@ cd ~/gva/gst-video-analytics/docker  # essential
 export DATA_PATH=~/gva/data  # essential
 sudo ./run_docker_container.sh --video-examples-path=$DATA_PATH/video --intel-models-path=$DATA_PATH/models/intel --models-path=$DATA_PATH/models/common --image-name=gst-video-analytics:latest
 ```
-After running the script, you should be inside the Docker image with GVA plugin installed. Now go to <b>[Run samples](#run-samples)</b>.
 
 ## 2.2. Install on host machine <a name="install-on-host-machine"></a>
 The instruction of this section is validated on Ubuntu 18.04
