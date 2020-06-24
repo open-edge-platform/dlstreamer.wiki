@@ -141,6 +141,7 @@ sudo ./run_docker_container.sh --video-examples-path=$DATA_PATH/video --intel-mo
 
 ## 2.2. Install on host machine <a name="install-on-host-machine"></a>
 The instruction of this section is validated on Ubuntu 18.04
+
 ### Build dependencies
 Please install the required system packages:
 ```sh
@@ -174,7 +175,12 @@ Check if OpenCL<sup>&#8482;</sup> drivers are installed:
 ```sh
 clinfo
 ```
-If output message includes "Number of platforms: 0", the driver is not installed yet, so go [here](https://github.com/intel/compute-runtime/releases/) and install the latest available OpenCL<sup>&#8482;</sup> drivers version.
+If output message includes "Number of platforms: 0", the driver is not installed yet. Please run this command to install  OpenCL<sup>&#8482;</sup> driver.
+
+```sh
+cd /opt/intel/openvino/install_dependencies/
+sudo -E ./install_NEO_OCL_driver.sh
+```
 
 #### Setup Intel® Distribution of OpenVINO<sup>&#8482;</sup> Toolkit environment variables into current shell
 ```sh
@@ -182,6 +188,7 @@ source /opt/intel/openvino/bin/setupvars.sh
 ```
 
 #### Install Media Driver, GStreamer, GStreamer VA-API from PPA
+
 Install dependencies:
 ```sh
 cd ~/gva/gst-video-analytics/scripts  
