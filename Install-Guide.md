@@ -152,6 +152,7 @@ sudo apt update && sudo apt install -y --no-install-recommends \
        lsb-release \
        gcc \
        g++ \
+       libpython3-dev \
        make \
        mesa-utils \
        ocl-icd-libopencl1 \
