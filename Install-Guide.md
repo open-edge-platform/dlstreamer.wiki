@@ -19,7 +19,7 @@ This guide is divided in the following sections:
 
 <b>[Acquire models and videos](#acquire-data-and-sources)</b> describes how to get the CNN (Convolutional Neural Network) models in IR (Intermediate Representation) format as requried by GVA plugin and the sample input videos for running the samples. 
 
-<b>Note:</b> The recommended way to intstall DL Streamer is to use Intel® Distribution of OpenVINO<sup>&#8482;</sup> Toolkit installer for Linux. Please register and download [Intel® Distribution of OpenVINO<sup>&#8482;</sup> Toolkit for Linux](https://software.intel.com/en-us/openvino-toolkit/choose-download/free-download-linux) and then isntall it by following the OpenVINO [installation guide](http://docs.openvinotoolkit.org/2020.1/_docs_install_guides_installing_openvino_linux.html). During installation, make sure to include 'DL Streamer' component if you choose customizable package.
+<b>Note:</b> The recommended way to intstall DL Streamer is to use Intel® Distribution of OpenVINO<sup>&#8482;</sup> Toolkit installer for Linux. Please register and download [Intel® Distribution of OpenVINO<sup>&#8482;</sup> Toolkit for Linux](https://software.intel.com/en-us/openvino-toolkit/choose-download/free-download-linux) and then install it by following the OpenVINO [installation guide](https://docs.openvinotoolkit.org/latest/_docs_install_guides_installing_openvino_linux.html). During installation, make sure to include 'DL Streamer' component if you choose customizable package.
 
 <b>Note:</b> For using the preview features, please use this Install Guide.
 
@@ -53,7 +53,7 @@ cd ~/gva/gst-video-analytics/docker
 ./build_docker_image.sh opensource
 ```
 
-2. If you want to use binary version, please use this command: 
+2. If you want to use binary version, please register and download [Intel® Distribution of OpenVINO<sup>&#8482;</sup> Toolkit for Linux](https://software.intel.com/en-us/openvino-toolkit/choose-download/free-download-linux) archive to ~/gva/gst-video-analytics/ folder. After that please use this command: 
 ```sh
 cd ~/gva/gst-video-analytics/docker
 ./build_docker_image.sh package
