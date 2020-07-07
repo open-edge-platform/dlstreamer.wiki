@@ -2,8 +2,8 @@ push_to_wiki:
     only:
         - internal
     script:
-        - git clone https://gitlab.devtools.intel.com/video-analytics/wiki.git
-        - git clone https://gitlab.devtools.intel.com/video-analytics/gst-video-analytics.wiki.git
+        - git clone https://${me}:${me_tocken_pass}@gitlab.devtools.intel.com/video-analytics/wiki.git
+        - git clone https://${me}:${me_tocken_pass}@gitlab.devtools.intel.com/video-analytics/gst-video-analytics.wiki.git
         - mkdir tmp && mv -f ./gst-video-analytics.wiki/* ./tmp && rm -rf ./tmp
         - cp -r ./wiki/* ./gst-video-analytics.wiki
         - rm -f ./gst-video-analytics.wiki/.gitlab-ci.yml
