@@ -26,6 +26,7 @@ GStreamer Video Analytics Tutorials:
   * [gvametaconvert](gvametaconvert)
   * [gvametapublish](gvametapublish)
   * [gvafpscounter](gvafpscounter)
+  * [gvaaudiodetect](gvaaudiodetect)
 * [API reference](https://opencv.github.io/gst-video-analytics/)
 
 Performance Optimizations

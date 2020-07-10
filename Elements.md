@@ -8,3 +8,4 @@ The following links contain description of GStreamer elements properties, in the
 * [gvametapublish](gvametapublish) - Send JSON messages to Kafka or MQTT, or save to file
 * [gvapython](gvapython) - Calls Python function on each frame and passes gi.repository.Gst.Buffer as parameter
 * [gvafpscounter](gvafpscounter) - Measure Frames Per Second across multiple streams with output to console
+* [gvaaudiodetect](gvaaudiodetect) - Audio Event Detection (Generates GstGVAAudioEventMeta)
