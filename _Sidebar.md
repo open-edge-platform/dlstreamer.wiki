@@ -1,7 +1,4 @@
-[Install Guide](Install-Guide) 
-* [Introduction](Install-Guide#1-introduction) 
-* [Install Gstreamer Video Analytics plugin](Install-Guide#2-install-gstreamer-video-analytics-plugin)
-* [Acquire data and sources](Install-Guide#3-acquire-models-and-videos) 
+[Wiki Home](wiki) 
  
 
 GStreamer Video Analytics Tutorials:    
@@ -9,8 +6,7 @@ GStreamer Video Analytics Tutorials:
 *  [GStreamer Video Analytics Advanced Usage Tutorial](GStreamer%20Video%20Analytics%20Advanced%20Usage%20Tutorial)
 
 
-[DL Streamer](https://github.com/opencv/gst-video-analytics/blob/master/README.md)
-* [Data Flow](Data-flow)
+DL Streamer other documentation
 * [Meta Data](Metadata)
 * [Model Preparation](Model-preparation)
 * [Python Bindings](Python)
