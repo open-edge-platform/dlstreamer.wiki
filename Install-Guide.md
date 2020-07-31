@@ -1,88 +1,236 @@
-# Table of contents
-1.&nbsp;&nbsp;[Introduction](#introduction)  
-2.&nbsp;&nbsp;[Install Gstreamer* Video Analytics plugin](#install-gstreamer-video-analytics-plugin)  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2.1.&nbsp;&nbsp;[Install in Docker* image](#install-in-docker-image)  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2.2.&nbsp;&nbsp;[Install on host machine](#install-on-host-machine)  
-3.&nbsp;&nbsp;[Acquire data and sources](#acquire-data-and-sources)  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3.1.&nbsp;&nbsp;[Download models in IR format](#download-models)  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;3.2.&nbsp;&nbsp;[Prepare video files](#prepare-video-files)  
+The `DL Streamer` (GStreamer Video Analytics Plugin) is part of the [Intel&reg; Distribution of OpenVINO<sup>&#8482;</sup> Toolkit](https://software.intel.com/en-us/openvino-toolkit). The easiest way to install `DL Streamer` is by installing the latest [OpenVINO release package](https://software.intel.com/en-us/openvino-toolkit/choose-download/free-download-linux). If you prefer containerized development or runtime environment based on Docker, the `DL Streamer` is also available in [OpenVINO docker image](https://hub.docker.com/r/openvino/ubuntu18_data_dev) container.
 
+Alternatively, you can build `DL Streamer` from the source code provided in this repository, either building directly on host system, or as a Docker image.
 
-# 1. Introduction <a name="introduction"></a>
+The following table summarizes installation options. You can find detailed instructions for each installation option by following the links in the first or second column of the table.
 
-This Install Guide provides detailed instructions on how to start working with open source version of GStreamer* Video Analytics (GVA) plugin, or "DL Streamer", which is a part of Intel® Distribution of OpenVINO<sup>&#8482;</sup> Toolkit.
-The GVA plugin contains multiple GStreamer elements to construct various pipelines. Some elements can run inference operations (detection, classification, tracking), other elements can output inference results to screen (for instance, as overlay on top of the video) or file or publish results to popular message brokers (Kafka* or MQTT*).  
+Option | Instructions link | Package link | Supported OS | DL Streamer<br>default folder | Environment setup | Notes |
+|-|-|-|-|-|-|-|
+[#1](#openvino-package-install) | [OpenVINO release package installation](#openvino-package-install) | [Download link](https://software.intel.com/en-us/openvino-toolkit/choose-download/free-download-linux) | Ubuntu 18.04,<br>CentOS 7.4 | /opt/intel/openvino/<br>data_processing/<br>dl_streamer | source /opt/intel/openvino/<br>bin/setupvars.sh | **Recommended**, installs all binaries on host system, including validated GStreamer version
+[#2](#openvino-docker-image) | [OpenVINO docker image guide](#openvino-docker-image) | [hub.docker.com](https://hub.docker.com/r/openvino/ubuntu18_data_dev) | Any Linux OS as host system | /opt/intel/openvino/<br>data_processing/<br>dl_streamer | not needed | **Recommended** for containerized environment; and when host OS is not supported by OpenVINO installer
+[#3](#install-on-host-machine) | [How to compile DL Streamer from sources on host system](#install-on-host-machine) | Clone this repository | Ubuntu 18.04,<br>CentOS 7.4 | ~/gva/gst-video-analytics/ | source ~/gva/gst-video-analytics/<br>scripts/setup_env.sh | If you want to build DL Streamer from source code on host system
+[#4](#install-in-docker-image) | [How to compile DL Streamer as Docker image](#install-in-docker-image) | Clone this repository | Any Linux OS as host system | /root/gst-video-analytics | not needed | If you want to build Docker image from DL Streamer source code and run as container
 
-This guide is divided in the following sections:
+# Option #1: Install DL Streamer as part of OpenVINO installation package <a name="openvino-package-install"></a>
 
-<b>[Install Gstreamer Video Analytics plugin](#install-gstreamer-video-analytics-plugin)</b> describes how to install GVA plugin on a Docker image or host machine. If you choose Docker image, you can either build it by yourself or download the pre-built version. If you choose host machine, you can either build GVA plugin from source or install it using Intel® Distribution of OpenVINO<sup>&#8482;</sup> Toolkit installer.
+### Steps:
+1. Download [OpenVINO package](https://software.intel.com/en-us/openvino-toolkit/choose-download/free-download-linux).
+2. Install by following the instructions in [OpenVINO Installation Guide](https://docs.openvinotoolkit.org/latest/_docs_install_guides_installing_openvino_linux.html).
+3. Run the following command after installation to setup OpenVINO and DL Streamer development environments
+   ```sh
+   source /opt/intel/openvino/bin/setupvars.sh
+   ```
+4. You can find DL Streamer samples in folder `/opt/intel/openvino/data_processing/dl_streamer/samples` (assuming OpenVINO installed into default folder).
+5. Before using the DL Streamer samples, run the script `download_models.sh` (located in `samples` folder) to download the models required for samples.
 
-<b>[Acquire models and videos](#acquire-data-and-sources)</b> describes how to get the CNN (Convolutional Neural Network) models in IR (Intermediate Representation) format as requried by GVA plugin and the sample input videos for running the samples. 
+# Option #2: Pull and run OpenVINO docker image <a name="openvino-docker-image"></a>
 
-<b>Note:</b> The recommended way to intstall DL Streamer is to use Intel® Distribution of OpenVINO<sup>&#8482;</sup> Toolkit installer for Linux. Please register and download [Intel® Distribution of OpenVINO<sup>&#8482;</sup> Toolkit for Linux](https://software.intel.com/en-us/openvino-toolkit/choose-download/free-download-linux) and then install it by following the OpenVINO [installation guide](https://docs.openvinotoolkit.org/latest/_docs_install_guides_installing_openvino_linux.html). During installation, make sure to include 'DL Streamer' component if you choose customizable package.
+### Steps
+1. [Get Docker](https://docs.docker.com/get-docker/) for your host OS
+2. Some DL Streamer samples use display. Hence, first run the following command to allow connection from Docker container to X server on host:
+   ```sh
+   xhost local:root
+   ```
 
-<b>Note:</b> For using the preview features, please use this Install Guide.
+3. Then pull and run OpenVINO container:
+   ```sh
+   docker run -it \
+      --device /dev/dri:/dev/dri \
+      -v ~/.Xauthority:/root/.Xauthority \
+      -v /tmp/.X11-unix/:/tmp/.X11-unix/ \
+      -e DISPLAY=$DISPLAY \
+      -v /dev/bus/usb:/dev/bus/usb \
+      --rm openvino/ubuntu18_data_dev:latest /bin/bash
+   ```
+(!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!)TODO: check docker params. May be mount folder for downloaded models
 
-# 2. Install Gstreamer Video Analytics plugin <a name="install-gstreamer-video-analytics-plugin"></a>
+4. Inside Docker container you can find DL Streamer samples in folder `/opt/intel/openvino/data_processing/dl_streamer/samples`
 
-First, clone GVA repository:
+5. Before using the samples, run the script `download_models.sh` (located in samples folder) to download the models required for samples.
 
+# Option #3: Compile DL Streamer from sources on host system <a name="install-gstreamer-video-analytics-plugin"></a>
+
+> **NOTE**: These instructions are tested on Ubuntu 18.04
+
+### Step 1: Clone this repository
+First, clone this repository into folder `~/gva/gst-video-analytics`:
 ```sh
 mkdir -p ~/gva
-# Download GVA repository
 git clone https://github.com/opencv/gst-video-analytics ~/gva/gst-video-analytics
 cd ~/gva/gst-video-analytics
 ```
 
-There are two options to install GVA plugin:
-
-* <b>[Install in Docker image](#install-in-docker-image)</b>: Installation of GVA plugin and its dependencies will be performed in a docker image on the host. The host machine environment will not be mofidied; GVA plugin will be used from inside a running docker container. 
-* <b>[Install on host machine](#install-on-host-machine)</b>: GVA plugin and its dependencies will be installed directly on the device. Installation process may take more time.
-
-## 2.1. Install in Docker image <a name="install-in-docker-image"></a>
-
-### 2.1.1. Install [Docker CE](https://docs.docker.com/install/)
-
-### 2.1.2. Build Docker image from sources <a name="build-docker-image-from-sources"></a>
-
-Run the following commands to start build process:
-
-1. If you want to use open source version of OpenVINO<sup>&#8482;</sup> Toolkit, please use this command:
+### Step 2: Install dependencies
+Please install the below required system packages:
 ```sh
-cd ~/gva/gst-video-analytics/docker
-./build_docker_image.sh opensource
+sudo apt update && sudo apt install -y --no-install-recommends \
+       wget \
+       cpio \
+       cmake \
+       lsb-release \
+       gcc \
+       g++ \
+       libpython3-dev \
+       make \
+       mesa-utils \
+       ocl-icd-libopencl1 \
+       clinfo \
+       vainfo
 ```
 
-2. If you want to use binary version, please register and download [Intel® Distribution of OpenVINO<sup>&#8482;</sup> Toolkit for Linux](https://software.intel.com/en-us/openvino-toolkit/choose-download/free-download-linux) archive to ~/gva/gst-video-analytics/ folder. After that please use this command: 
+### Step 3: Download and install Intel® Distribution of OpenVINO<sup>&#8482;</sup> Toolkit
+Please register and download the latest version of [OpenVINO<sup>&#8482;</sup> Toolkit for Linux*](https://software.seek.intel.com/openvino-toolkit).
+
+While selecting download options, choose customizable package.
+
+During installation deselect `DL Streamer` component from the list of components to install.
+
+> **NOTE**: If you have OpenVINO with DL Streamer already installed, possible workaround to disable DL Streamer in order to avoid potential conflict with custom build of DL Streamer is to rename folder '/opt/intel/openvino/data_processing'.
+
+After successful OpenVINO package installation, run the following commands to install OpenVINO dependencies and enable OpenVINO development environment:
+```sh
+sudo -E /opt/intel/openvino/install_dependencies/install_openvino_dependencies.sh
+source /opt/intel/openvino/bin/setupvars.sh
+```
+
+### Step 4: Install OpenCL<sup>&#8482;</sup>
+Check if OpenCL<sup>&#8482;</sup> drivers are already installed:
+```sh
+clinfo
+```
+If output message includes "Number of platforms: 0", the driver is not installed yet. Please run this command to install OpenCL<sup>&#8482;</sup> driver.
+```sh
+cd /opt/intel/openvino/install_dependencies/
+sudo -E ./install_NEO_OCL_driver.sh
+```
+
+### Step 5: Install DL Streamer dependencies
+Install DL Streamer dependencies - Media Driver, GStreamer from PPA:
+```sh
+cd ~/gva/gst-video-analytics/scripts  
+./install_dependencies.sh
+```
+
+### Step 6: Install Python dependencies
+If you intend to use Python elements or samples, you need to install the necessary dependencies using the following commands:
+
+* Create a virtual environment and activate it. Skip this step if you want to install all the dependencies globally:
+   ```sh
+   cd ~/gva/gst-video-analytics
+   virtualenv -p /usr/bin/python3 .env3 --system-site-packages
+   source .env3/bin/activate
+   ```
+
+* Install Python requirements:
+   ```sh
+   cd ~/gva/gst-video-analytics
+   python3 -m pip install -r requirements.txt
+   ```
+
+### Step 7: Check components installation
+Before proceeding further, <b>please reboot your machine.</b>
+After the reboot please check components installation as shown below. 
+
+* Check OpenCL<sup>&#8482;</sup>:  
+   ```sh
+   clinfo
+   ```
+   The output should include "Number of platforms: x", where "x" is a non-zero integer. 
+* Check VA-API:  
+   Run vainfo and check that iHD driver is found and initialized successfully  
+   ```sh
+   cd ~/gva/gst-video-analytics/scripts
+   source ./setup_env.sh
+   vainfo
+   ```
+   
+   The output shouldn't contain any error messages, iHD driver must be found. If no errors occur, please proceed further to the next step.
+
+   If you receive error message like the one below, please reboot your machine and try again.  
+      ```
+      libva info: va_openDriver() returns -1
+      vaInitialize failed with error code -1 (unknown libva error), exit
+      ```
+   If you receive any other errors, please retry installation process. If it's not even after re-installation, please submit an issue for support on GitHub [here](https://github.com/opencv/gst-video-analytics/issues)
+
+### Step 8: Install message brokers [OPTIONAL]
+Installation of message brokers will enable capability of `gvametapublish` element to publish inference results to Kafka or MQTT. Note that `gvametapublish` element will be able to publish inference results to file even if you skip this step. 
+
+Run following script to install the message brokers:  
+  
+```sh
+cd ~/gva/gst-video-analytics/scripts/
+./install_metapublish_dependencies.sh
+```
+
+### Step 9: Build DL Streamer
+With all dependencies installed, proceed to build DL Streamer:
+
+```sh
+# OpenVINO environment
+source /opt/intel/openvino/bin/setupvars.sh
+
+# cmake
+mkdir ~/gva/gst-video-analytics/build
+cd ~/gva/gst-video-analytics/build
+cmake ..
+
+# make and install
+make -j8
+sudo make install
+
+# add GStreamer plugin to GStreamer search path
+export GST_PLUGIN_PATH=~/gva/gst-video-analytics/build/intel64/Release/lib:$GST_PLUGIN_PATH
+```
+
+DL Streamer is now ready to use!
+
+You can find samples in folder `~/gva/gst-video-analytics/samples`. Before using the samples, run the `download_models.sh` script (located in samples folder) to download the models required for samples.
+
+> **NOTE**: The commands in "export environment variables" section are required each time to use DL Streamer. To set these environment variables automatically, you can add these commands to file `~/.bashrc`.
+
+> **NOTE**: The manual installation on the host machine may have environment issues; if this happens, please consider other ways we recommend - <b>[building Docker image with DL Streamer](#install-in-docker-image)</b>.
+> Also, you can create an issue on GitHub [here](https://github.com/opencv/gst-video-analytics/issues).
+
+# Option #4: Compile DL Streamer as Docker image <a name="install-in-docker-image"></a>
+
+### Step 1: Install Docker CE (if not installed)
+Refer to [Docker installation documentation](https://docs.docker.com/install/)
+
+### Step 2: Clone this repository
+Clone this repository into folder `~/gva/gst-video-analytics`:
+```sh
+mkdir -p ~/gva
+git clone https://github.com/opencv/gst-video-analytics ~/gva/gst-video-analytics
+cd ~/gva/gst-video-analytics
+```
+
+### Step 3: Download OpenVINO package
+Register and download [Intel® Distribution of OpenVINO<sup>&#8482;</sup> Toolkit for Linux](https://software.intel.com/en-us/openvino-toolkit/choose-download/free-download-linux) archive to `~/gva/gst-video-analytics/` folder
+
+### Step 4: Build Docker image
+Run the following command to build Docker image
 ```sh
 cd ~/gva/gst-video-analytics/docker
 ./build_docker_image.sh package
 ```
-<b>Note: if you want to use HDDL device, you should use binary version (option #2)</b>
 
-The build process runs automatically. It will build Docker image `gst-video-analytics:latest`.  
-When build process is completed, go to <b>[Run Docker image](#run-docker-image)</b>
+The build process may take significant time and should finally create Docker image `gst-video-analytics:latest`.
 
-### 2.1.3. Run Docker image <a name="run-docker-image"></a>
-
-Validate Docker image `gst-video-analytics:latest`:
+Validate Docker image `gst-video-analytics:latest` by command:
 ```sh
-docker images | grep gst-video-analytics | grep latest
+docker images | grep gst-video-analytics
 ```
 This command will return a line with image `gst-video-analytics:latest` description. 
-If the image is absent in your output, please take a step back to [Install in Docker image](#install-in-docker-image).  
-If validation is successfull, the docker image is ready to run. There are two options to run the Docker image:
-* <b>[Run Docker image with command](#run-docker-image-with-command)</b>
-* <b>[Run Docker image with script](#run-docker-image-with-script)</b>
+If the image is absent in your output, please repeat all the steps above.  
 
-#### Run Docker image with command <a name="run-docker-image-with-command"></a>
-
-Some GVA plugin samples use display, so the following command should be used to connect the host's system X server from the Docker image:
+### Step 5: Run Docker image
+Some DL Streamer samples use display, first run the following command to allow connection from Docker container to X server on host:
 ```sh
 xhost local:root
 ```
 
-Run container:
+Then, run container:
 ```sh
 docker run -it --privileged --net=host \
 \
@@ -103,209 +251,39 @@ docker run -it --privileged --net=host \
 \
 gst-video-analytics:latest
 ```
-Here is the meaning of some options in the command:
+Here is the meaning of some options in the docker run command:
 * Option `--privileged` is required for Docker container to access the host system's GPU
 * Option `--net=host` provides host network access to container. It is needed for correct interaction with X server
 * Files `~/.Xauthority` and `/tmp/.X11-unix` mapped to the container are needed to ensure smooth authentication with X server
 * `-v` instances are needed to map host system directories inside Docker container
-* `-e` instances set Docker container environment variables. Samples need them some of them set correctly to operate. Proxy variables are needed if host is behind firewall.
+* `-e` instances set Docker container environment variables. Samples need some of them set correctly to operate. Proxy variables are needed if host is behind firewall.
 
-After command `docker run`, you should be inside the Docker image with GVA plugin installed; now go to <b>[Run samples](#run-samples)</b>.
+Inside Docker image you can find DL Streamer samples in folder `/root/gst-video-analytics/samples`.
 
-<b>Note:</b> if you want to use video from web camera as an input in sample `face_detection_and_classification.sh` you should mount the device with this command (add this command when running the container):   
-```sh
--v /dev/video0:/dev/video0
+Before using the samples, run the script `download_models.sh` (located in samples folder) to download the models required for samples.
+
+> **NOTE**: if you want to use video from web camera as an input in sample `face_detection_and_classification.sh` you should mount the device with this command (add this command when running the container):   
+> ```sh
+> -v /dev/video0:/dev/video0
+> ```
+> Now you can run the sample with video from web camera:  
+> ```sh
+> ./face_detection_and_classification.sh /dev/video0
+> ```
+
+> **NOTE**: You can run Docker image using utility script located in `docker` folder:
+> ```sh
+> cd ~/gva/gst-video-analytics/docker  # essential
+> export DATA_PATH=~/gva/data  # essential
+> sudo ./run_docker_container.sh --video-examples-path=$DATA_PATH/video --intel-models-path=$DATA_PATH/models/intel --models-path=$DATA_PATH/models/common --image-name=gst-video-analytics:latest
+> ```
+
+# Next Steps
+
+[DL Streamer Tutorial](DL%20Streamer%20Tutorial)
+
+[Samples overview](samples)
+
 ```
-Now you can run the sample with video from web camera:  
-```sh
-./face_detection_and_classification.sh /dev/video0
-```
-#### Run Docker image with script <a name="run-docker-image-with-script"></a>
-
-Run help message and print the script usage:
-```sh
-cd ~/gva/gst-video-analytics/docker  
-./run_docker_container.sh -h  # call help
-```
-Example output:
-```sh
-usage: sudo ./run_docker_container.sh [--video-examples-path=<path>]
-[--intel-models-path=<path>] [--models-path=<path>] [--image-name=<name>]
-```
-Run script:
-```sh
-cd ~/gva/gst-video-analytics/docker  # essential
-export DATA_PATH=~/gva/data  # essential
-sudo ./run_docker_container.sh --video-examples-path=$DATA_PATH/video --intel-models-path=$DATA_PATH/models/intel --models-path=$DATA_PATH/models/common --image-name=gst-video-analytics:latest
-```
-
-## 2.2. Install on host machine <a name="install-on-host-machine"></a>
-The instruction of this section is validated on Ubuntu 18.04
-
-### Build dependencies
-Please install the required system packages:
-```sh
-sudo apt update && sudo apt install -y --no-install-recommends \
-       wget \
-       cpio \
-       cmake \
-       lsb-release \
-       gcc \
-       g++ \
-       libpython3-dev \
-       make \
-       mesa-utils \
-       ocl-icd-libopencl1 \
-       clinfo \
-       vainfo
-```
-
-#### Download and install Intel® Distribution of OpenVINO<sup>&#8482;</sup> Toolkit
-Please register and download the latest version of [OpenVINO<sup>&#8482;</sup> Toolkit for Linux*](https://software.seek.intel.com/openvino-toolkit). While selecting download options,  choose customizable package. Then, follow OpenVINO [installation guide](http://docs.openvinotoolkit.org/2020.1/_docs_install_guides_installing_openvino_linux.html).
-
-#### Install Intel® Distribution of OpenVINO<sup>&#8482;</sup> Toolkit dependencies
-After successful installation you should get root folder /opt/intel/openvino (if you did not change it during OpenVINO<sup>&#8482;</sup> Toolkit installation). 
-Navigate to this folder and install dependencies:
-```sh
-cd /opt/intel/openvino/install_dependencies/
-sudo -E ./install_openvino_dependencies.sh
-```
-
-#### Install OpenCL<sup>&#8482;</sup>
-Check if OpenCL<sup>&#8482;</sup> drivers are installed:
-```sh
-clinfo
-```
-If output message includes "Number of platforms: 0", the driver is not installed yet. Please run this command to install  OpenCL<sup>&#8482;</sup> driver.
-
-```sh
-cd /opt/intel/openvino/install_dependencies/
-sudo -E ./install_NEO_OCL_driver.sh
-```
-
-#### Setup Intel® Distribution of OpenVINO<sup>&#8482;</sup> Toolkit environment variables into current shell
-```sh
-source /opt/intel/openvino/bin/setupvars.sh
-```
-
-#### Install Media Driver, GStreamer, GStreamer VA-API from PPA
-
-Install dependencies:
-```sh
-cd ~/gva/gst-video-analytics/scripts  
-./install_dependencies.sh
-```
-
-#### Install Python dependencies
-If you intend to use Python elements or samples, you need to install the necessary dependencies using the following commands:
-
-* Create a virtual environment and activate it. Skip this step if you want to install all the dependencies globally:
-   ```sh
-   cd ~/gva/gst-video-analytics
-   virtualenv -p /usr/bin/python3 .env3 --system-site-packages
-   source .env3/bin/activate
-   ```
-
-* Install requirements:
-   ```sh
-   cd ~/gva/gst-video-analytics
-   python3 -m pip install -r requirements.txt
-   ```
-
-#### Check components installation
-Before proceeding further, <b>please reboot your machine.</b>
-After the reboot please check components installation as shown below. 
-
-* Check OpenCL<sup>&#8482;</sup>:  
-   ```sh
-   clinfo
-   ```
-The output should include "Number of platforms: x", where "x" is a non-zero integer. 
-* Check VA-API:  
-   Run vainfo and check that iHD driver is found and initialized successfully  
-   ```sh
-   cd ~/gva/gst-video-analytics/scripts
-   source ./setup_env.sh
-   vainfo
-   ```
-   
-The output shouldn't contain any error messages, iHD driver must be found. If no errors occur, please proceed further to the next step.
-
-If you receive error message like the one below, please reboot your machine and try again.  
-   ```
-   libva info: va_openDriver() returns -1
-   vaInitialize failed with error code -1 (unknown libva error), exit
-   ```
-If you receive any other errors, please retry installation process. If it's not even after re-installation, please submit an issue for support on GitHub [here](https://github.com/opencv/gst-video-analytics/issues)
-
-#### Install message brokers [OPTIONAL]
-Installation of message brokers will enable capability of `gvametapublish` element to publish inference results to Kafka or MQTT. Note that `gvametapublish` element will be able to publish inference results to file even if you skip this step. 
-Run following script to install it:  
-  
-```sh
-cd ~/gva/gst-video-analytics/scripts/
-./install_metapublish_dependencies.sh
-```
-
-#### Build GVA plugin
-With all dependencies installed, proceed to build GVA plugin:
-
-```sh
-source /opt/intel/openvino/bin/setupvars.sh
-
-# build GVA plugin
-mkdir ~/gva/gst-video-analytics/build
-cd ~/gva/gst-video-analytics/build
-cmake ..
-make -j8
-sudo make install
-
-# export environment variables
-export GST_PLUGIN_PATH=~/gva/gst-video-analytics/build/intel64/Release/lib:$GST_PLUGIN_PATH  # for GVA elements to be available system-wide
-```
-<b>Note:</b> the commands in "export environment variables" section are required each time to use GVA plugin. To set these environment variables automatically, you can add these commands to file `~/.bashrc`.
-
-The manual installation on the host machine may have environment issues; if this happens, please consider other ways we recommend - <b>[Install in Docker image](#install-in-docker-image)</b>.
-
-Also, you can create an issue on GitHub [here](https://github.com/opencv/gst-video-analytics/issues).
-
-# 3. Acquire models and videos <a name="acquire-data-and-sources"></a>
-
-In order to run the samples, you need input videos and models. The following steps will guide you through acquiring both.
-
-## 3.1. Download models in IR format <a name="download-models"></a>
-The GVA plugin uses OpenVINO Deep Learning [Inference Engine](https://software.intel.com/en-us/articles/OpenVINO-InferEngine) as a back-end for getting deep learning inference. The Inference Engine accepts CNN models converted into Intermediate Representation (IR) format, using OpenVINO Deep Learning [Model Optimizer](https://docs.openvinotoolkit.org/latest/_docs_MO_DG_Deep_Learning_Model_Optimizer_DevGuide.html), as an input. You may train your own CNN model and convert it in IR format or leverage free pre-trained models from [Open Model Zoo](https://github.com/opencv/open_model_zoo) (OMZ). OMZ provides [Model Downloader](https://docs.openvinotoolkit.org/2020.1/_tools_downloader_README.html) tool for downloading the IR models, which then can be readily used with GVA elements. Please use the following commands to download:
-
-```sh
-source /opt/intel/openvino/bin/setupvars.sh
-source ~/gva/gst-video-analytics/scripts/setup_env.sh
-
-# Download models listed in models.lst into ~/intel/dl_streamer/models folder
-cd ~/gva/gst-video-analytics/samples
-./download_models.sh
-```
- Please note that each IR model consists of two files:
-
-* an .xml file that describes the topology and
-* a .bin file that contains the weights
-
-## 3.2. Prepare video files <a name="prepare-video-files"></a>
-
-First, create directory to store the data:
-```sh
-mkdir -p ~/gva/data/video
-```
-
-If you provide your own video file as an input, please make sure that it is in h264 or mp4 format. You can also download and use freely licensed content from the websites such as [Pexels](https://www.pexels.com/videos). Any video with cars, pedestrians, humans, human faces can be used with the samples. After downloading a video file, you can use the following command and copy the downloaded video file to the directory `~/gva/data/video`:
-```sh
-# uncomment below and use with appropriate videos path
-# cp <path/to/downloaded/videos/folder>/* ~/gva/data/video
-```
-
-## Next Step
-
-[GStreamer Video Analytics Tutorial](GStreamer%20Video%20Analytics%20Tutorial)
-
-```sh
 * Other names and brands may be claimed as the property of others.
 ```
