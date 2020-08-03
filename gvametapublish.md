@@ -2,33 +2,15 @@ Generic metadata publisher
 
 ```
 Pad Templates:
-  SINK template: 'sink'
-    Availability: Always
-    Capabilities:
-      video/x-raw
-                 format: { (string)BGRx, (string)BGRA, (string)BGR, (string)NV12, (string)I420 }
-                  width: [ 1, 2147483647 ]
-                 height: [ 1, 2147483647 ]
-              framerate: [ 0/1, 2147483647/1 ]
-      video/x-raw(memory:VASurface)
-                 format: { (string)NV12 }
-                  width: [ 1, 2147483647 ]
-                 height: [ 1, 2147483647 ]
-              framerate: [ 0/1, 2147483647/1 ]
-
   SRC template: 'src'
     Availability: Always
     Capabilities:
-      video/x-raw
-                 format: { (string)BGRx, (string)BGRA, (string)BGR, (string)NV12, (string)I420 }
-                  width: [ 1, 2147483647 ]
-                 height: [ 1, 2147483647 ]
-              framerate: [ 0/1, 2147483647/1 ]
-      video/x-raw(memory:VASurface)
-                 format: { (string)NV12 }
-                  width: [ 1, 2147483647 ]
-                 height: [ 1, 2147483647 ]
-              framerate: [ 0/1, 2147483647/1 ]
+      ANY
+  
+  SINK template: 'sink'
+    Availability: Always
+    Capabilities:
+      ANY
 
 Element has no clocking capabilities.
 Element has no URI handling capabilities.
@@ -43,17 +25,17 @@ Element Properties:
   address             : [method= kafka | mqtt] Broker address
                         flags: readable, writable
                         String. Default: null
-  file-format         : [method= file] The following values are acceptable:
-                            'json' (the whole file is valid JSON array element is inference results per frame),
-                            'json-lines' (each line is valid JSON with inference results per frame)
+  file-format         : [method= file] Structure of JSON objects in the file
                         flags: readable, writable
-                        String. Default: "json"
+                        Enum "GstGVAMetaPublishFileFormat" Default: 1, "json"
+                           (1): json             - the whole file is valid JSON array where each element is inference results per frame
+                           (2): json-lines       - each line is valid JSON with inference results per frame
   file-path           : [method= file] Absolute path to output file for publishing inferences.
                         flags: readable, writable
                         String. Default: "stdout"
   method              : Publishing method. Set to one of: 'file', 'mqtt', 'kafka'
                         flags: readable, writable
-                        Enum "GstGVAMetaPublishMethodType" Default: 1, "file"
+                        Enum "GstGVAMetaPublishMethod" Default: 1, "file"
                            (1): file             - File publish
                            (2): mqtt             - MQTT publish
                            (3): kafka            - Kafka publish
