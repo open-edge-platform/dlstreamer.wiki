@@ -6,16 +6,16 @@ Pad Templates:
     Availability: Always
     Capabilities:
       video/x-raw
-                 format: { (string)BGRx, (string)BGRA, (string)BGR }
+                 format: { (string)BGRx, (string)BGRA, (string)BGR, (string)NV12, (string)I420 }
                   width: [ 1, 2147483647 ]
                  height: [ 1, 2147483647 ]
               framerate: [ 0/1, 2147483647/1 ]
-
+  
   SRC template: 'src'
     Availability: Always
     Capabilities:
       video/x-raw
-                 format: { (string)BGRx, (string)BGRA, (string)BGR }
+                 format: { (string)BGRx, (string)BGRA, (string)BGR, (string)NV12, (string)I420 }
                   width: [ 1, 2147483647 ]
                  height: [ 1, 2147483647 ]
               framerate: [ 0/1, 2147483647/1 ]
@@ -30,6 +30,9 @@ Pads:
     Pad Template: 'src'
 
 Element Properties:
+  device              : Target device for tracking. Supported devices are CPU (default) and VPU.<id>, where id is VPU slice id.
+                        flags: readable, writable
+                        String. Default: "CPU"
   name                : The name of the object
                         flags: readable, writable
                         String. Default: "gvatrack0"
@@ -41,8 +44,9 @@ Element Properties:
                         Boolean. Default: false
   tracking-type       : Tracking algorithm used to identify the same object in multiple frames. Please see user guide for more details
                         flags: readable, writable
-                        Enum "GstGvaTrackingType" Default: 0, "short-term"
+                        Enum "GstGvaTrackingType" Default: 2, "short-term-imageless"
                            (0): short-term       - Short-term tracker
                            (1): zero-term        - Zero-term tracker
-
+                           (2): short-term-imageless - Short-term imageless tracker
+                           (3): zero-term-imageless - Zero-term imageless tracker
 ```
