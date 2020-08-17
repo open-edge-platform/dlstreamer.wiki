@@ -22,6 +22,7 @@
   * [gvapython](gvapython)
   * [gvametaconvert](gvametaconvert)
   * [gvametapublish](gvametapublish)
+  * [gvametaaggregate](gvametaaggregate)
   * [gvafpscounter](gvafpscounter)
   * [gvaaudiodetect](gvaaudiodetect)
 * [API reference](https://opencv.github.io/gst-video-analytics/)

@@ -6,6 +6,7 @@ The following links contain description of GStreamer elements properties, in the
 * [gvawatermark](gvawatermark) - Overlay detection and classification results on top of video data
 * [gvametaconvert](gvametaconvert) - Metadata converter to JSON format
 * [gvametapublish](gvametapublish) - Send JSON messages to Kafka or MQTT, or save to file
+* [gvametaaggregate](gvametaaggregate) - Metadata aggregation from multiple streams
 * [gvapython](gvapython) - Calls Python function on each frame and passes gi.repository.Gst.Buffer as parameter
 * [gvafpscounter](gvafpscounter) - Measure Frames Per Second across multiple streams with output to console
 * [gvaaudiodetect](gvaaudiodetect) - Audio Event Detection (Generates GstGVAAudioEventMeta)

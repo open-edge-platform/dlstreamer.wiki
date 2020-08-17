@@ -13,4 +13,5 @@
   * [gvapython](gvapython)
   * [gvametaconvert](gvametaconvert)
   * [gvametapublish](gvametapublish)
+  * [gvametaaggregate](gvametaaggregate)
   * [gvafpscounter](gvafpscounter)

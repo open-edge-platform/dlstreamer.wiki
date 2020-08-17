@@ -82,4 +82,5 @@ The following table summarizes the input and output of various elements
 | gvatrack          | Object tracking                      | GstBuffer [ + GstVideoRegionOfInterestMeta] | INPUT + GstVideoRegionOfInterestMeta       |
 | gvametaconvert    | Metadata conversion                  | GstBuffer + GstVideoRegionOfInterestMeta | INPUT + GstGVAJSONMeta                        |
 | gvametapublish    | Metadata publishing to Kafka or MQTT | GstBuffer + GstGVAJSONMeta               | INPUT                                         |
+| gvametaaggregate  | Metadata aggregating                 | [GstBuffer + GstVideoRegionOfInterestMeta] | INPUT + extended GstVideoRegionOfInterestMeta |
 | gvawatermark      | Overlay                              | GstBuffer + GstVideoRegionOfInterestMeta | GstBuffer with modified image                 |
