@@ -1,4 +1,5 @@
-Generic metadata publisher
+Publish metadata outside of the pipeline to a file, MQTT or Kafka broker. 
+MQTT and Kafka methods offer reconnection in case a connection to the broker is not established or is lost. During this reconnection time, any metadata that passes through the element will not be cached or published. It will simply pass through to the next element in the pipeline.
 
 ```
 Pad Templates:
@@ -33,6 +34,12 @@ Element Properties:
   file-path           : [method= file] Absolute path to output file for publishing inferences.
                         flags: readable, writable
                         String. Default: "stdout"
+  max-connect-attempts: [method= kafka | mqtt] Maximum number of failed connection attempts before it is considered fatal.
+                        flags: readable, writable
+                        Unsigned Integer. Range: 1 - 10 Default: 1 
+  max-reconnect-interval: [method= kafka | mqtt] Maximum time in seconds between reconnection attempts. Initial interval is 1 second and will be doubled on each failure up to this maximum interval.
+                        flags: readable, writable
+                        Unsigned Integer. Range: 1 - 300 Default: 30 
   method              : Publishing method. Set to one of: 'file', 'mqtt', 'kafka'
                         flags: readable, writable
                         Enum "GstGVAMetaPublishMethod" Default: 1, "file"
@@ -55,7 +62,7 @@ Element Properties:
                         flags: readable, writable
                         Boolean. Default: false
   timeout             : [method= kafka | mqtt] Broker timeout
-                        flags: readable, writable
+                        flags: readable, writable, deprecated
                         String. Default: null
   topic               : [method= kafka | mqtt] Topic on which to send broker messages
                         flags: readable, writable
