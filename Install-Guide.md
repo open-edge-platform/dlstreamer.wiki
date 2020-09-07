@@ -6,7 +6,7 @@ The following table summarizes installation options. You can find detailed instr
 
 Option | Instructions link | Package link | Supported OS | DL Streamer<br>default folder | Environment setup | Notes |
 |-|-|-|-|-|-|-|
-[#1](#openvino-package-install) | [OpenVINO release package installation](#openvino-package-install) | [Download link](https://software.intel.com/en-us/openvino-toolkit/choose-download/free-download-linux) | Ubuntu 18.04,<br>CentOS 7.4 | /opt/intel/openvino/<br>data_processing/<br>dl_streamer | source /opt/intel/openvino/<br>bin/setupvars.sh | **Recommended**, installs all binaries on host system, including validated GStreamer version
+[#1](#openvino-package-install) | [OpenVINO release package installation](#openvino-package-install) | [Download link](https://software.intel.com/en-us/openvino-toolkit/choose-download/free-download-linux) | Ubuntu 18.04,<br>CentOS 7.4 | /opt/intel/openvino_2021/<br>data_processing/<br>dl_streamer | source /opt/intel/openvino_2021/<br>bin/setupvars.sh | **Recommended**, installs all binaries on host system, including validated GStreamer version
 [#2](#openvino-docker-image) | [OpenVINO docker image guide](#openvino-docker-image) | [hub.docker.com](https://hub.docker.com/r/openvino/ubuntu18_data_dev) | Any Linux OS as host system | /opt/intel/openvino_2021/<br>data_processing/<br>dl_streamer | not needed | **Recommended** for containerized environment; and when host OS is not supported by OpenVINO installer
 [#3](#install-on-host-machine) | [How to compile DL Streamer from sources on host system](#install-on-host-machine) | Clone this repository | Ubuntu 18.04,<br>CentOS 7.4 | ~/gva/gst-video-analytics/ | source ~/gva/gst-video-analytics/<br>scripts/setup_env.sh | If you want to build DL Streamer from source code on host system
 [#4](#install-in-docker-image) | [How to compile DL Streamer as Docker image](#install-in-docker-image) | Clone this repository | Any Linux OS as host system | /root/gst-video-analytics | not needed | If you want to build Docker image from DL Streamer source code and run as container
@@ -18,7 +18,7 @@ Option | Instructions link | Package link | Supported OS | DL Streamer<br>defaul
 2. Install by following the instructions in [OpenVINO Installation Guide](https://docs.openvinotoolkit.org/latest/_docs_install_guides_installing_openvino_linux.html).
 3. Run the following command after installation to setup OpenVINO and DL Streamer development environments
    ```sh
-   source /opt/intel/openvino/bin/setupvars.sh
+   source /opt/intel/openvino_2021/bin/setupvars.sh
    ```
 4. You can find DL Streamer samples in folder `/opt/intel/openvino_2021/data_processing/dl_streamer/samples` (assuming OpenVINO installed into default folder).
 5. Before using the DL Streamer samples, run the script `download_models.sh` (located in `samples` folder) to download the models required for samples.
@@ -85,7 +85,7 @@ While selecting download options, choose customizable package.
 
 During installation deselect `DL Streamer` component from the list of components to install.
 
-> **NOTE**: If you have OpenVINO with DL Streamer already installed, possible workaround to disable DL Streamer in order to avoid potential conflict with custom build of DL Streamer is to rename folder '/opt/intel/openvino/data_processing'.
+> **NOTE**: If you have OpenVINO with DL Streamer already installed, possible workaround to disable DL Streamer in order to avoid potential conflict with custom build of DL Streamer is to rename folder '/opt/intel/openvino_2021/data_processing'.
 
 After successful OpenVINO package installation, run the following commands to install OpenVINO dependencies and enable OpenVINO development environment:
 ```sh
