@@ -70,7 +70,7 @@ In addition to `gvadetect` and `gvaclassify`, you can use `gvainference` for run
 2. Set the environment variables:
 	* Set OpenVINO environment variables
 		```sh
-		source /opt/intel/openvino/bin/setupvars.sh
+		source /opt/intel/openvino_2021/bin/setupvars.sh
 		```
 	* If you installed DL Streamer using Intel&reg; Distribution of OpenVINO&trade;  Toolkit, DL Streamer envirorment variables are included in the above script. Otherwise, run the following command to set DL Streamer environment variables.
 		```sh

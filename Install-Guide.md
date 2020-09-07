@@ -7,7 +7,7 @@ The following table summarizes installation options. You can find detailed instr
 Option | Instructions link | Package link | Supported OS | DL Streamer<br>default folder | Environment setup | Notes |
 |-|-|-|-|-|-|-|
 [#1](#openvino-package-install) | [OpenVINO release package installation](#openvino-package-install) | [Download link](https://software.intel.com/en-us/openvino-toolkit/choose-download/free-download-linux) | Ubuntu 18.04,<br>CentOS 7.4 | /opt/intel/openvino/<br>data_processing/<br>dl_streamer | source /opt/intel/openvino/<br>bin/setupvars.sh | **Recommended**, installs all binaries on host system, including validated GStreamer version
-[#2](#openvino-docker-image) | [OpenVINO docker image guide](#openvino-docker-image) | [hub.docker.com](https://hub.docker.com/r/openvino/ubuntu18_data_dev) | Any Linux OS as host system | /opt/intel/openvino/<br>data_processing/<br>dl_streamer | not needed | **Recommended** for containerized environment; and when host OS is not supported by OpenVINO installer
+[#2](#openvino-docker-image) | [OpenVINO docker image guide](#openvino-docker-image) | [hub.docker.com](https://hub.docker.com/r/openvino/ubuntu18_data_dev) | Any Linux OS as host system | /opt/intel/openvino_2021/<br>data_processing/<br>dl_streamer | not needed | **Recommended** for containerized environment; and when host OS is not supported by OpenVINO installer
 [#3](#install-on-host-machine) | [How to compile DL Streamer from sources on host system](#install-on-host-machine) | Clone this repository | Ubuntu 18.04,<br>CentOS 7.4 | ~/gva/gst-video-analytics/ | source ~/gva/gst-video-analytics/<br>scripts/setup_env.sh | If you want to build DL Streamer from source code on host system
 [#4](#install-in-docker-image) | [How to compile DL Streamer as Docker image](#install-in-docker-image) | Clone this repository | Any Linux OS as host system | /root/gst-video-analytics | not needed | If you want to build Docker image from DL Streamer source code and run as container
 
@@ -20,7 +20,7 @@ Option | Instructions link | Package link | Supported OS | DL Streamer<br>defaul
    ```sh
    source /opt/intel/openvino/bin/setupvars.sh
    ```
-4. You can find DL Streamer samples in folder `/opt/intel/openvino/data_processing/dl_streamer/samples` (assuming OpenVINO installed into default folder).
+4. You can find DL Streamer samples in folder `/opt/intel/openvino_2021/data_processing/dl_streamer/samples` (assuming OpenVINO installed into default folder).
 5. Before using the DL Streamer samples, run the script `download_models.sh` (located in `samples` folder) to download the models required for samples.
 
 # Option #2: Pull and run OpenVINO docker image <a name="openvino-docker-image"></a>
@@ -44,7 +44,7 @@ Option | Instructions link | Package link | Supported OS | DL Streamer<br>defaul
    ```
 (!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!)TODO: check docker params. May be mount folder for downloaded models
 
-4. Inside Docker container you can find DL Streamer samples in folder `/opt/intel/openvino/data_processing/dl_streamer/samples`
+4. Inside Docker container you can find DL Streamer samples in folder `/opt/intel/openvino_2021/data_processing/dl_streamer/samples`
 
 5. Before using the samples, run the script `download_models.sh` (located in samples folder) to download the models required for samples.
 
@@ -89,8 +89,8 @@ During installation deselect `DL Streamer` component from the list of components
 
 After successful OpenVINO package installation, run the following commands to install OpenVINO dependencies and enable OpenVINO development environment:
 ```sh
-sudo -E /opt/intel/openvino/install_dependencies/install_openvino_dependencies.sh
-source /opt/intel/openvino/bin/setupvars.sh
+sudo -E /opt/intel/openvino_2021/install_dependencies/install_openvino_dependencies.sh
+source /opt/intel/openvino_2021/bin/setupvars.sh
 ```
 
 ### Step 4: Install OpenCL<sup>&#8482;</sup>
@@ -100,7 +100,7 @@ clinfo
 ```
 If output message includes "Number of platforms: 0", the driver is not installed yet. Please run this command to install OpenCL<sup>&#8482;</sup> driver.
 ```sh
-cd /opt/intel/openvino/install_dependencies/
+cd /opt/intel/openvino_2021/install_dependencies/
 sudo -E ./install_NEO_OCL_driver.sh
 ```
 
@@ -168,7 +168,7 @@ With all dependencies installed, proceed to build DL Streamer:
 
 ```sh
 # OpenVINO environment
-source /opt/intel/openvino/bin/setupvars.sh
+source /opt/intel/openvino_2021/bin/setupvars.sh
 
 # cmake
 mkdir ~/gva/gst-video-analytics/build
