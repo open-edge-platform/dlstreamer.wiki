@@ -2,12 +2,12 @@ Calls Python function on each frame and passes gi.repository.Gst.Buffer as param
 
 ```
 Pad Templates:
-  SINK template: 'sink'
+  SRC template: 'src'
     Availability: Always
     Capabilities:
       ANY
 
-  SRC template: 'src'
+  SINK template: 'sink'
     Availability: Always
     Capabilities:
       ANY
@@ -26,8 +26,8 @@ Element Properties:
                         flags: readable, writable
                         String. Default: "[]"
   class               : Python class name
-                        flags: writable
-                        String. Default: "" Write only
+                        flags: readable, writable
+                        String. Default: null
   function            : Python function name
                         flags: readable, writable
                         String. Default: "process_frame"
@@ -35,8 +35,8 @@ Element Properties:
                         flags: readable, writable
                         String. Default: "{}"
   module              : Python module name
-                        flags: writable
-                        String. Default: "" Write only
+                        flags: readable, writable
+                        String. Default: null
   name                : The name of the object
                         flags: readable, writable
                         String. Default: "gvapython0"

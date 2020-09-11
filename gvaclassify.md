@@ -2,11 +2,16 @@ Object classification (requires GstVideoRegionOfInterestMeta on input)
 
 ```
 Pad Templates:
-  SINK template: 'sink'
+  SRC template: 'src'
     Availability: Always
     Capabilities:
       video/x-raw
                  format: { (string)BGRx, (string)BGRA, (string)BGR, (string)NV12, (string)I420 }
+                  width: [ 1, 2147483647 ]
+                 height: [ 1, 2147483647 ]
+              framerate: [ 0/1, 2147483647/1 ]
+      video/x-raw(memory:DMABuf)
+                 format: { (string)NV12, (string)RGBA, (string)I420 }
                   width: [ 1, 2147483647 ]
                  height: [ 1, 2147483647 ]
               framerate: [ 0/1, 2147483647/1 ]
@@ -16,11 +21,16 @@ Pad Templates:
                  height: [ 1, 2147483647 ]
               framerate: [ 0/1, 2147483647/1 ]
 
-  SRC template: 'src'
+  SINK template: 'sink'
     Availability: Always
     Capabilities:
       video/x-raw
                  format: { (string)BGRx, (string)BGRA, (string)BGR, (string)NV12, (string)I420 }
+                  width: [ 1, 2147483647 ]
+                 height: [ 1, 2147483647 ]
+              framerate: [ 0/1, 2147483647/1 ]
+      video/x-raw(memory:DMABuf)
+                 format: { (string)NV12, (string)RGBA, (string)I420 }
                   width: [ 1, 2147483647 ]
                  height: [ 1, 2147483647 ]
               framerate: [ 0/1, 2147483647/1 ]
@@ -49,7 +59,7 @@ Element Properties:
   device              : Target device for inference. Please see OpenVINO™ Toolkit documentation for list of supported devices.
                         flags: readable, writable
                         String. Default: "CPU"
-  device-extensions   : Comma separated list of KEY=VALUE pairs specifying the OpenVINO™ Inference Engine extension for a device
+  device-extensions   : Comma separated list of KEY=VALUE pairs specifying the Inference Engine extension for a device
                         flags: readable, writable
                         String. Default: ""
   gpu-throughput-streams: Sets the gpu-throughput-streams configuration key for OpenVINO™ Toolkit's gpu device plugin. Configuration allows for multiple inference streams for better performance. Default mode is auto. See OpenVINO™ Toolkit GPU plugin documentation for more details
@@ -85,11 +95,11 @@ Element Properties:
   parent              : The parent of the object
                         flags: readable, writable
                         Object of type "GstObject"
-  pre-process-backend : Select a pre-processing method (color conversion and resize), one of 'ie', 'opencv', 'vaapi'
+  pre-process-backend : Select a pre-processing method (color conversion, resize and crop), one of 'ie', 'opencv', 'vaapi', 'vaapi-surface-sharing'. If not set, it will be selected automatically: 'vaapi' for VASurface and DMABuf, 'ie' for SYSTEM memory.
                         flags: readable, writable
-                        String. Default: "ie"
+                        String. Default: ""
   qos                 : Handle Quality-of-Service events
-                        flags: readable, writable
+                        flags: readable, w  ritable
                         Boolean. Default: false
   reclassify-interval : Determines how often to reclassify tracked objects. Only valid when used in conjunction with gvatrack.
                         The following values are acceptable:
