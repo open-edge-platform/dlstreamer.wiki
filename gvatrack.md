@@ -2,7 +2,7 @@ Object tracker (generates GstVideoRegionOfInterestMeta)
 
 ```
 Pad Templates:
-  SINK template: 'sink'
+  SRC template: 'src'
     Availability: Always
     Capabilities:
       video/x-raw
@@ -21,7 +21,7 @@ Pad Templates:
                  height: [ 1, 2147483647 ]
               framerate: [ 0/1, 2147483647/1 ]
 
-  SRC template: 'src'
+  SINK template: 'sink'
     Availability: Always
     Capabilities:
       video/x-raw
@@ -69,4 +69,5 @@ Element Properties:
                            (1): zero-term        - Zero-term tracker
                            (2): short-term-imageless - Short-term imageless tracker
                            (3): zero-term-imageless - Zero-term imageless tracker
+
 ```

@@ -11,7 +11,7 @@ Pad Templates:
                    rate: 16000
                channels: 1
                  layout: interleaved
-  
+
   SINK template: 'sink'
     Availability: Always
     Capabilities:
@@ -51,9 +51,9 @@ Element Properties:
                         Boolean. Default: false
   sliding-window      : Sliding window increment in seconds. Audio event detection is performed using a window of 1 second with an increment specified by the user. The default value of 1 implies no overlap between successive inferences. An increment value of 0.5 implies inference requests every 0.5 seconds with 0.5 seconds overlap
                         flags: readable, writable
-                        Float. Range:             0.1 -               1 Default:               1 
+                        Float. Range:             0.1 -               1 Default:               1
   threshold           : When model-proc contains only array of labels, event type with confidence value above the threshold set here will be added to metadata
                         flags: readable, writable
-                        Float. Range:               0 -               1 Default:             0.5 
+                        Float. Range:               0 -               1 Default:             0.5
 
 ```

@@ -2,12 +2,12 @@ Measure Frames Per Second across multiple streams with output to console
 
 ```
 Pad Templates:
-  SINK template: 'sink'
+  SRC template: 'src'
     Availability: Always
     Capabilities:
       ANY
 
-  SRC template: 'src'
+  SINK template: 'sink'
     Availability: Always
     Capabilities:
       ANY
