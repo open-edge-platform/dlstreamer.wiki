@@ -3,7 +3,7 @@ This document will describe the steps to convert a pipeline from NVIDIA DeepStre
 ## Preparing Your Model
 To use DL Streamer and OpenVINO&trade; the model needs to be in Intermediate Representation (IR) format. To convert your model to this format, use the [OpenVINO Model Optimizer](https://docs.openvinotoolkit.org/latest/_docs_MO_DG_Deep_Learning_Model_Optimizer_DevGuide.html) tool.  
 
-DL Streamer's inferencing plugins optionally can do some pre- and post-processing operations before/after running inferencing. These operations are specified in a model-proc file. Visit [this page](https://github.com/openvinotoolkit/dlstreamer_gst/wiki/Model-preparation) for more information on creating a model-proc file and examples with various models from [Intel Model Zoo](https://github.com/opencv/open_model_zoo). 
+DL Streamer's inferencing plugins optionally can do some pre- and post-processing operations before/after running inferencing. These operations are specified in a model-proc file. Visit [this page](https://github.com/openvinotoolkit/dlstreamer_gst/wiki/Model-preparation) for more information on creating a model-proc file and examples with various models from [Intel Model Zoo](https://github.com/openvinotoolkit/open_model_zoo). 
 
 ## GStreamer Pipeline Adjustments
 In the following sections we will be converting the below pipeline that is using DeepStream elements to DL Streamer. It is taken from one of the examples [here](https://github.com/NVIDIA-AI-IOT/redaction_with_deepstream). It takes an input stream from file, decodes, runs inferencing, overlays the inferences on the video, re-encodes and outputs a new .mp4 file. 

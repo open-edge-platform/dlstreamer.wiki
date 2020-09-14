@@ -78,7 +78,7 @@ In addition to `gvadetect` and `gvaclassify`, you can use `gvainference` for run
 		```
 	<b>Note</b>: You must set the environment variables each time you open a new shell unless you added the variables to the `.bashrc` file. See [Set the environment variables](https://docs.openvinotoolkit.org/latest/_docs_install_guides_installing_openvino_linux.html#set-the-environment-variables).
 
-3. Download the models from [OpenVINO Model Zoo](https://github.com/opencv/open_model_zoo)
+3. Download the models from [OpenVINO Model Zoo](https://github.com/openvinotoolkit/open_model_zoo)
 	```sh
 	${INTEL_OPENVINO_DIR}/data_processing/dl_streamer/samples/download_models.sh
 	```
