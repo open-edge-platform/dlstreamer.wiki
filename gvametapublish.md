@@ -46,7 +46,7 @@ Element Properties:
                            (1): file             - File publish
                            (2): mqtt             - MQTT publish
                            (3): kafka            - Kafka publish
-  mqtt-client-id      : [method= mqtt] Unique identifier for the MQTT client
+  mqtt-client-id      : [method= mqtt] Unique identifier for the MQTT client. If not provided, one will be generated for you.
                         flags: readable, writable
                         String. Default: null
   name                : The name of the object
