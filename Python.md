@@ -7,14 +7,14 @@ sudo apt-get install python-gst-1.0
 GStreamer Python interface has one-to-one mapping with C interface as Python wrappers generated automatically via GObject introspection.
 Simular to C/C++ the Python application can construct pipeline (either from pipeline string description in gst-launch format or creating and connecting elements programmatically), set pad probe callback(s) on source or sink pad of any element in the pipeline, etc.
 
-Please see Python sample [draw_face_attributes.py](https://github.com/opencv/gst-video-analytics/blob/master/samples/python/draw_face_attributes/draw_face_attributes.py) as one of examples.
+Please see Python sample [draw_face_attributes.py](https://github.com/openvinotoolkit/dlstreamer_gst/blob/master/samples/python/draw_face_attributes/draw_face_attributes.py) as one of examples.
 
 # 2. Video-analytics specific Python bindings
-As GVA plugin registers inference specific metadata, another [Python library **gstgva**](https://github.com/opencv/gst-video-analytics/blob/master/python/gstgva)
+As GVA plugin registers inference specific metadata, another [Python library **gstgva**](https://github.com/openvinotoolkit/dlstreamer_gst/blob/master/python/gstgva)
 in this repository is complimentary to *pygst* and additionally provides Python bindings for GVA specific types such as *GstGVATensorMeta* and *GstGVAJSONMeta* and access to inference specific fields in *GstVideoRegionOfInterestMeta*.
 Unlike *gstpy*, C to Python wrappers in *gstgva* implemented via Python *ctypes* mechanism and designed with the goal of one-to-one mapping with GVA C++ interface.
 
-You can find the following Python callback function example of accessing list of detected objects and objects attributes very similar to C++ function example on [Metadata wiki page](https://github.com/opencv/gst-video-analytics/wiki/Metadata)
+You can find the following Python callback function example of accessing list of detected objects and objects attributes very similar to C++ function example on [Metadata wiki page](https://github.com/openvinotoolkit/dlstreamer_gst/wiki/Metadata)
 ```
 def pad_probe_callback(pad, info):
     with gstgva.util.GST_PAD_PROBE_INFO_BUFFER(info) as buffer:
@@ -36,7 +36,7 @@ The *gvapython* element could be used for post-processing of metadata generated 
 
 The *gvapython* element implemented in "C" language as normal GStreamer element and invokes Python functions via "C" interface (Python.h).
 
-Please see samples for *gvapython* element in [this folder](https://github.com/opencv/gst-video-analytics/blob/master/samples/python/gvapython)
+Please see samples for *gvapython* element in [this folder](https://github.com/openvinotoolkit/dlstreamer_gst/blob/master/samples/python/gvapython)
 
 # 4. Performance considerations
 Python code performance is typically significantly slower than C/C++ code compiled into native instruction set.

@@ -4,7 +4,7 @@
 **DL Streamer Documentation**
 *  [Install Guide](Install-Guide)
 *  [Tutorial](DL-Streamer-Tutorial)
-*  [Samples README](https://github.com/opencv/gst-video-analytics/blob/master/samples/README.md)
+*  [Samples README](https://github.com/openvinotoolkit/dlstreamer_gst/blob/master/samples/README.md)
 
 
 **Additional documentation**

@@ -46,7 +46,7 @@ The post-processing is optional and enabled if either
 * GStreamer element automatically detected model output format (currently only for SSD-like object detection models), or
 * property 'model_proc' explicitly set in inference element with reference to manually created .json file
 
-See [this folder](https://github.com/opencv/gst-video-analytics/tree/master/samples/model_proc) for examples of .json files for various models from [Intel Model Zoo](https://github.com/opencv/open_model_zoo) and some public models.
+See [this folder](https://github.com/openvinotoolkit/dlstreamer_gst/tree/master/samples/model_proc) for examples of .json files for various models from [Intel Model Zoo](https://github.com/opencv/open_model_zoo) and some public models.
 
 As most computer vision models trained in BGR input format, this format assumed as default if pre-processing section skipped in the .json file or .json not specified.
 

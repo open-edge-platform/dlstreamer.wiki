@@ -56,7 +56,7 @@ Option | Instructions link | Package link | Supported OS | DL Streamer<br>defaul
 First, clone this repository into folder `~/gva/gst-video-analytics`:
 ```sh
 mkdir -p ~/gva
-git clone https://github.com/opencv/gst-video-analytics ~/gva/gst-video-analytics
+git clone https://github.com/openvinotoolkit/dlstreamer_gst ~/gva/gst-video-analytics
 cd ~/gva/gst-video-analytics
 ```
 
@@ -151,7 +151,7 @@ After the reboot please check components installation as shown below.
       libva info: va_openDriver() returns -1
       vaInitialize failed with error code -1 (unknown libva error), exit
       ```
-   If you receive any other errors, please retry installation process. If it's not even after re-installation, please submit an issue for support on GitHub [here](https://github.com/opencv/gst-video-analytics/issues)
+   If you receive any other errors, please retry installation process. If it's not even after re-installation, please submit an issue for support on GitHub [here](https://github.com/openvinotoolkit/dlstreamer_gst/issues)
 
 ### Step 8: Install message brokers [OPTIONAL]
 Installation of message brokers will enable capability of `gvametapublish` element to publish inference results to Kafka or MQTT. Note that `gvametapublish` element will be able to publish inference results to file even if you skip this step. 
@@ -190,7 +190,7 @@ You can find samples in folder `~/gva/gst-video-analytics/samples`. Before using
 > **NOTE**: The commands in "export environment variables" section are required each time to use DL Streamer. To set these environment variables automatically, you can add these commands to file `~/.bashrc`.
 
 > **NOTE**: The manual installation on the host machine may have environment issues; if this happens, please consider other ways we recommend - <b>[building Docker image with DL Streamer](#install-in-docker-image)</b>.
-> Also, you can create an issue on GitHub [here](https://github.com/opencv/gst-video-analytics/issues).
+> Also, you can create an issue on GitHub [here](https://github.com/openvinotoolkit/dlstreamer_gst/issues).
 
 # Option #4: Compile DL Streamer as Docker image <a name="install-in-docker-image"></a>
 

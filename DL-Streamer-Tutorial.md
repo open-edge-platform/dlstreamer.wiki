@@ -49,23 +49,23 @@ The elements packaged in the DL Streamer binary release, part of Intel&reg; dist
 
 The elements in the last two categories above are part of DL Streamer's GVA plugin and start with the prefix 'gva'. We will describe the 'gva' elements used in this tutorial with some important properties here. Refer to [DL Streamer elements](Elements) page for more details.
 
-* [gvadetect](https://github.com/opencv/gst-video-analytics/wiki/gvadetect) - Runs detection with the OpenVINO™ inference engine. We will use it to detect vehicles in a frame and output their bounding boxes aka Regions of Interest (ROI).
+* [gvadetect](https://github.com/openvinotoolkit/dlstreamer_gst/wiki/gvadetect) - Runs detection with the OpenVINO™ inference engine. We will use it to detect vehicles in a frame and output their bounding boxes aka Regions of Interest (ROI).
 	* model - path to the inference model network file
 	* device - device to run inferencing on
 	* inference-interval - interval between inference requests, the bigger the value, the better the throughput. i.e. setting this property to 1 would mean run detection on every frame while setting it to 5 would run detection on every fifth frame.
-* [gvaclassify](https://github.com/opencv/gst-video-analytics/wiki/gvaclassify) - Runs classification with the OpenVINO™ inference engine. We will use it to label the bounding boxes, that gvadetect outputs, with the type and color of the vehicle.
+* [gvaclassify](https://github.com/openvinotoolkit/dlstreamer_gst/wiki/gvaclassify) - Runs classification with the OpenVINO™ inference engine. We will use it to label the bounding boxes, that gvadetect outputs, with the type and color of the vehicle.
 	* model - path to the inference model network file
-	* model-proc - path to the model-proc file. A model-proc file describes the model input and output layer format. The model-proc file in this tutorial describes the output layer name and labels (person, vehicle, and bike) on objects it detects. See [model-proc](https://github.com/opencv/gst-video-analytics/blob/master/samples/model_proc/person-vehicle-bike-detection-crossroad-0078.json) for more information.
+	* model-proc - path to the model-proc file. A model-proc file describes the model input and output layer format. The model-proc file in this tutorial describes the output layer name and labels (person, vehicle, and bike) on objects it detects. See [model-proc](https://github.com/openvinotoolkit/dlstreamer_gst/blob/master/samples/model_proc/person-vehicle-bike-detection-crossroad-0078.json) for more information.
 	* device - device to run inferencing on
-* [gvatrack](https://github.com/opencv/gst-video-analytics/wiki/gvatrack) - Identifies objects in frames where detection is skipped and assigns unique ID to objects. This allows us to run object detection on fewer frames and increases overall throughput while still tracking the position and type of objects in every frame.
-* [gvawatermark](https://github.com/opencv/gst-video-analytics/wiki/gvawatermark) - Overlays detection and classification results on top of video data. We will do exeactly that. Parse the detected vehicle results metadata and create a video frame rendered with the bounding box aligned to the vehicle position; parse the classified vehicle result and label it on the bounding box.
+* [gvatrack](https://github.com/openvinotoolkit/dlstreamer_gst/wiki/gvatrack) - Identifies objects in frames where detection is skipped and assigns unique ID to objects. This allows us to run object detection on fewer frames and increases overall throughput while still tracking the position and type of objects in every frame.
+* [gvawatermark](https://github.com/openvinotoolkit/dlstreamer_gst/wiki/gvawatermark) - Overlays detection and classification results on top of video data. We will do exeactly that. Parse the detected vehicle results metadata and create a video frame rendered with the bounding box aligned to the vehicle position; parse the classified vehicle result and label it on the bounding box.
 
 In addition to `gvadetect` and `gvaclassify`, you can use `gvainference` for running inferene with any CNN model not supported by gvadetect or gvaclassify. Also, instead of visualizing the inference results, as shown in this tutorial, you can publish them to MQTT, Kafka or a file using `gvametaconvert` and `gvametapublish` of DL Streamer's GVA plugin. 
 
 
 ## Tutorial Setup
 
-1. Install DL Streamer by following the [install-guide](https://github.com/opencv/gst-video-analytics/wiki/Install-Guide). 
+1. Install DL Streamer by following the [install-guide](https://github.com/openvinotoolkit/dlstreamer_gst/wiki/Install-Guide). 
 
 2. Set the environment variables:
 	* Set OpenVINO environment variables
@@ -203,7 +203,7 @@ In the above pipeline:
 	* `object-class=vehicle` classifies ROIs with 'vehicle' attribute only.
 4. `gvawatermark` displays the ROIs and their attributes.
 
-See [model-proc](https://github.com/opencv/gst-video-analytics/tree/master/samples/model_proc) for the model-procs and its input and output specifications.
+See [model-proc](https://github.com/openvinotoolkit/dlstreamer_gst/tree/master/samples/model_proc) for the model-procs and its input and output specifications.
 
 ## Exercise 3: Use object tracking to improve performance <a name="object-tracking"></a>
 This exercise helps you create a GStreamer pipeline that will use object tracking for reducing the fequency of object detection and classification, thereby increasing the throughput, using `gvatrack`.
@@ -284,7 +284,7 @@ In the above pipeline:
 - `gvametapublish` uses the optional parameter `method=file` to publish inference results to a file.
 - `filepath=${OUTFILE}` is a JSON file to which the inference results are published.
 
-For publishing the reults to MQTT or Kafka, please refer to the [metapublish samples](https://github.com/opencv/gst-video-analytics/tree/master/samples/gst_launch/metapublish).
+For publishing the reults to MQTT or Kafka, please refer to the [metapublish samples](https://github.com/openvinotoolkit/dlstreamer_gst/tree/master/samples/gst_launch/metapublish).
 
 You have completed this tutorial. Now, start creating your video analytics pipeline with DL Streamer! 
 

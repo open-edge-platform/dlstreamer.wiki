@@ -1,9 +1,9 @@
 # Converting NVIDIA DeepStream Pipelines to Intel DL Streamer 
-This document will describe the steps to convert a pipeline from NVIDIA DeepStream to Intel [DL Streamer](https://github.com/opencv/gst-video-analytics/wiki). We also have a running example through the document that will be updated at each step to help show the modifications being described. **Note:** The intermediate steps of the pipeline are not meant to run. They are simply there as a reference example of the changes being made in each section.
+This document will describe the steps to convert a pipeline from NVIDIA DeepStream to Intel [DL Streamer](https://github.com/openvinotoolkit/dlstreamer_gst/wiki). We also have a running example through the document that will be updated at each step to help show the modifications being described. **Note:** The intermediate steps of the pipeline are not meant to run. They are simply there as a reference example of the changes being made in each section.
 ## Preparing Your Model
 To use DL Streamer and OpenVINO&trade; the model needs to be in Intermediate Representation (IR) format. To convert your model to this format, use the [OpenVINO Model Optimizer](https://docs.openvinotoolkit.org/latest/_docs_MO_DG_Deep_Learning_Model_Optimizer_DevGuide.html) tool.  
 
-DL Streamer's inferencing plugins optionally can do some pre- and post-processing operations before/after running inferencing. These operations are specified in a model-proc file. Visit [this page](https://github.com/opencv/gst-video-analytics/wiki/Model-preparation) for more information on creating a model-proc file and examples with various models from [Intel Model Zoo](https://github.com/opencv/open_model_zoo). 
+DL Streamer's inferencing plugins optionally can do some pre- and post-processing operations before/after running inferencing. These operations are specified in a model-proc file. Visit [this page](https://github.com/openvinotoolkit/dlstreamer_gst/wiki/Model-preparation) for more information on creating a model-proc file and examples with various models from [Intel Model Zoo](https://github.com/opencv/open_model_zoo). 
 
 ## GStreamer Pipeline Adjustments
 In the following sections we will be converting the below pipeline that is using DeepStream elements to DL Streamer. It is taken from one of the examples [here](https://github.com/NVIDIA-AI-IOT/redaction_with_deepstream). It takes an input stream from file, decodes, runs inferencing, overlays the inferences on the video, re-encodes and outputs a new .mp4 file. 
@@ -31,13 +31,13 @@ nvvideoconvert ! "video/x-raw, format=I420" ! videoconvert ! avenc_mpeg4 bitrate
 ```
 ### Inferencing Elements
 * Remove `nvinfer` and replace it with `gvainference`, `gvadetect` or `gvaclassify` depending on the following use cases:
-   * For doing detection on full frames and outputting a region of interest, use [gvadetect](https://github.com/opencv/gst-video-analytics/wiki/gvadetect). This replaces `nvinfer` when it is used in primary mode.
+   * For doing detection on full frames and outputting a region of interest, use [gvadetect](https://github.com/openvinotoolkit/dlstreamer_gst/wiki/gvadetect). This replaces `nvinfer` when it is used in primary mode.
       * Replace `config-file-path` property with `model` and `model-proc`.
       * `gvadetect` generates GstVideoRegionOfInterestMeta.
-   * For doing classification on previously detected objects, use [gvaclassify](https://github.com/opencv/gst-video-analytics/wiki/gvaclassify). This replaces nvinfer when it is used in secondary mode.
+   * For doing classification on previously detected objects, use [gvaclassify](https://github.com/openvinotoolkit/dlstreamer_gst/wiki/gvaclassify). This replaces nvinfer when it is used in secondary mode.
       * Replace `config-file-path` property with `model` and `model-proc`.
       * `gvaclassify` requires GstVideoRegionOfInterestMeta as input.
-   * For doing generic full frame inferencing, use [gvainference](https://github.com/opencv/gst-video-analytics/wiki/gvainference). This replaces `nvinfer` when used in primary mode.
+   * For doing generic full frame inferencing, use [gvainference](https://github.com/openvinotoolkit/dlstreamer_gst/wiki/gvainference). This replaces `nvinfer` when used in primary mode.
       * `gvainference` generates GstGVATensorMeta. 
 
 In this example we will use gvadetect to infer on the full frame and output region of interests. `batch-size` was also added for consistency with what was removed above (the default value is 1 so it is not needed). We replaced `config-file-path` property with `model` and `model-proc` properties. See the section above about "Preparing your model" for converting the model to IR format and creating a model-proc file. Note: `model-proc` is not always needed depending on the model's inputs and outputs.
@@ -63,15 +63,15 @@ nvdsosd ! queue ! \
 videoconvert ! avenc_mpeg4 bitrate=8000000 ! qtmux ! filesink location=output_file.mp4
 ```
 ### Metadata Elements
-* Replace `nvtracker` with [gvatrack](https://github.com/opencv/gst-video-analytics/wiki/gvatrack)
+* Replace `nvtracker` with [gvatrack](https://github.com/openvinotoolkit/dlstreamer_gst/wiki/gvatrack)
    * Remove `ll-lib-file` property. Optionally replace with `tracking-type` if you want to specify the algorithm used. By default it will use the 'short-term' tracker.
    * Remove all other properties.
-* Replace `nvdsosd` with [gvawatermark](https://github.com/opencv/gst-video-analytics/wiki/gvawatermark).
+* Replace `nvdsosd` with [gvawatermark](https://github.com/openvinotoolkit/dlstreamer_gst/wiki/gvawatermark).
    * Remove all properties
-* Replace `nvmsgconv` with [gvametaconvert](https://github.com/opencv/gst-video-analytics/wiki/gvametaconvert)
+* Replace `nvmsgconv` with [gvametaconvert](https://github.com/openvinotoolkit/dlstreamer_gst/wiki/gvametaconvert)
    * `gvametaconvert` can be used to convert metadata from inferencing elements to JSON and to output metadata to the GST_DEBUG log.
    * It has optional properties to configure what information goes into the JSON object including frame data for frames with no detections found, tensor data, the source the inferences came from, and tags, a user defined JSON object that is attached to each output for additional custom data.
-* Replace `nvmsgbroker` with [gvametapublish](https://github.com/opencv/gst-video-analytics/wiki/gvametapublish)
+* Replace `nvmsgbroker` with [gvametapublish](https://github.com/openvinotoolkit/dlstreamer_gst/wiki/gvametapublish)
    * `gvametapublish` can be used to output the JSON messages generated by `gvametaconvert` to stdout, file, MQTT or Kafka.
 
 The only metadata processing that is done in this pipeline is to overlay the inferences on the video for which we use `gvawatermark`. 
