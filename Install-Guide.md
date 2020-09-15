@@ -56,7 +56,7 @@ Option | Instructions link | Package link | Supported OS | DL Streamer<br>defaul
 First, clone this repository into folder `~/gva/gst-video-analytics`:
 ```sh
 mkdir -p ~/gva
-git clone https://github.com/openvinotoolkit/dlstreamer_gst ~/gva/gst-video-analytics
+git clone https://github.com/openvinotoolkit/dlstreamer_gst.git ~/gva/gst-video-analytics
 cd ~/gva/gst-video-analytics
 ```
 
