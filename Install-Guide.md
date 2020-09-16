@@ -42,8 +42,6 @@ Option | Instructions link | Package link | Supported OS | DL Streamer<br>defaul
       -v /dev/bus/usb:/dev/bus/usb \
       --rm openvino/ubuntu18_data_dev:latest /bin/bash
    ```
-(!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!)TODO: check docker params. May be mount folder for downloaded models
-
 4. Inside Docker container you can find DL Streamer samples in folder `/opt/intel/openvino_2021/data_processing/dl_streamer/samples`
 
 5. Before using the samples, run the script `download_models.sh` (located in samples folder) to download the models required for samples.
