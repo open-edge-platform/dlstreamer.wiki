@@ -181,6 +181,12 @@ sudo make install
 export GST_PLUGIN_PATH=~/gva/gst-video-analytics/build/intel64/Release/lib:$GST_PLUGIN_PATH
 ```
 
+To enable VA-API preprocessing of inference elements [gstreamer-vaapi-patch](https://gitlab.devtools.intel.com/video-analytics/gst-video-analytics/-/tree/master/patches%2Fgstreamer-vaapi) must be installed <br />
+Additionaly, cmake configuration parameter HAVE_VAAPI must be enabled as follows:
+```sh
+cmake .. -DHAVE_VAAPI=on
+```
+
 DL Streamer is now ready to use!
 
 You can find samples in folder `~/gva/gst-video-analytics/samples`. Before using the samples, run the `download_models.sh` script (located in samples folder) to download the models required for samples.
