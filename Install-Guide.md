@@ -192,7 +192,7 @@ sudo make install
 export GST_PLUGIN_PATH=~/gva/gst-video-analytics/build/intel64/Release/lib:$GST_PLUGIN_PATH
 ```
 
-To enable VA-API preprocessing of inference elements [gstreamer-vaapi-patch](https://gitlab.devtools.intel.com/video-analytics/gst-video-analytics/-/tree/master/patches%2Fgstreamer-vaapi) must be installed <br />
+To enable VA-API preprocessing of inference elements [gstreamer-vaapi-patch](https://github.com/openvinotoolkit/dlstreamer_gst/blob/master/patches/gstreamer-vaapi/README.md) must be installed <br />
 Additionaly, cmake configuration parameter HAVE_VAAPI must be enabled as follows:
 ```sh
 cmake .. -DHAVE_VAAPI=on
