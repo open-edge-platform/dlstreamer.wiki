@@ -195,7 +195,7 @@ export GST_PLUGIN_PATH=~/gva/gst-video-analytics/build/intel64/Release/lib:$GST_
 To enable VA-API preprocessing of inference elements [gstreamer-vaapi-patch](https://github.com/openvinotoolkit/dlstreamer_gst/blob/master/patches/gstreamer-vaapi/README.md) must be installed <br />
 Additionaly, cmake configuration parameter HAVE_VAAPI must be enabled as follows:
 ```sh
-cmake .. -DHAVE_VAAPI=on
+cmake .. -DHAVE_VAAPI=ON
 ```
 
 DL Streamer is now ready to use!
