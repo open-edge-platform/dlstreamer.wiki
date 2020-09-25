@@ -42,11 +42,13 @@ Option | Instructions link | Package link | Supported OS | DL Streamer<br>defaul
       -v /dev/bus/usb:/dev/bus/usb \
       --rm openvino/ubuntu18_data_dev:latest /bin/bash
    ```
-   For deployment, you may download OpenVINO runtime container. Please note that this image does not have DL Streamer samples:
+   For deployment, you may download OpenVINO runtime container with reduced size comparing to development container. Please note that this container does not have DL Streamer samples:
    ```sh
    docker run -it \
       --device /dev/dri:/dev/dri \
-      --device-cgroup-rule='c 189:* rmw' \
+      -v ~/.Xauthority:/root/.Xauthority \
+      -v /tmp/.X11-unix/:/tmp/.X11-unix/ \
+      -e DISPLAY=$DISPLAY \      
       -v /dev/bus/usb:/dev/bus/usb \
       --rm openvino/ubuntu18_runtime:latest /bin/bash
    ```
