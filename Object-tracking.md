@@ -1,9 +1,7 @@
 # Object tracking types
-Object tracking element *gvatrack* typically inserted into video analytics pipeline right after object detection model and can work in these different modes as specified by property *tracking-type*:
+Object tracking element *gvatrack* typically inserted into video analytics pipeline right after object detection model and can work in two different modes as specified by property *tracking-type*:
 1. tracking-type=**zero-term**. The zero-term algorithm tracks object based on object detection (gvadetect) running every frame. Besides bounding box position, this algorithms also takes into account how simular is image data between object in current and previous frames.
 2. tracking-type=**short-term**. In short term tracking, an object is added at the moment it was detected first time by *gvadetect*, then *gvatack* tracks it with consecutive input frames and generates new bounding box position. The object detection should still redetect existent and new objects periodically, it's recommended to set *every-nth-frame* property in *gvadetect* element to value between 10 and 20, i.e pass to *gvatrack* updated bounding box list every 10-20 frames.
-3. tracking-type=**zero-term-imageless**. This type is almost the same as **zero-term**. The difference is that **zero-term-imageless** does not analyze the image, only ROI coordinates are taken into account.
-4. tracking-type=**short-term-imageless**. This type is almost the same as **short-term**. The difference is that **short-term-imageless** does not analyze the image, only ROI coordinates are taken into account. The detection period (*every-nth-frame* property in *gvadetect* element) is recommended to be not more than 100ms for reasonable accuracy
 
 # Object unique ID
 All object tracking types assign unique ID to objects on current frame and store the ID in GstVideoRegionOfInterestMeta under parameter "object_id" and integer attribute "id".
