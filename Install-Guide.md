@@ -216,7 +216,7 @@ Refer to [Docker installation documentation](https://docs.docker.com/install/)
 Clone this repository into folder `~/gva/gst-video-analytics`:
 ```sh
 mkdir -p ~/gva
-git clone https://github.com/opencv/gst-video-analytics ~/gva/gst-video-analytics
+git clone https://github.com/openvinotoolkit/dlstreamer_gst.git ~/gva/gst-video-analytics
 cd ~/gva/gst-video-analytics
 ```
 
