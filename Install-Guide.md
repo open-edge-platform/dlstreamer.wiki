@@ -227,7 +227,7 @@ Register and download [Intel® Distribution of OpenVINO<sup>&#8482;</sup> Toolki
 Run the following command to build Docker image
 ```sh
 cd ~/gva/gst-video-analytics/docker
-./build_docker_image.sh package
+./build_docker_image.sh
 ```
 
 The build process may take significant time and should finally create Docker image `gst-video-analytics:latest`.
