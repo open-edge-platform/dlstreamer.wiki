@@ -2,7 +2,7 @@ Object tracker (generates GstVideoRegionOfInterestMeta)
 
 ```
 Pad Templates:
-  SRC template: 'src'
+  SINK template: 'sink'
     Availability: Always
     Capabilities:
       video/x-raw
@@ -21,7 +21,7 @@ Pad Templates:
                  height: [ 1, 2147483647 ]
               framerate: [ 0/1, 2147483647/1 ]
 
-  SINK template: 'sink'
+  SRC template: 'src'
     Availability: Always
     Capabilities:
       video/x-raw
@@ -64,8 +64,10 @@ Element Properties:
                         Boolean. Default: false
   tracking-type       : Tracking algorithm used to identify the same object in multiple frames. Please see user guide for more details
                         flags: readable, writable
-                        Enum "GstGvaTrackingType" Default: 0, "short-term"
+                        Enum "GstGvaTrackingType" Default: 2, "short-term-imageless"
                            (0): short-term       - Short-term tracker
                            (1): zero-term        - Zero-term tracker
+                           (2): short-term-imageless - Short-term imageless tracker
+                           (3): zero-term-imageless - Zero-term imageless tracker
 
 ```
