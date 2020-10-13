@@ -71,6 +71,11 @@ Element Properties:
   inference-interval  : Interval between inference requests. An interval of 1 (Default) performs inference on every frame. An interval of 2 performs inference on every other frame. An interval of N performs inference on every Nth frame.
                         flags: readable, writable
                         Unsigned Integer. Range: 1 - 4294967295 Default: 1
+  inference-region    : Identifier responsible for the region on which inference will be performed
+                        flags: readable, writable
+                        Enum "InferenceRegionType" Default: 0, "full-frame"
+                           (0): full-frame       - Perform inference for full frame
+                           (1): roi-list         - Perform inference for roi list
   model               : Path to inference model network file
                         flags: readable, writable
                         String. Default: null
