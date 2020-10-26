@@ -40,9 +40,9 @@ The documentation for each element, which can be viewed using the command line t
 
 ## Introduction to DL Streamer 
 
-Deep Learning(DL) Streamer is an easy way to construct media analytics pipelines using Intel&reg; distribution of OpenVINO&trade; Toolkit. It leverages the open source media framework GStreamer to provide optimized media operations and OpenVINO™ [Deep Learning Inference Engine](https://docs.openvinotoolkit.org/latest/openvino_docs_IE_DG_inference_engine_intro.html) to provide optimized inference. 
+Deep Learning(DL) Streamer is an easy way to construct media analytics pipelines using Intel® Distribution of OpenVINO™ toolkit. It leverages the open source media framework GStreamer to provide optimized media operations and OpenVINO™ [Deep Learning Inference Engine](https://docs.openvinotoolkit.org/latest/openvino_docs_IE_DG_inference_engine_intro.html) to provide optimized inference. 
 
-The elements packaged in the DL Streamer binary release, part of Intel&reg; distribution of OpenVINO&trade; toolkit, can be divided into three categories:
+The elements packaged in the DL Streamer binary release, part of Intel® Distribution of OpenVINO™ toolkit, can be divided into three categories:
 * Elements for optimized streaming media operations (usb and ip camera support, file handling, decode, color-space-conversion, scaling, encoding, rendering, etc.). These elements are developed by the larger GStreamer community.
 * Elements that use the OpenVINO™ deep learning inference engine or OpenCV for optimized video analytics (detection, classification, tracking). These elements are provided as part of the DL Streamer's GVA plugin.
 * Elements that convert and publish inference results to the screen as overlaid bounding boxes, to a file as a list of JSON Objects, or to popular message brokers (Kafka or MQTT) as JSON messages. These elements are provided as part of the DL Streamer's GVA plugin.
