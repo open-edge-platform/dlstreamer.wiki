@@ -1,32 +1,46 @@
 # Object tracking types
-Object tracking element *gvatrack* typically inserted into video analytics pipeline right after object detection model and can work in these different modes as specified by property *tracking-type*:
-1. tracking-type=**zero-term**. The zero-term algorithm tracks object based on object detection (gvadetect) running every frame. Besides bounding box position, this algorithms also takes into account how simular is image data between object in current and previous frames.
-2. tracking-type=**short-term**. In short term tracking, an object is added at the moment it was detected first time by *gvadetect*, then *gvatack* tracks it with consecutive input frames and generates new bounding box position. The object detection should still redetect existent and new objects periodically, it's recommended to set *every-nth-frame* property in *gvadetect* element to value between 10 and 20, i.e pass to *gvatrack* updated bounding box list every 10-20 frames.
-3. tracking-type=**zero-term-imageless**. This type is almost the same as **zero-term**. The difference is that **zero-term-imageless** does not analyze the image, only ROI coordinates are taken into account.
-4. tracking-type=**short-term-imageless**. This type is almost the same as **short-term**. The difference is that **short-term-imageless** does not analyze the image, only ROI coordinates are taken into account. The detection period (*every-nth-frame* property in *gvadetect* element) is recommended to be not more than 100ms for reasonable accuracy
+Object tracking element [*gvatrack*](gvatrack) typically inserted into video analytics pipeline right after object detection element [*gvadetect*](gvadetect) and can work in the following modes as specified by property *tracking-type*:
 
-# Object unique ID
-All object tracking types assign unique ID to objects on current frame and store the ID in GstVideoRegionOfInterestMeta under parameter "object_id" and integer attribute "id".
+tracking-type | Max detection interval (*inference-interval* property in *gvadetect*) | Algorithm uses detected coordinates and trajectory extrapolation | Algorithm uses image data | Notes |
+|-|-|-|-|-|
+**short&#x2011;term** | <= 12 | Yes | Yes | Assigns unique id to objects and generates object position on frames object detection was skipped. Multiple object tracking system based on KCF algorithm, most accurate and slowest among all tracking types.
+**short&#x2011;term&#x2011;imageless** | <= 5 | Yes | No | Assigns unique id to objects and generates object position on frames object detection was skipped, by extrapolating object trajectory on previous frames. Fast algorithm without access to image data
+**zero&#x2011;term** | 1 (every frame) | Yes | Yes | Assigns unique id to objects, requires object detection run every frame. Takes into account object trajectory as well as color histogram of object image data.
+**zero&#x2011;term&#x2011;imageless** | 1 (every frame) | Yes | No | Assigns unique id to objects, requires object detection run every frame. Fastest algorithm as based on comparing object coordinates on current frame with objects trajectory on previous frames
 
-The ID could be accessed simular to the following utility function
+# Sample
+Please refer to sample [vehicle_pedestrian_tracking](https://github.com/openvinotoolkit/dlstreamer_gst/tree/master/samples/gst_launch/vehicle_pedestrian_tracking) for pipeline example with `gvadetect`, `gvatrack`, `gvaclassify` elements
+
+# How to read object unique id
+The following code example iterates all objects detected or tracked on current frame and prints object unique id and bounding box coordinates
 ```
-boolean get_object_id(GstVideoRegionOfInterestMeta *meta, int *id) {
-    GstStructure *object_id = gst_video_region_of_interest_meta_get_param(meta, "object_id");
-    return object_id != 0 && gst_structure_get_int(object_id, "id", id);
+#include "video_frame.h"
+
+void PrintObjects(GstBuffer *buffer) {
+    GVA::VideoFrame video_frame(buffer);
+    std::vector<GVA::RegionOfInterest> regions = video_frame.regions();
+    for (GVA::RegionOfInterest &roi : regions) { // iterate objects
+        int object_id = roi.object_id(); // get unique object id
+        auto bbox = roi.rect(); // get bounding box information
+        std::cout << "Object id=" << object_id << ", bounding box: " << bbox.x << "," << bbox.y << "," << bbox.w << "," << bbox.h << "," << std::endl;
+    }
 }
 ```
 
-# Object tracking usage
-The object tracking can serve one or both of the following needs
-1.	Improve performance by running inference (on object detection or classification models) less frequently
-2.	Build object trajectory across multiple frames
-## 1. Performance
-1. Object detection: the object tracker allows to reduce object detection frequency by setting every-nth-frame in gvadetect element. For example, every-nth-frame=10 instructs gvadetect to run object detection every 10th frame, while object tracking will track objects next 9 frames, until object detection executed again.
-2.	Object classification: if some object was classified on one of frames, application may skip classification of this object on next frames. For example face detection pipeline with 3 classification models
-(a) Age and gender,
-(b) Emotion,
-(c) Landmark points,
-application may decide to run age and gender classification once several seconds, emotion classification twice a second, landmark points detection every frame.
-## 2. Object trajectory
-Most object detection models executed independently on each frame.
-The object tracker assigns unique id for each object and helps to track objects between frames as required by use cases such as traffic management, surveillance and others.
+# Performance considerations
+Object tracking can help improve performance of both object detection (gvadetect) and object classification (gvaclassify) elements
+* Object detection: *short-term* and *short-term-imageless* tracking types allow to reduce object detection frequency by setting property 'inference-interval' in gvadetect element.
+* Object classification: if object was classified by 'gvaclassify' on frame N, we can skip classification of the same object for several next frames N+1,N+2,... and reuse last classification result from frame N. Reclassification interval controlled by property 'reclassify-interval' in 'gvaclassify' element.
+ 
+For example the following pipeline 
+```
+  ... ! \
+  decodebin ! \
+  gvadetect model=$DETECTION_MODEL inference-interval=10 ! \
+  gvatrack tracking-type=short-term ! \
+  gvaclassify model=$AGE_GENDER_MODEL reclassify-interval=30 ! \
+  gvaclassify model=$EMOTION_MODEL reclassify-interval=15 ! \
+  gvaclassify model=$LANDMARKS_MODEL ! \
+  ...
+  ```
+detects faces every 10th frame and tracks faces position next 9 frames, age and gender classification updated once a second, emotion classification updated twice a second, landmark points updated every frame.
