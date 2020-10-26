@@ -36,7 +36,7 @@ The *gvapython* element could be used for post-processing of metadata generated 
 
 The *gvapython* element implemented in "C" language as normal GStreamer element and invokes Python functions via "C" interface (Python.h).
 
-Please see samples for *gvapython* element in [this folder](https://github.com/openvinotoolkit/dlstreamer_gst/blob/master/samples/python/gvapython)
+Please see samples for *gvapython* element in [this folder](https://github.com/openvinotoolkit/dlstreamer_gst/blob/master/samples/gst_launch/gvapython/face_detection_and_classification)
 
 # 4. Performance considerations
 Python code performance is typically significantly slower than C/C++ code compiled into native instruction set.
