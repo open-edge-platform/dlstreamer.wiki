@@ -23,7 +23,7 @@ The C/C++ application can either
 1. Set pad probe callback on one of element at the end of pipeline (after all metadata attached to frame). The callback mechanism documented [by GStreamer framework](https://gstreamer.freedesktop.org/documentation/application-development/advanced/pipeline-manipulation.html#data-probes)
 2. Insert **appsink** element at the end of pipeline and utilize **appsink** functions and signals for GstBuffer and metadata consumption
 
-The pad probe callback demostrated in C++ sample [face_attributes](https://github.com/openvinotoolkit/dlstreamer_gst/tree/master/samples/cpp/face_attributes/main.cpp)
+The pad probe callback demostrated in C++ sample [draw_face_attributes](https://github.com/openvinotoolkit/dlstreamer_gst/blob/master/samples/cpp/draw_face_attributes/main.cpp)
 
 # 2. Set C/Python callback in the middle of GStreamer pipeline
 Simular to 1, pad probe callback could be set in the middle of pipeline.
@@ -52,7 +52,7 @@ helper class
 
 # 5. Modify source code of gvadetect/gvaclassify elements
 The C++ array declared in the following source code files with conversion name to conversion function mapping
-* [gvadetect](https://github.com/openvinotoolkit/dlstreamer_gst/tree/master/gst/inference_elements/gvadetect/post_processors.cpp)
-* [gvaclassify](https://github.com/openvinotoolkit/dlstreamer_gst/tree/master/gst/inference_elements/gvaclassify/post_processors.cpp)
+* [gvadetect](https://github.com/openvinotoolkit/dlstreamer_gst/blob/master/gst/inference_elements/gvadetect/converters/converter.cpp)
+* [gvaclassify](https://github.com/openvinotoolkit/dlstreamer_gst/blob/master/gst/inference_elements/gvaclassify/classification_post_processors.cpp)
 
 could be extended with new post-processing method, then specified during pipeline construction via .json configuration file
