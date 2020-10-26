@@ -9,8 +9,8 @@ export CLASSIFICATION_MODEL=/path/to/detection/model.xml
 
 gst-launch-1.0 filesrc location=$FILE ! \
   qtdemux ! vaapih264dec ! vaapipostproc brightness=0.0001 ! video/x-raw(memory:VASurface) ! queue ! \
-  gvadetect   inference-id=id0 nireq=32 model=$DETECTION_MODEL device=MULTI:HDDL,GPU pre-proc=vaapi ! queue ! \
-  gvaclassify inference-id=id1 nireq=32 model=$CLASSIFICATION_MODEL model-proc=$CLASSIFICATION_MODEL_PROC device=MULTI:HDDL,GPU pre-proc=vaapi ! queue ! \
+  gvadetect   model-instance-id=id0 nireq=32 model=$DETECTION_MODEL device=MULTI:HDDL,GPU pre-process-backend=vaapi ! queue ! \
+  gvaclassify model-instance-id=id1 nireq=32 model=$CLASSIFICATION_MODEL model-proc=$CLASSIFICATION_MODEL_PROC device=MULTI:HDDL,GPU pre-process-backend=vaapi ! queue ! \
   gvafpscounter ! fakesink async=false"
 ```
 
@@ -30,11 +30,11 @@ Use OpenVINO Model Optimizer for converting model into FP16 precision supported 
 
 Set **device=HDDL** property in gvainference/gvadetect/gvaclassify elements for offloading inference to twelve VPUs, or set **device=MULTI:HDDL,GPU** for load balancing the inference between VPUs and GPU.
 
-If GVA inference elements built with ENABLE_VAAPI cmake configuration parameter, set **pre-proc=vaapi** to ensure that inference elements gvainference/gvadetect/gvaclassify utilize VAAPI acceleration if resize or/and color conversion pre-processing required before inference.
+If GVA inference elements built with ENABLE_VAAPI cmake configuration parameter, set **pre-process-backend=vaapi** to ensure that inference elements gvainference/gvadetect/gvaclassify utilize VAAPI acceleration if resize or/and color conversion pre-processing required before inference.
 
 Optimal number of inference requests (**nireq** property) is around 32 to ensure enough parallelization between twelve VPUs and GPU. If run multiple processes or containers, divide 32 by number processes/containers.
 
-If process multiple streams/cameras in single process, set property **inference-id=UNIQUE_ID** for redirecting all streams inference to single OpenVINO instance with single queue of inference requests.
+If process multiple streams/cameras in single process, set property **model-instance-id=UNIQUE_ID** for redirecting all streams inference to single OpenVINO instance with single queue of inference requests.
 
 # 4. Sink element
 Pipeline example above ends by **gvafpscounter** for dumping FPS measurements to console every second and **fakesink** to discard all video frames and inference results.
