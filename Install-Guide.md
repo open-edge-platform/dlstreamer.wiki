@@ -201,6 +201,11 @@ export GST_PLUGIN_PATH=~/gva/gst-video-analytics/build/intel64/Release/lib:$GST_
 ```
 
 To enable VA-API preprocessing of inference elements [gstreamer-vaapi-patch](https://github.com/openvinotoolkit/dlstreamer_gst/blob/master/patches/gstreamer-vaapi/README.md) must be installed. <br />
+Also `ocl-icd-opencl-dev` and `opencl-clhpp-headers` packages should be installed before building with the following command:
+```sh
+sudo apt update && sudo apt install ocl-icd-opencl-dev opencl-clhpp-headers
+```
+
 Additionaly, cmake configuration parameter ENABLE_VAAPI must be enabled as follows:
 ```sh
 cmake .. -DENABLE_VAAPI=ON
