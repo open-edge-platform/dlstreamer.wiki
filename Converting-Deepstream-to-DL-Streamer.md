@@ -1,5 +1,5 @@
-# Converting NVIDIA DeepStream Pipelines to Intel DL Streamer 
-This document will describe the steps to convert a pipeline from NVIDIA DeepStream to Intel [DL Streamer](https://github.com/openvinotoolkit/dlstreamer_gst/wiki). We also have a running example through the document that will be updated at each step to help show the modifications being described. **Note:** The intermediate steps of the pipeline are not meant to run. They are simply there as a reference example of the changes being made in each section.
+# Converting NVIDIA DeepStream Pipelines to DL Streamer 
+This document will describe the steps to convert a pipeline from NVIDIA DeepStream to [DL Streamer](https://github.com/openvinotoolkit/dlstreamer_gst/wiki). We also have a running example through the document that will be updated at each step to help show the modifications being described. **Note:** The intermediate steps of the pipeline are not meant to run. They are simply there as a reference example of the changes being made in each section.
 ## Preparing Your Model
 To use DL Streamer and OpenVINO&trade; the model needs to be in Intermediate Representation (IR) format. To convert your model to this format, use the [OpenVINO Model Optimizer](https://docs.openvinotoolkit.org/latest/_docs_MO_DG_Deep_Learning_Model_Optimizer_DevGuide.html) tool.  
 
