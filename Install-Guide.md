@@ -57,7 +57,7 @@ Option | Instructions link | Package link | Supported OS | DL Streamer<br>defaul
 
 5. Before using the samples, run the script `download_models.sh` (located in samples folder) to download the models required for samples.
 
-# Option #3: Compile DL Streamer from sources on host system <a name="install-gstreamer-video-analytics-plugin"></a>
+# Option #3: Compile DL Streamer from sources on host system <a name="install-on-host-machine"></a>
 
 > **NOTE**: These instructions are tested on Ubuntu 18.04
 
