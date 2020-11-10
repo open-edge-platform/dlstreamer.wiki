@@ -123,12 +123,20 @@ cd ~/gva/gst-video-analytics/scripts
 ### Step 6: Install Python dependencies
 If you intend to use Python elements or samples, you need to install the necessary dependencies using the following commands:
 
-* Create a virtual environment and activate it. Skip this step if you want to install all the dependencies globally:
-   ```sh
-   cd ~/gva/gst-video-analytics
-   virtualenv -p /usr/bin/python3 .env3 --system-site-packages
-   source .env3/bin/activate
-   ```
+* If you want to set up a local environment follow this step (skip to install all the dependencies globally):
+   * Install the `virtualenv` tool to create isolated Python environments 
+      ```sh
+      # you can install it within the global python interpreter
+      python3 -m pip install virtualenv
+      # or you can install it as a user package
+      python3 -m pip install --user virtualenv
+      ```
+   * Create a virtual environment and activate it
+      ```sh
+      cd ~/gva/gst-video-analytics
+      virtualenv -p /usr/bin/python3 .env3 --system-site-packages
+      source .env3/bin/activate
+      ```
 
 * Install Python requirements:
    ```sh
@@ -192,7 +200,7 @@ sudo make install
 export GST_PLUGIN_PATH=~/gva/gst-video-analytics/build/intel64/Release/lib:$GST_PLUGIN_PATH
 ```
 
-To enable VA-API preprocessing of inference elements [gstreamer-vaapi-patch](https://github.com/openvinotoolkit/dlstreamer_gst/blob/master/patches/gstreamer-vaapi/README.md) must be installed <br />
+To enable VA-API preprocessing of inference elements [gstreamer-vaapi-patch](https://github.com/openvinotoolkit/dlstreamer_gst/blob/master/patches/gstreamer-vaapi/README.md) must be installed. <br />
 Additionaly, cmake configuration parameter ENABLE_VAAPI must be enabled as follows:
 ```sh
 cmake .. -DENABLE_VAAPI=ON
