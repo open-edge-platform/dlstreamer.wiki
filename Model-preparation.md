@@ -1,13 +1,14 @@
-# 1. Model files in OpenVINO format <a name="openvino-format"></a>
+# 1. Model files format used by OpenVINO™ Toolkit <a name="openvino-format"></a>
 
-Video Analytics GStreamer plugins utilize [Intel OpenVINO™](https://software.intel.com/en-us/openvino-toolkit) as back-end for high efficiency inference on Intel CPU and accelerators (GPU, VPU, FPGA) and require CNN model to be converted from training framework format (ex, Tensorflow or Caffe) into format optimized for inference on target device.
-The OpenVINO model format contains two files
+Video Analytics GStreamer plugins utilize [Intel® Distribution of OpenVINO™ Toolkit](https://software.intel.com/en-us/openvino-toolkit) as back-end for high efficiency inference on Intel CPU and accelerators (GPU, VPU, FPGA) and require CNN model to be converted from training framework format (ex, Tensorflow or Caffe) into format optimized for inference on target device.
+The model format used by OpenVINO™ Toolkit consists of two files
 - .xml: Small file with description of the network topology in XML language
 - .bin: Binary file (potentially big) with model weights
+Also such format can be called as Intermediate Representation (IR) format.
 
 You can either
-1. Choose model(s) from extensive set of pre-trained models available in [**Intel Model Zoo**](https://github.com/openvinotoolkit/open_model_zoo) (already in OpenVINO format), or
-2. Use [**OpenVINO Model Optimizer**](https://software.intel.com/en-us/articles/OpenVINO-ModelOptimizer) tool for converting your model from training framework format (ex, Tensorflow) into OpenVINO format
+1. Choose model(s) from extensive set of pre-trained models available in [**Intel Model Zoo**](https://github.com/openvinotoolkit/open_model_zoo) (already in IR format), or
+2. Use [**Model Optimizer from OpenVINO™ Toolkit**](https://software.intel.com/en-us/articles/OpenVINO-ModelOptimizer) tool for converting your model from training framework format (ex, Tensorflow) into IR format
 
 In case of pre-trained model from Intel Model Zoo, consider handy tool
 [**Model Downloader**](https://docs.openvinotoolkit.org/latest/_tools_downloader_README.html)
@@ -19,7 +20,7 @@ for converting the model into performance efficient and more hardware-friendly r
 This gives significant performance boost (up to 4x) on some hardware platforms including CPU, with only minor accuracy drop.
 
 If you prefer graphical UI over command-line tools, consider web-based tool
-[**OpenVINO DL Workbench**](https://docs.openvinotoolkit.org/latest/_docs_Workbench_DG_Introduction.html) which provides all the functionality mentioned above and more in web-browser graphical interface 
+[**OpenVINO™ Toolkit DL Workbench**](https://docs.openvinotoolkit.org/latest/_docs_Workbench_DG_Introduction.html) which provides all the functionality mentioned above and more in web-browser graphical interface 
 * download pre-trained model
 * convert model from training framework format
 * dequantize into INT8 precision with accuracy checking
