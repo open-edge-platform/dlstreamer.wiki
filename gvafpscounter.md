@@ -1,4 +1,4 @@
-Measure Frames Per Second across multiple streams with output to console
+Measures frames per second across multiple streams in a single process.
 
 ```
 Pad Templates:

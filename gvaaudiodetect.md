@@ -1,5 +1,4 @@
-Audio Event Detection (Generates GstGVAAudioEventMeta).    
-gvaaudiodetect element available only in preview/audio-detect branch in Beta quality. 
+Performs audio event detection using AclNet model.     
 
 ```
 Pad Templates:

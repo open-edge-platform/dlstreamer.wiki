@@ -1,4 +1,4 @@
-Object classification (requires GstVideoRegionOfInterestMeta on input)
+Performs object classification. Accepts the ROI or full frame as an input and outputs classification results with metadata.
 
 ```
 Pad Templates:

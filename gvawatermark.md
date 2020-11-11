@@ -1,4 +1,4 @@
-Draw detection/classification/recognition results on top of video data
+Overlays the metadata on the video frame to visualize the inference results.
 
 ```
 Pad Templates:
