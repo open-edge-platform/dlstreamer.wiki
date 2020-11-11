@@ -1,4 +1,4 @@
-VCAC-A (Visual Cloud Accelerator Card – Analytics) is PCIe form factor accelerator card containing Intel® Core™ i3 CPU with integrated GPU and twelve Intel® Movidius™ Myriad X VPUs for highly-efficient inference.
+VCAC-A (Visual Cloud Accelerator Card – Analytics) is PCIe form factor accelerator card containing Intel® Core™ i3 CPU with integrated GPU and twelve Intel® Movidius™ Myriad™ X VPU devices for highly-efficient inference.
 https://www.intel.com/content/dam/www/public/us/en/documents/datasheets/media-analytics-vcac-a-accelerator-card-by-celestica-datasheet.pdf
 
 Let's review example of GStreamer pipeline optimized for VCAC-A
@@ -26,7 +26,7 @@ If GVA inference elements built with ENABLE_VAAPI cmake configuration parameter,
 If GVA inference elements built without ENABLE_VAAPI cmake configuration parameter, inference elements only support system memory buffers **video/x-raw**, but you can use **vaapipostproc** for downsizing video to smaller resolution of model input layer to minimize GPU to CPU copying overhead, for example '**! vaapipostproc width=300 height=300 ! video/x-raw !**' assuming model input is 300x300. Note that running gvadetect+gvaclassify chain on downsized video may degrade classification accuracy, so vaapipostproc with downsize only recommended for workloads with object detection without obejct classification.
 
 # 3. Inference - offload to VPU or VPU+GPU
-Use Model Optimizer from OpenVINO™ Toolkit for converting model into FP16 precision supported by Inference Engine from OpenVINO™ Tookit on both VPU and GPU devices.
+Use Model Optimizer from OpenVINO™ Toolkit for converting model into FP16 precision supported by Inference Engine from OpenVINO™ Toolkit on both VPU and GPU devices.
 
 Set **device=HDDL** property in gvainference/gvadetect/gvaclassify elements for offloading inference to twelve VPUs, or set **device=MULTI:HDDL,GPU** for load balancing the inference between VPUs and GPU.
 
