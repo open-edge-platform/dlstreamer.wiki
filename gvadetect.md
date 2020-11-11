@@ -1,4 +1,4 @@
-Object detection (generates GstVideoRegionOfInterestMeta)
+Performs object detection using SSD-like (including MobileNet-V1/V2 and ResNet), YoloV2/YoloV3/YoloV2-tiny/YoloV3-tiny and FasterRCNN-like object detection models.
 
 ```
 Pad Templates:

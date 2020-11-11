@@ -1,4 +1,4 @@
-Metadata converter
+Converts the metadata structure to the JSON format.
 
 ```
 Pad Templates:

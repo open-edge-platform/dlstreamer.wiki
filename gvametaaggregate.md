@@ -1,5 +1,4 @@
-Aggregating gst metadata from multiple streams.
-Data that is transferred further along the pipeline is taken from the first sink pad of the gvametaaggreagate element.
+Aggregates inference results from multiple pipeline branches. Data that is transferred further along the pipeline is taken from the first sink pad of the gvametaaggreagate element.
 
 ```
 Pad Templates:

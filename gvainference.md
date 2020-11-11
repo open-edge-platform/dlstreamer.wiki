@@ -1,4 +1,4 @@
-Generic full-frame inference (generates GstGVATensorMeta)
+Runs deep learning inference using any model with an RGB or BGR input.
 
 ```
 Pad Templates:

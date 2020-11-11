@@ -1,4 +1,4 @@
-Calls Python function on each frame and passes gi.repository.Gst.Buffer as parameter
+Provides a callback to execute user-defined Python functions on every frame. Can be used for metadata conversion, inference post-processing, and other tasks.
 
 ```
 Pad Templates:
