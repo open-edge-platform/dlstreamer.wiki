@@ -40,20 +40,20 @@ The documentation for each element, which can be viewed using the command line t
 
 ## Introduction to DL Streamer 
 
-Deep Learning(DL) Streamer is an easy way to construct media analytics pipelines using Intel® Distribution of OpenVINO™ toolkit. It leverages the open source media framework GStreamer to provide optimized media operations and OpenVINO™ [Deep Learning Inference Engine](https://docs.openvinotoolkit.org/latest/openvino_docs_IE_DG_inference_engine_intro.html) to provide optimized inference. 
+Deep Learning(DL) Streamer is an easy way to construct media analytics pipelines using Intel® Distribution of OpenVINO™ toolkit. It leverages the open source media framework GStreamer to provide optimized media operations and [Deep Learning Inference Engine](https://docs.openvinotoolkit.org/latest/openvino_docs_IE_DG_inference_engine_intro.html) from OpenVINO™ Toolkit to provide optimized inference. 
 
 The elements packaged in the DL Streamer binary release, part of Intel® Distribution of OpenVINO™ toolkit, can be divided into three categories:
 * Elements for optimized streaming media operations (usb and ip camera support, file handling, decode, color-space-conversion, scaling, encoding, rendering, etc.). These elements are developed by the larger GStreamer community.
-* Elements that use the OpenVINO™ deep learning inference engine or OpenCV for optimized video analytics (detection, classification, tracking). These elements are provided as part of the DL Streamer's GVA plugin.
+* Elements that use the Deep Learning Inference Engine from OpenVINO™ Toolkit or OpenCV for optimized video analytics (detection, classification, tracking). These elements are provided as part of the DL Streamer's GVA plugin.
 * Elements that convert and publish inference results to the screen as overlaid bounding boxes, to a file as a list of JSON Objects, or to popular message brokers (Kafka or MQTT) as JSON messages. These elements are provided as part of the DL Streamer's GVA plugin.
 
 The elements in the last two categories above are part of DL Streamer's GVA plugin and start with the prefix 'gva'. We will describe the 'gva' elements used in this tutorial with some important properties here. Refer to [DL Streamer elements](Elements) page for more details.
 
-* [gvadetect](https://github.com/openvinotoolkit/dlstreamer_gst/wiki/gvadetect) - Runs detection with the OpenVINO™ inference engine. We will use it to detect vehicles in a frame and output their bounding boxes aka Regions of Interest (ROI).
+* [gvadetect](https://github.com/openvinotoolkit/dlstreamer_gst/wiki/gvadetect) - Runs detection with the Inference Engine from OpenVINO™ Toolkit. We will use it to detect vehicles in a frame and output their bounding boxes aka Regions of Interest (ROI).
 	* model - path to the inference model network file
 	* device - device to run inferencing on
 	* inference-interval - interval between inference requests, the bigger the value, the better the throughput. i.e. setting this property to 1 would mean run detection on every frame while setting it to 5 would run detection on every fifth frame.
-* [gvaclassify](https://github.com/openvinotoolkit/dlstreamer_gst/wiki/gvaclassify) - Runs classification with the OpenVINO™ inference engine. We will use it to label the bounding boxes, that gvadetect outputs, with the type and color of the vehicle.
+* [gvaclassify](https://github.com/openvinotoolkit/dlstreamer_gst/wiki/gvaclassify) - Runs classification with the Inference Engine from OpenVINO™ Toolkit. We will use it to label the bounding boxes, that gvadetect outputs, with the type and color of the vehicle.
 	* model - path to the inference model network file
 	* model-proc - path to the model-proc file. A model-proc file describes the model input and output layer format. The model-proc file in this tutorial describes the output layer name and labels (person, vehicle, and bike) on objects it detects. See [model-proc](https://github.com/openvinotoolkit/dlstreamer_gst/blob/master/samples/model_proc/person-vehicle-bike-detection-crossroad-0078.json) for more information.
 	* device - device to run inferencing on
@@ -68,7 +68,7 @@ In addition to `gvadetect` and `gvaclassify`, you can use `gvainference` for run
 1. Install DL Streamer by following the [install-guide](https://github.com/openvinotoolkit/dlstreamer_gst/wiki/Install-Guide). 
 
 2. Set the environment variables:
-	* Set OpenVINO environment variables
+	* Set OpenVINO&trade; Toolkit environment variables
 		```sh
 		source /opt/intel/openvino_2021/bin/setupvars.sh
 		```
@@ -78,7 +78,7 @@ In addition to `gvadetect` and `gvaclassify`, you can use `gvainference` for run
 		```
 	<b>Note</b>: You must set the environment variables each time you open a new shell unless you added the variables to the `.bashrc` file. See [Set the environment variables](https://docs.openvinotoolkit.org/latest/_docs_install_guides_installing_openvino_linux.html#set-the-environment-variables).
 
-3. Download the models from [OpenVINO Model Zoo](https://github.com/openvinotoolkit/open_model_zoo)
+3. Download the models from [Open Model Zoo](https://github.com/openvinotoolkit/open_model_zoo)
 	```sh
 	${INTEL_OPENVINO_DIR}/data_processing/dl_streamer/samples/download_models.sh
 	```

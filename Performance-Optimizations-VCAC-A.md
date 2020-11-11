@@ -26,7 +26,7 @@ If GVA inference elements built with ENABLE_VAAPI cmake configuration parameter,
 If GVA inference elements built without ENABLE_VAAPI cmake configuration parameter, inference elements only support system memory buffers **video/x-raw**, but you can use **vaapipostproc** for downsizing video to smaller resolution of model input layer to minimize GPU to CPU copying overhead, for example '**! vaapipostproc width=300 height=300 ! video/x-raw !**' assuming model input is 300x300. Note that running gvadetect+gvaclassify chain on downsized video may degrade classification accuracy, so vaapipostproc with downsize only recommended for workloads with object detection without obejct classification.
 
 # 3. Inference - offload to VPU or VPU+GPU
-Use OpenVINO Model Optimizer for converting model into FP16 precision supported by OpenVINO inference on both VPU and GPU devices.
+Use Model Optimizer from OpenVINO™ Toolkit for converting model into FP16 precision supported by Inference Engine from OpenVINO™ Tookit on both VPU and GPU devices.
 
 Set **device=HDDL** property in gvainference/gvadetect/gvaclassify elements for offloading inference to twelve VPUs, or set **device=MULTI:HDDL,GPU** for load balancing the inference between VPUs and GPU.
 
@@ -34,7 +34,7 @@ If GVA inference elements built with ENABLE_VAAPI cmake configuration parameter,
 
 Optimal number of inference requests (**nireq** property) is around 32 to ensure enough parallelization between twelve VPUs and GPU. If run multiple processes or containers, divide 32 by number processes/containers.
 
-If process multiple streams/cameras in single process, set property **model-instance-id=UNIQUE_ID** for redirecting all streams inference to single OpenVINO instance with single queue of inference requests.
+If process multiple streams/cameras in single process, set property **model-instance-id=UNIQUE_ID** for redirecting all streams inference to single Inference Engine instance with single queue of inference requests.
 
 # 4. Sink element
 Pipeline example above ends by **gvafpscounter** for dumping FPS measurements to console every second and **fakesink** to discard all video frames and inference results.
