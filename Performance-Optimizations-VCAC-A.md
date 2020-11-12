@@ -1,4 +1,4 @@
-VCAC-A (Visual Cloud Accelerator Card – Analytics) is PCIe form factor accelerator card containing Intel® Core™ i3 CPU with integrated GPU and twelve Intel® Movidius™ Myriad™ X VPU devices for highly-efficient inference.
+VCAC-A (Visual Cloud Accelerator Card – Analytics) is PCIe form factor accelerator card containing Intel® Core™ i3 CPU with integrated GPU and twelve Intel® Movidius™ Myriad™ X Vision Processing Unit devices for highly-efficient inference.
 https://www.intel.com/content/dam/www/public/us/en/documents/datasheets/media-analytics-vcac-a-accelerator-card-by-celestica-datasheet.pdf
 
 Let's review example of GStreamer pipeline optimized for VCAC-A
