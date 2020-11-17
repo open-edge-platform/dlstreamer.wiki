@@ -1,4 +1,4 @@
-Inference plugins utilize [standard GStreamer metadata **GstVideoRegionOfInterestMeta**](https://github.com/GStreamer/gst-plugins-base/blob/master/gst-libs/gst/video/gstvideometa.h#L275) for object detection, classification and recognition use cases (elements **gvadetect, gvaclassify, gvaidentify**), and define two custom metadata types
+Inference plugins utilize [standard GStreamer metadata **GstVideoRegionOfInterestMeta**](https://github.com/GStreamer/gst-plugins-base/blob/master/gst-libs/gst/video/gstvideometa.h#L275) for object detection and classification use cases (elements **gvadetect, gvaclassify**), and define two custom metadata types
 
 - [**GstGVATensorMeta**](https://github.com/openvinotoolkit/dlstreamer_gst/tree/master/gst-libs/gst/videoanalytics/gva_tensor_meta.h) for output of **gvainference** element performing generic inference on any model with image-compatible input layer and any format of output layer(s)
 - **GstGVAJSONMeta** for output of **gvametaconvert** element performing **GstVideoRegionOfInterestMeta** conversion into JSON format
@@ -73,14 +73,14 @@ void PrintMeta(GstBuffer *buffer) {
 
 The following table summarizes the input and output of various elements
 
-| GStreamer element | Description                          | INPUT                                    | OUTPUT                                        |
-| ----------------- | ------------------------------------ | ---------------------------------------- | --------------------------------------------- |
-| gvainference      | Generic inference                    | GstBuffer                                | INPUT + GvaTensorMeta                         |
-| gvadetect         | Object detection                     | GstBuffer                                | INPUT + GstVideoRegionOfInterestMeta          |
-| gvaclassify       | Object classification                | GstBuffer + GstVideoRegionOfInterestMeta | INPUT + extended GstVideoRegionOfInterestMeta |
-| gvaidentify       | Object identification                | GstBuffer + GstVideoRegionOfInterestMeta | INPUT + extended GstVideoRegionOfInterestMeta |
-| gvatrack          | Object tracking                      | GstBuffer [ + GstVideoRegionOfInterestMeta] | INPUT + GstVideoRegionOfInterestMeta       |
-| gvametaconvert    | Metadata conversion                  | GstBuffer + GstVideoRegionOfInterestMeta | INPUT + GstGVAJSONMeta                        |
-| gvametapublish    | Metadata publishing to Kafka or MQTT | GstBuffer + GstGVAJSONMeta               | INPUT                                         |
-| gvametaaggregate  | Metadata aggregating                 | [GstBuffer + GstVideoRegionOfInterestMeta] | INPUT + extended GstVideoRegionOfInterestMeta |
-| gvawatermark      | Overlay                              | GstBuffer + GstVideoRegionOfInterestMeta | GstBuffer with modified image                 |
+| GStreamer element | Description                          | INPUT                                                    | OUTPUT                                                                    |
+| ----------------- | ------------------------------------ | -------------------------------------------------------- | ------------------------------------------------------------------------- |
+| gvainference      | Generic inference                    | GstBuffer <br> GstBuffer + GstVideoRegionOfInterestMeta  | INPUT + GvaTensorMeta <br> INPUT + extended GstVideoRegionOfInterestMeta  |
+| gvadetect         | Object detection                     | GstBuffer <br> GstBuffer + GstVideoRegionOfInterestMeta  | INPUT + GstVideoRegionOfInterestMeta                                      |
+| gvaclassify       | Object classification                | GstBuffer + GstVideoRegionOfInterestMeta <br> GstBuffer  | INPUT + extended GstVideoRegionOfInterestMeta <br> INPUT + GvaTensorMeta  |
+| gvatrack          | Object tracking                      | GstBuffer [ + GstVideoRegionOfInterestMeta]              | INPUT + GstVideoRegionOfInterestMeta                                      |
+| gvaaudiodetect    | Audio event detection                | GstBuffer                                                | INPUT + GstGVAAudioEventMeta                                              |
+| gvametaconvert    | Metadata conversion                  | GstBuffer + GstVideoRegionOfInterestMeta, GvaTensorMeta  | INPUT + GstGVAJSONMeta                                                    |
+| gvametapublish    | Metadata publishing to Kafka or MQTT | GstBuffer + GstGVAJSONMeta                               | INPUT                                                                     |
+| gvametaaggregate  | Metadata aggregating                 | [GstBuffer + GstVideoRegionOfInterestMeta]               | INPUT + extended GstVideoRegionOfInterestMeta                             |
+| gvawatermark      | Overlay                              | GstBuffer + GstVideoRegionOfInterestMeta, GvaTensorMeta  | GstBuffer with modified image                                             |
