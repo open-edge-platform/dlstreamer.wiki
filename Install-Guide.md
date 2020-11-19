@@ -141,6 +141,7 @@ If you intend to use Python elements or samples, you need to install the necessa
 * Install Python requirements:
    ```sh
    cd ~/gva/gst-video-analytics
+   python3 -m pip install --upgrade pip
    python3 -m pip install -r requirements.txt
    ```
 
