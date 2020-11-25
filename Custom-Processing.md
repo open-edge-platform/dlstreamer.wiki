@@ -35,8 +35,6 @@ This enables pipelines **gvainference->gvaclassify** where gvainference runs obj
 C/Python callback inserted by the app between gvainference and gvaclassify can parse tensor data in GvaTensorMeta into list of objects (bounding box with attributes),
 and attach new GstVideoRegionOfInterestMeta to video frame for further object classification by downstream element gvaclassify.
 
-This is demonstrated in C++ sample [object_detection_demo_yolov3_async](https://github.com/openvinotoolkit/dlstreamer_gst/tree/master/samples/cpp/object_detection_demo_yolov3_async) 
-
 # 3. Insert gvapython element and provide Python callback function
 The advantage of this option is applicability for any application type including gst-launch utility.
 
