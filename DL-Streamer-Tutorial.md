@@ -74,7 +74,7 @@ In addition to `gvadetect` and `gvaclassify`, you can use `gvainference` for run
 		```
 	* If you installed DL Streamer using Intel&reg; Distribution of OpenVINO&trade;  Toolkit, DL Streamer envirorment variables are included in the above script. Otherwise, run the following command to set DL Streamer environment variables.
 		```sh
-		source ~/gva/gst-video-analytics/scripts/setup_env.sh
+		source ~/intel/dlstreamer_gst/scripts/setup_env.sh
 		```
 	<b>Note</b>: You must set the environment variables each time you open a new shell unless you added the variables to the `.bashrc` file. See [Set the environment variables](https://docs.openvinotoolkit.org/latest/_docs_install_guides_installing_openvino_linux.html#set-the-environment-variables).
 
@@ -84,7 +84,7 @@ In addition to `gvadetect` and `gvaclassify`, you can use `gvainference` for run
 	```
 	OR 
 	```sh
-	~/gva/gst-video-analytics/samples/download_models.sh
+	~/intel/dlstreamer_gst/samples/download_models.sh
 	```
 4. Export the `model` and `model_proc` files for detection and classification:
 	```sh
@@ -96,9 +96,9 @@ In addition to `gvadetect` and `gvaclassify`, you can use `gvainference` for run
 	OR
 	```sh
 	export DETECTION_MODEL=${MODELS_PATH}/intel/person-vehicle-bike-detection-crossroad-0078/FP32/person-vehicle-bike-detection-crossroad-0078.xml
-	export DETECTION_MODEL_PROC=~/gva/gst-video-analytics/samples/gst_launch/vehicle_pedestrian_tracking/model_proc/person-vehicle-bike-detection-crossroad-0078.json
+	export DETECTION_MODEL_PROC=~/intel/dlstreamer_gst/samples/gst_launch/vehicle_pedestrian_tracking/model_proc/person-vehicle-bike-detection-crossroad-0078.json
 	export VEHICLE_CLASSIFICATION_MODEL=${MODELS_PATH}/intel/vehicle-attributes-recognition-barrier-0039/FP32/vehicle-attributes-recognition-barrier-0039.xml
-	export VEHICLE_CLASSIFICATION_MODEL_PROC=~/gva/gst-video-analytics/samples/gst_launch/vehicle_pedestrian_tracking/model_proc/vehicle-attributes-recognition-barrier-0039.json
+	export VEHICLE_CLASSIFICATION_MODEL_PROC=~/intel/dlstreamer_gst/samples/gst_launch/vehicle_pedestrian_tracking/model_proc/vehicle-attributes-recognition-barrier-0039.json
 	```
 
 	If you want to use your own models, you need to first convert them in the IR (Intermediate Representation) format. For detailed instructions to convert models, [look here](https://docs.openvinotoolkit.org/latest/_docs_MO_DG_prepare_model_convert_model_tf_specific_Convert_YOLO_From_Tensorflow.html)
