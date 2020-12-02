@@ -80,6 +80,7 @@ sudo apt update && sudo apt install -y --no-install-recommends \
        gcc \
        g++ \
        libpython3-dev \
+       python-gi-dev \
        make \
        mesa-utils \
        ocl-icd-libopencl1 \
@@ -175,6 +176,10 @@ Run following script to install the message brokers:
 cd ~/intel/dlstreamer_gst/scripts/
 ./install_metapublish_dependencies.sh
 ```
+
+In order to enable one of these message brokers in DL Streamer, corresponding key should be passed to cmake in configuration step.
+To enable MQTT please pass `-DENABLE_PAHO_INSTALLATION=ON` option to cmake.
+To enable Kafka please pass `-DENABLE_RDKAFKA_INSTALLATION=ON` option to cmake.
 
 ### Step 9: Build DL Streamer
 With all dependencies installed, proceed to build DL Streamer:
