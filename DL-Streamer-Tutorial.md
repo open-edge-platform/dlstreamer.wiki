@@ -271,7 +271,7 @@ filesrc location=${VIDEO_EXAMPLE} ! decodebin ! video/x-raw ! \
 videoconvert ! \
 gvadetect model=${DETECTION_MODEL} model_proc=${DETECTION_MODEL_PROC} device=CPU ! queue ! \
 gvaclassify model=${VEHICLE_CLASSIFICATION_MODEL} model-proc=${VEHICLE_CLASSIFICATION_MODEL_PROC} device=CPU object-class=vehicle ! queue ! \
-gvametaconvert converter=json method=all ! \
+gvametaconvert format=json method=all ! \
 gvametapublish method=file filepath=${OUTFILE} outputformat=stream  ! \
 fakesink
 ```
@@ -279,7 +279,7 @@ fakesink
 **Expected output**: After the pipeline completes, a JSON file of the inference results is available. Review the JSON file.
 
 In the above pipeline:
-- `gvametaconvert` uses the optional parameter `converter=json` to convert inferenced data to `GstGVAJSONMeta`. 
+- `gvametaconvert` uses the optional parameter `format=json` to convert inferenced data to `GstGVAJSONMeta`. 
 - `GstGVAJSONMeta` is a custom data structure that represents JSON metadata. 
 - `gvametapublish` uses the optional parameter `method=file` to publish inference results to a file.
 - `filepath=${OUTFILE}` is a JSON file to which the inference results are published.
