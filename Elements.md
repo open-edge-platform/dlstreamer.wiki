@@ -3,7 +3,7 @@ Links under GStreamer element name (first column of the table) contain descripti
 | Element | Description |
 | --------| ----------- |
 | [gvadetect](gvadetect) | Performs object detection using SSD-like (including MobileNet-V1/V2 and ResNet), YoloV2/YoloV3/YoloV2-tiny/YoloV3-tiny and FasterRCNN-like object detection models. |
-| [gvaclassify](gvaclassify) | Performs object classification. Accepts the ROI as an input and outputs classification results with the ROI metadata. |
+| [gvaclassify](gvaclassify) | Performs object classification. Accepts the ROI or full frame as an input and outputs classification results with metadata. |
 | [gvainference](gvainference) | Runs deep learning inference using any model with an RGB or BGR input. |
 | [gvaaudiodetect](gvaaudiodetect) | Performs audio event detection using AclNet model. |
 | [gvatrack](gvatrack) | Performs object tracking using zero-term or short-term tracking algorithms. Zero-term tracking assigns unique object IDs and requires object detection to run on every frame. Short-term tracking allows to track objects between frames, thereby reducing the need to run object detection on each frame. |
