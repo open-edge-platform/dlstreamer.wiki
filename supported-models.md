@@ -34,8 +34,13 @@ Here is a set of some pre-trained models that we use for testing. You can take a
 
 | Model Name                                                                                                                                                                          | Model Proc |
 |------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |--------------------- |
-| ssd300 | [pascal.json](../blob/master/samples/model_proc/pascal.json)                |
-| yolov3 | [coco.json](../blob/master/samples/model_proc/coco.json)
+| [SSD300](https://docs.openvinotoolkit.org/latest/omz_models_public_ssd300_ssd300.html) | -                |
+| [SSD512](https://docs.openvinotoolkit.org/latest/omz_models_public_ssd512_ssd512.html) | [ssd512.json](../blob/master/samples/model_proc/ssd512.json)                |
+| MobileNet SSD | [mobilenet-ssd.json](../blob/master/samples/model_proc/mobilenet-ssd.json) |
+| YOLOv3 | [coco.json](../blob/master/samples/model_proc/coco.json) |
+| MobileNet | - |
+
+
 
 ## Object Recognition Models (Open Model Zoo)
 
@@ -51,8 +56,12 @@ Here is a set of some pre-trained models that we use for testing. You can take a
 | [facial-landmarks-35-adas-0002](https://docs.openvinotoolkit.org/latest/omz_models_intel_facial_landmarks_35_adas_0002_description_facial_landmarks_35_adas_0002.html)                                     | -                |
 | [person-attributes-recognition-crossroad-0230](https://docs.openvinotoolkit.org/latest/omz_models_intel_person_attributes_recognition_crossroad_0230_description_person_attributes_recognition_crossroad_0230.html)  | [person-attributes-recognition-crossroad-0230.json](../blob/master/samples/model_proc/person-attributes-recognition-crossroad-0230.json)                |
 
-## Reidentification Models (Open Model Zoo)
+## Object Detection and Recognition Models (ONNX Model Zoo)
 
-| Model Name                                                                                                                                              | Model Proc  |
-|---------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------- |
-| [face-reidentification-retail-0095](https://docs.openvinotoolkit.org/R5/_docs_Retail_object_reidentification_face_mobilenet_based_onnx_0095_desc_face_reidentification_retail_0095.html)          | [face-reidentification-retail-0095.json](../blob/master/samples/model_proc/face-reidentification-retail-0095.json)                |
+| Model Name                                                                                                                                                                          | Model Proc |
+|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |--------------------- |
+| [YOLOv2](https://github.com/onnx/models/tree/master/vision/object_detection_segmentation/yolov2-coco) | [yolov2-coco-9.json](../blob/master/samples/model_proc/onnx/yolov2-coco-9.json) |
+| [YOLOv2 Tiny](https://github.com/onnx/models/tree/master/vision/object_detection_segmentation/tiny-yolov2) | [tinyyolov2-8.json](../blob/master/samples/model_proc/onnx/tinyyolov2-8.json) |
+| [MobileNet](https://github.com/onnx/models/tree/master/vision/classification/mobilenet) | [mobilenetv2-7.json](../blob/master/samples/model_proc/onnx/mobilenetv2-7.json) |
+| [FER+ Emotion Recognition](https://github.com/onnx/models/tree/master/vision/body_analysis/emotion_ferplus) | [emotion-ferplus-8.json](../blob/master/samples/model_proc/onnx/emotion-ferplus-8.json) |
+
