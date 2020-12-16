@@ -26,6 +26,7 @@
   * [gvafpscounter](gvafpscounter)
   * [gvaaudiodetect](gvaaudiodetect)
 * [API reference](https://opencv.github.io/gst-video-analytics/)
+* [Supported NN models](supported-models)
 
 **Performance Optimizations**
 * [VCAC-A](Performance-Optimizations-VCAC-A)
