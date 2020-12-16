@@ -34,11 +34,14 @@ Here is a set of some pre-trained models that we use for testing. You can take a
 
 | Model Name                                                                                                                                                                          | Model Proc |
 |------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |--------------------- |
+| Faster-RCNN | [faster-rcnn-coco.json](../blob/master/samples/model_proc/faster-rcnn-coco.json) |
 | [SSD300](https://docs.openvinotoolkit.org/latest/omz_models_public_ssd300_ssd300.html) | -                |
 | [SSD512](https://docs.openvinotoolkit.org/latest/omz_models_public_ssd512_ssd512.html) | [ssd512.json](../blob/master/samples/model_proc/ssd512.json)                |
 | MobileNet SSD | [mobilenet-ssd.json](../blob/master/samples/model_proc/mobilenet-ssd.json) |
-| YOLOv3 | [coco.json](../blob/master/samples/model_proc/coco.json) |
-| MobileNet | - |
+| YOLOv2 | [yolo-v2-tf.json](../blob/master/samples/model_proc/yolo-v2-tf.json) |
+| YOLOv2Tiny | [yolo-v2-tiny-tf.json](../blob/master/samples/model_proc/yolo-v2-tiny-tf.json) |
+| YOLOv3 | [yolo-v3-tf.json](../blob/master/samples/model_proc/yolo-v3-tf.json) |
+| YOLOv3Tiny | [yolo-v3-tiny.json](../blob/master/samples/model_proc/yolo-v3-tiny.json) |
 
 
 
