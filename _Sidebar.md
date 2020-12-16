@@ -25,7 +25,7 @@
   * [gvametaaggregate](gvametaaggregate)
   * [gvafpscounter](gvafpscounter)
   * [gvaaudiodetect](gvaaudiodetect)
-* [API reference](https://opencv.github.io/gst-video-analytics/)
+* [API reference](https://openvinotoolkit.github.io/dlstreamer_gst/)
 * [Supported NN models](supported-models)
 
 **Performance Optimizations**
