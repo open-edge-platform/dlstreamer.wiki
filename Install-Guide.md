@@ -15,7 +15,7 @@ Option | Instructions link | Package link | Supported OS | Environment setup | N
 
 ### Steps:
 1. Download [OpenVINO™ Toolkit package](https://software.intel.com/en-us/openvino-toolkit/choose-download/free-download-linux).
-2. Install by following the instructions in [OpenVINO™ Toolkit Installation Guide](https://docs.openvinotoolkit.org/latest/_docs_install_guides_installing_openvino_linux.html).
+2. Install by following the instructions in [OpenVINO™ Toolkit Installation Guide](https://docs.openvinotoolkit.org/latest/openvino_docs_install_guides_installing_openvino_linux.html).
 3. Run the following command after installation to setup OpenVINO™ Toolkit and DL Streamer development environments:
    ```sh
    source /opt/intel/openvino_2021/bin/setupvars.sh
