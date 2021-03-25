@@ -6,7 +6,7 @@ Pad Templates:
     Availability: Always
     Capabilities:
       ANY
-    Type: GstAggregatorPad
+    Type: GstGvaMetaAggregatePad
     Pad Properties:
       emit-signals        : Send signals to signal data consumption
                             flags: readable, writable
@@ -51,4 +51,5 @@ Element Properties:
                            (0): zero             - Start at 0 running time (default)
                            (1): first            - Start at first observed input running time
                            (2): set              - Set start time with start-time property
+
 ```

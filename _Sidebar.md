@@ -1,11 +1,11 @@
-[Wiki Home](wiki) 
- 
+[Wiki Home](wiki)
+
 
 **DL Streamer Documentation**
 *  [Install Guide](Install-Guide)
 *  [Tutorial](DL-Streamer-Tutorial)
 *  [Samples README](https://github.com/openvinotoolkit/dlstreamer_gst/blob/master/samples/README.md)
-
+*  [[Preview] Windows Install Guide]([Preview]-Windows-Install-Guide)
 
 **Additional documentation**
 * [Meta Data](Metadata)
@@ -17,6 +17,7 @@
   * [gvainference](gvainference)
   * [gvadetect](gvadetect)
   * [gvaclassify](gvaclassify)
+  * [gvasegment](gvasegment) (preview)
   * [gvatrack](gvatrack)
   * [gvawatermark](gvawatermark)
   * [gvapython](gvapython)

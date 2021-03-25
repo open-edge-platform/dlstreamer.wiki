@@ -1,4 +1,4 @@
-Performs object detection using SSD-like (including MobileNet-V1/V2 and ResNet), YoloV2/YoloV3/YoloV2-tiny/YoloV3-tiny and FasterRCNN-like object detection models.
+Performs object detection using SSD-like (including MobileNet-V1/V2 and ResNet), YoloV2/YoloV3/YoloV4/YoloV2-tiny/YoloV3-tiny and FasterRCNN-like object detection models.
 
 ```
 Pad Templates:
@@ -94,6 +94,9 @@ Element Properties:
   no-block            : (Experimental) Option to help maintain frames per second of incoming stream. Skips inference on an incoming frame if all inference requests are currently processing outstanding frames
                         flags: readable, writable
                         Boolean. Default: false
+  object-class        : Filter for Region of Interest class label on this element input
+                        flags: readable, writable
+                        String. Default: null
   parent              : The parent of the object
                         flags: readable, writable
                         Object of type "GstObject"

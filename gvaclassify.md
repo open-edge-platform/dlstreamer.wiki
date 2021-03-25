@@ -94,9 +94,9 @@ Element Properties:
   no-block            : (Experimental) Option to help maintain frames per second of incoming stream. Skips inference on an incoming frame if all inference requests are currently processing outstanding frames
                         flags: readable, writable
                         Boolean. Default: false
-  object-class        : Specifies the Region of Interest type for which this classifier will run
+  object-class        : Filter for Region of Interest class label on this element input
                         flags: readable, writable
-                        String. Default: ""
+                        String. Default: null
   parent              : The parent of the object
                         flags: readable, writable
                         Object of type "GstObject"
@@ -104,7 +104,7 @@ Element Properties:
                         flags: readable, writable
                         String. Default: ""
   qos                 : Handle Quality-of-Service events
-                        flags: readable, w  ritable
+                        flags: readable, writable
                         Boolean. Default: false
   reclassify-interval : Determines how often to reclassify tracked objects. Only valid when used in conjunction with gvatrack.
                         The following values are acceptable:

@@ -42,6 +42,7 @@ Here is a set of some pre-trained models that we use for testing. You can take a
 | YOLOv2Tiny | [yolo-v2-tiny-tf.json](../blob/master/samples/model_proc/yolo-v2-tiny-tf.json) |
 | YOLOv3 | [yolo-v3-tf.json](../blob/master/samples/model_proc/yolo-v3-tf.json) |
 | YOLOv3Tiny | [yolo-v3-tiny.json](../blob/master/samples/model_proc/yolo-v3-tiny.json) |
+| YOLOv4 | [yolo-v4-tf.json](../blob/master/samples/model_proc/yolo-v4-tf.json) |
 
 
 
@@ -68,3 +69,28 @@ Here is a set of some pre-trained models that we use for testing. You can take a
 | [MobileNet](https://github.com/onnx/models/tree/master/vision/classification/mobilenet) | [mobilenetv2-7.json](../blob/master/samples/model_proc/onnx/mobilenetv2-7.json) |
 | [FER+ Emotion Recognition](https://github.com/onnx/models/tree/master/vision/body_analysis/emotion_ferplus) | [emotion-ferplus-8.json](../blob/master/samples/model_proc/onnx/emotion-ferplus-8.json) |
 
+
+# Overview of supported models for preview features
+
+Support for the models below is only available on the [preview/segmentation](https://github.com/openvinotoolkit/dlstreamer_gst/tree/preview/segmentation) branch.
+
+## Semantic Segmentation Models (Open Model Zoo)
+
+| Model Name                                                                                                                                                                          | Model Proc |
+|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |--------------------- |
+| [road-segmentation-adas-0001](https://docs.openvinotoolkit.org/latest/omz_models_intel_road_segmentation_adas_0001_description_road_segmentation_adas_0001.html) | [road-segmentation-adas-0001.json](../blob/preview/segmentation/samples/model_proc/road-segmentation-adas-0001.json) |
+| [semantic-segmentation-adas-0001](https://docs.openvinotoolkit.org/latest/omz_models_intel_semantic_segmentation_adas_0001_description_semantic_segmentation_adas_0001.html) | [semantic-segmentation-adas-0001.json](../blob/preview/segmentation/samples/model_proc/semantic-segmentation-adas-0001.json) |
+| [icnet-camvid-ava-0001](https://docs.openvinotoolkit.org/latest/omz_models_intel_icnet_camvid_ava_0001_description_icnet_camvid_ava_0001.html) | [icnet-camvid-ava-0001.json](../blob/preview/segmentation/samples/model_proc/icnet-camvid-ava-0001.json) |
+
+## Instance Segmentation Models (Open Model Zoo)
+
+| Model Name                                                                                                                                                                          | Model Proc |
+|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |--------------------- |
+| [instance-segmentation-security-0083](https://docs.openvinotoolkit.org/latest/omz_models_intel_instance_segmentation_security_0083_description_instance_segmentation_security_0083.html) | [instance-segmentation-security-0083.json](../blob/preview/segmentation/samples/model_proc/instance-segmentation-security-0083.json) |
+| [instance-segmentation-security-1025](https://docs.openvinotoolkit.org/latest/omz_models_intel_instance_segmentation_security_0083_description_instance_segmentation_security_0083.html) | [instance-segmentation-security-1025.json](../blob/preview/segmentation/samples/model_proc/instance-segmentation-security-1025.json) |
+
+## Text Detection Models (Open Model Zoo)
+
+| Model Name                                                                                                                                                                          | Model Proc |
+|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |--------------------- |
+| [text-detection-0003](https://docs.openvinotoolkit.org/latest/omz_models_intel_text_detection_0003_description_text_detection_0003.html) | [text-detection-0003.json](../blob/preview/segmentation/samples/model_proc/text-detection-0003.json) |

@@ -1,8 +1,8 @@
  Performs object tracking using zero-term or short-term tracking algorithms. Zero-term tracking assigns unique object IDs and requires object detection to run on every frame. Short-term tracking allows to track objects between frames, thereby reducing the need to run object detection on each frame.
- 
+
 ```
 Pad Templates:
-  SINK template: 'sink'
+  SRC template: 'src'
     Availability: Always
     Capabilities:
       video/x-raw
@@ -21,7 +21,7 @@ Pad Templates:
                  height: [ 1, 2147483647 ]
               framerate: [ 0/1, 2147483647/1 ]
 
-  SRC template: 'src'
+  SINK template: 'sink'
     Availability: Always
     Capabilities:
       video/x-raw
@@ -50,6 +50,9 @@ Pads:
     Pad Template: 'src'
 
 Element Properties:
+  config              : Comma separated list of KEY=VALUE parameters specific to platform/tracker. Please see user guide for more details
+                        flags: readable, writable
+                        String. Default: null
   device              : Target device for tracking. Supported devices are CPU (default) and VPU.<id>, where id is VPU slice id.
                         flags: readable, writable
                         String. Default: "CPU"
@@ -64,7 +67,7 @@ Element Properties:
                         Boolean. Default: false
   tracking-type       : Tracking algorithm used to identify the same object in multiple frames. Please see user guide for more details
                         flags: readable, writable
-                        Enum "GstGvaTrackingType" Default: 2, "short-term-imageless"
+                        Enum "GstGvaTrackingType" Default: 0, "short-term"
                            (0): short-term       - Short-term tracker
                            (1): zero-term        - Zero-term tracker
                            (2): short-term-imageless - Short-term imageless tracker

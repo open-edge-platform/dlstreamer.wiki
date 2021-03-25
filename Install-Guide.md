@@ -48,7 +48,7 @@ Option | Instructions link | Package link | Supported OS | Environment setup | N
       --device /dev/dri:/dev/dri \
       -v ~/.Xauthority:/root/.Xauthority \
       -v /tmp/.X11-unix/:/tmp/.X11-unix/ \
-      -e DISPLAY=$DISPLAY \      
+      -e DISPLAY=$DISPLAY \
       -v /dev/bus/usb:/dev/bus/usb \
       --rm openvino/ubuntu18_runtime:latest /bin/bash
    ```
@@ -113,7 +113,7 @@ sudo -E ./install_NEO_OCL_driver.sh
 ### Step 5: Install DL Streamer dependencies
 Install DL Streamer dependencies - Media Driver, GStreamer from PPA:
 ```sh
-cd ~/intel/dlstreamer_gst/scripts  
+cd ~/intel/dlstreamer_gst/scripts
 ./install_dependencies.sh
 ```
 
@@ -121,7 +121,7 @@ cd ~/intel/dlstreamer_gst/scripts
 If you intend to use Python elements or samples, you need to install the necessary dependencies using the following commands:
 
 * If you want to set up a local environment follow this step (skip to install all the dependencies globally):
-   * Install the `virtualenv` tool to create isolated Python environments 
+   * Install the `virtualenv` tool to create isolated Python environments
       ```sh
       # you can install it within the global python interpreter
       python3 -m pip install virtualenv
@@ -144,21 +144,19 @@ If you intend to use Python elements or samples, you need to install the necessa
 
 ### Step 7: Check components installation
 Before proceeding further, <b>please reboot your machine.</b>
-After the reboot please check components installation as shown below. 
+After the reboot please check components installation as shown below.
 
-* Check OpenCL<sup>&#8482;</sup>:  
+* Check OpenCL<sup>&#8482;</sup>:
    ```sh
    clinfo
    ```
-   The output should include "Number of platforms: x", where "x" is a non-zero integer. 
-* Check VA-API:  
+   The output should include "Number of platforms: x", where "x" is a non-zero integer.
+* Check VA-API:
    Run vainfo and check that iHD driver is found and initialized successfully:
    ```sh
-   cd ~/intel/dlstreamer_gst/scripts
-   source ./setup_env.sh
    vainfo
    ```
-   
+
    The output shouldn't contain any error messages, iHD driver must be found. If no errors occur, please proceed further to the next step.
 
    If you receive error message like the one below, please reboot your machine and try again.<br>
@@ -168,13 +166,13 @@ After the reboot please check components installation as shown below.
    If you receive any other errors, please retry installation process.<br>If it's not even after re-installation, please submit an issue for support on GitHub [here](https://github.com/openvinotoolkit/dlstreamer_gst/issues).
 
 ### Step 8: Install message brokers [OPTIONAL]
-Installation of message brokers will enable capability of `gvametapublish` element to publish inference results to Kafka or MQTT. Note that `gvametapublish` element will be able to publish inference results to file even if you skip this step. 
+Installation of message brokers will enable capability of `gvametapublish` element to publish inference results to Kafka or MQTT. Note that `gvametapublish` element will be able to publish inference results to file even if you skip this step.
 
 Run following script to install the message brokers:
 
 ```sh
 cd ~/intel/dlstreamer_gst/scripts/
-./install_metapublish_dependencies.sh
+sudo ./install_metapublish_dependencies.sh
 ```
 
 In order to enable one of these message brokers in DL Streamer, corresponding key should be passed to cmake in configuration step.
@@ -207,8 +205,8 @@ sudo ln -s ~/intel/dlstreamer_gst/samples /opt/intel/openvino_2021/data_processi
 sudo ln -s ~/intel/dlstreamer_gst/python/gstgva /opt/intel/openvino_2021/data_processing/dl_streamer/python/gstgva
 sudo ln -s ~/intel/dlstreamer_gst/gst-libs/gst/videoanalytics /opt/intel/openvino_2021/data_processing/dl_streamer/include/gst/videoanalytics
 
-# add plugins from your build to GStreamer search path
-export GST_PLUGIN_PATH=~/intel/dlstreamer_gst/build/intel64/Release/lib:$GST_PLUGIN_PATH
+# Setup DL Streamer environment
+source ~/intel/dlstreamer_gst/scripts/setup_env.sh
 ```
 
 To enable VA-API preprocessing of inference elements [gstreamer-vaapi-patch](https://github.com/openvinotoolkit/dlstreamer_gst/blob/master/patches/gstreamer-vaapi/README.md) must be installed. <br />
@@ -249,8 +247,8 @@ Run the following command to build Docker image (you will need to get a download
 ```sh
 cd ~/intel/dlstreamer_gst/docker
 # provide a link to the OpenVINO™ Toolkit package as a first argument
-# if you want to use a specific version of OpenVINO™ Toolkit then provide the release tag as a second argument (by default latest)
-# if you are want to use a docker registry, provide it as a third argument (in this case you should provide the tag as well)
+# if you want to build an image with a specific tag then provide it as a second argument (by default latest)
+# if you want to use a docker registry then provide it as a third argument (in this case you should provide the tag as well)
 ./build_docker_image.sh <link> [tag] [registry]
 ```
 
@@ -259,8 +257,8 @@ Validate Docker image with command:
 ```sh
 docker images | grep dl_streamer
 ```
-This command will return a line with image `dl_streamer:<tag>` description. 
-If the image is absent in your output, please repeat all the steps above.  
+This command will return a line with image `dl_streamer:<tag>` description.
+If the image is absent in your output, please repeat all the steps above.
 
 ### Step 4: Run Docker image
 Some DL Streamer samples use display, first run the following command to allow connection from Docker container to X server on host:
@@ -299,11 +297,11 @@ Here is the additional information and the meaning of some options in the docker
 Inside Docker image you can find DL Streamer samples at the entrypoint.<br>
 Before using the samples, run the script `download_models.sh` (located in `samples` folder) to download the models required for samples.
 
-> **NOTE**: if you want to use video from web camera as an input in sample `face_detection_and_classification.sh` you should mount the device with this command (add this command when running the container):   
+> **NOTE**: if you want to use video from web camera as an input in sample `face_detection_and_classification.sh` you should mount the device with this command (add this command when running the container):
 > ```sh
 > -v /dev/video0:/dev/video0
 > ```
-> Now you can run the sample with video from web camera:  
+> Now you can run the sample with video from web camera:
 > ```sh
 > ./face_detection_and_classification.sh /dev/video0
 > ```
@@ -319,7 +317,7 @@ Before using the samples, run the script `download_models.sh` (located in `sampl
 
 [DL Streamer Tutorial](DL%20Streamer%20Tutorial)
 
-[Samples overview](samples)
+[Samples overview](../blob/master/samples/README.md)
 
 ```
 * Other names and brands may be claimed as the property of others.
