@@ -86,8 +86,8 @@ Support for the models below is only available on the [preview/segmentation](htt
 
 | Model Name                                                                                                                                                                          | Model Proc |
 |------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |--------------------- |
-| [instance-segmentation-security-0083](https://docs.openvinotoolkit.org/latest/omz_models_intel_instance_segmentation_security_0083_description_instance_segmentation_security_0083.html) | [instance-segmentation-security-0083.json](../blob/preview/segmentation/samples/model_proc/instance-segmentation-security-0083.json) |
-| [instance-segmentation-security-1025](https://docs.openvinotoolkit.org/latest/omz_models_intel_instance_segmentation_security_0083_description_instance_segmentation_security_0083.html) | [instance-segmentation-security-1025.json](../blob/preview/segmentation/samples/model_proc/instance-segmentation-security-1025.json) |
+| [instance-segmentation-security-0083](https://docs.openvinotoolkit.org/2021.2/omz_models_intel_instance_segmentation_security_0083_description_instance_segmentation_security_0083.html) | [instance-segmentation-security-0083.json](../blob/preview/segmentation/samples/model_proc/instance-segmentation-security-0083.json) |
+| [instance-segmentation-security-1025](https://docs.openvinotoolkit.org/2021.2/omz_models_intel_instance_segmentation_security_0083_description_instance_segmentation_security_0083.html) | [instance-segmentation-security-1025.json](../blob/preview/segmentation/samples/model_proc/instance-segmentation-security-1025.json) |
 
 ## Text Detection Models (Open Model Zoo)
 
