@@ -8,6 +8,25 @@ tracking-type | Max detection interval (*inference-interval* property in *gvadet
 **zero&#x2011;term** | 1 (every frame) | Yes | Yes | Assigns unique id to objects, requires object detection run every frame. Takes into account object trajectory as well as color histogram of object image data.
 **zero&#x2011;term&#x2011;imageless** | 1 (every frame) | Yes | No | Assigns unique id to objects, requires object detection run every frame. Fastest algorithm as based on comparing object coordinates on current frame with objects trajectory on previous frames
 
+# Additional configuration
+Additional configuration parameters for object tracker can be passed via `config` property of [*gvatrack*](gvatrack). The `config` property accepts a comma separated list of `KEY=VALUE` parameters. The suppored parametes are described below:
+
+## Tracking per class
+Configurable via `tracking_per_class` parameter. It specifies whether the class label is considered for updating the `object_id` of an object or not. When set to `true`, a new tracking ID will be assigned to an objet when the class label changes. When set to `false`, the tracking ID will be retained based on the position of the bounding box, even if the class label of the object changes due to model inaccuracy. The default value is `true`. 
+
+Example:
+```
+... gvatrack config=tracking_per_class=false ...
+```
+
+## Maximum number of objects
+Configurable via `max_num_objects` parameter. It specifies the maximum number of the objects that the object tracker will track. On devices with less computing power, tracking smaller number of objects can reduce compute and increase throughput.
+
+Example:
+```
+... gvatrack config=max_num_objects=20 ...
+```
+
 # Sample
 Please refer to sample [vehicle_pedestrian_tracking](https://github.com/openvinotoolkit/dlstreamer_gst/tree/master/samples/gst_launch/vehicle_pedestrian_tracking) for pipeline example with `gvadetect`, `gvatrack`, `gvaclassify` elements
 
