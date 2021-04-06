@@ -8,7 +8,7 @@ Currently you can build `DL Streamer` (GStreamer Video Analytics Plugin) from th
 First, clone this repository into folder `%USERPROFILE%\intel\dlstreamer_gst` and checkout branch:
 ```bat
 md %USERPROFILE%\intel
-git clone -b preview/windows-support https://github.com/openvinotoolkit/dlstreamer_gst.git %USERPROFILE%\intel\dlstreamer_gst
+git clone -b preview/support-for-windows https://github.com/openvinotoolkit/dlstreamer_gst.git %USERPROFILE%\intel\dlstreamer_gst
 cd %USERPROFILE%\intel\dlstreamer_gst
 ```
 
