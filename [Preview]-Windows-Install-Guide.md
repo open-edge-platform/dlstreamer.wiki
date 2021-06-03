@@ -33,7 +33,7 @@ Install pkg-config:
   ```
 
 Install GStreamer 1.16.2 runtime and development packages:
-* https://gstreamer.freedesktop.org/data/pkg/windows/1.16.2/gstreamer-1.0-devel-msvc-x86_64-1.16.2.msi
+* https://gstreamer.freedesktop.org/data/pkg/windows/1.16.2/gstreamer-1.0-msvc-x86_64-1.16.2.msi
 * https://gstreamer.freedesktop.org/data/pkg/windows/1.16.2/gstreamer-1.0-devel-msvc-x86_64-1.16.2.msi
 
 Setup environment variables for GStreamer:
