@@ -6,7 +6,7 @@ The following table summarizes installation options. You can find detailed instr
 
 Option | Instructions link | Package link | Supported OS | Environment setup | Notes |
 -|-|-|-|-|-|
-[#1](#openvino-package-install) | [OpenVINO™ Toolkit release package installation](#openvino-package-install) | [Download link](https://software.intel.com/en-us/openvino-toolkit/choose-download/free-download-linux) | Ubuntu 18.04,<br>CentOS 7.4 | source /opt/intel/openvino_2021/<br>bin/setupvars.sh | **Recommended**, installs all binaries on host system, including validated GStreamer version
+[#1](#openvino-package-install) | [OpenVINO™ Toolkit release package installation](#openvino-package-install) | [Download link](https://software.intel.com/content/www/us/en/develop/tools/openvino-toolkit/download.html) | Ubuntu 18.04,<br>CentOS 7.4 | source /opt/intel/openvino_2021/<br>bin/setupvars.sh | **Recommended**, installs all binaries on host system, including validated GStreamer version
 [#2](#openvino-docker-image) | [OpenVINO™ Toolkit docker image guide](#openvino-docker-image) | [ubuntu18_data_dev](https://hub.docker.com/r/openvino/ubuntu18_data_dev) or [ubuntu18_data_runtime](https://hub.docker.com/r/openvino/ubuntu18_data_runtime)| Any Linux OS as host system | not needed | **Recommended** for containerized environment; and when host OS is not supported by OpenVINO™ Toolkit installer
 [#3](#install-on-host-machine) | [How to compile DL Streamer from sources on host system](#install-on-host-machine) | Clone this repository | Ubuntu 18.04,<br>CentOS 7.4 | source /opt/intel/openvino_2021/<br>bin/setupvars.sh | If you want to build DL Streamer from source code on host system
 [#4](#install-in-docker-image) | [How to compile DL Streamer as Docker image](#install-in-docker-image) | Clone this repository | Any Linux OS as host system | not needed | If you want to build Docker image from DL Streamer source code and run as container
@@ -14,7 +14,7 @@ Option | Instructions link | Package link | Supported OS | Environment setup | N
 # Option #1: Install DL Streamer as part of OpenVINO™ Toolkit installation package <a name="openvino-package-install"></a>
 
 ### Steps:
-1. Download [OpenVINO™ Toolkit package](https://software.intel.com/en-us/openvino-toolkit/choose-download/free-download-linux).
+1. Download [OpenVINO™ Toolkit package](https://software.intel.com/content/www/us/en/develop/tools/openvino-toolkit/download.html).
 2. Install by following the instructions in [OpenVINO™ Toolkit Installation Guide](https://docs.openvinotoolkit.org/latest/openvino_docs_install_guides_installing_openvino_linux.html).
 3. Run the following command after installation to setup OpenVINO™ Toolkit and DL Streamer development environments:
    ```sh
@@ -89,7 +89,7 @@ sudo apt update && sudo apt install -y --no-install-recommends \
 ```
 
 ### Step 3: Download and install Intel® Distribution of OpenVINO<sup>&#8482;</sup> Toolkit
-Please register to download the latest version of [OpenVINO<sup>&#8482;</sup> Toolkit for Linux*](https://software.seek.intel.com/openvino-toolkit).
+Please register to download the latest version of [OpenVINO<sup>&#8482;</sup> Toolkit for Linux*](https://software.intel.com/content/www/us/en/develop/tools/openvino-toolkit/download.html).
 
 For the installation recommended to follow the [OpenVINO™ Toolkit Installation Guide](https://docs.openvinotoolkit.org/latest/_docs_install_guides_installing_openvino_linux.html).
 
