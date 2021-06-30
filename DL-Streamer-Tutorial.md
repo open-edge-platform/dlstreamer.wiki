@@ -58,7 +58,7 @@ The elements in the last two categories above are part of DL Streamer's GVA plug
 * [gvatrack](https://github.com/openvinotoolkit/dlstreamer_gst/wiki/gvatrack) - Identifies objects in frames where detection is skipped and assigns unique ID to objects. This allows us to run object detection on fewer frames and increases overall throughput while still tracking the position and type of objects in every frame.
 * [gvawatermark](https://github.com/openvinotoolkit/dlstreamer_gst/wiki/gvawatermark) - Overlays detection and classification results on top of video data. We will do exactly that. Parse the detected vehicle results metadata and create a video frame rendered with the bounding box aligned to the vehicle position; parse the classified vehicle result and label it on the bounding box.
 
-In addition to `gvadetect` and `gvaclassify`, you can use `gvainference` for running inferene with any CNN model not supported by gvadetect or gvaclassify. Also, instead of visualizing the inference results, as shown in this tutorial, you can publish them to MQTT, Kafka or a file using `gvametaconvert` and `gvametapublish` of DL Streamer's GVA plugin.
+In addition to `gvadetect` and `gvaclassify`, you can use `gvainference` for running inference with any CNN model not supported by gvadetect or gvaclassify. Also, instead of visualizing the inference results, as shown in this tutorial, you can publish them to MQTT, Kafka or a file using `gvametaconvert` and `gvametapublish` of DL Streamer's GVA plugin.
 
 
 ## Tutorial Setup
@@ -70,7 +70,7 @@ In addition to `gvadetect` and `gvaclassify`, you can use `gvainference` for run
 		```sh
 		source /opt/intel/openvino_2021/bin/setupvars.sh
 		```
-	* If you installed DL Streamer using Intel&reg; Distribution of OpenVINO&trade;  Toolkit, DL Streamer envirorment variables are included in the above script. Otherwise, run the following command to set DL Streamer environment variables.
+	* If you installed DL Streamer using Intel&reg; Distribution of OpenVINO&trade;  Toolkit, DL Streamer environment variables are included in the above script. Otherwise, run the following command to set DL Streamer environment variables.
 		```sh
 		source ~/intel/dlstreamer_gst/scripts/setup_env.sh
 		```
@@ -202,7 +202,7 @@ In the above pipeline:
 See [model-proc](https://github.com/openvinotoolkit/dlstreamer_gst/tree/master/samples/model_proc) for the model-procs and its input and output specifications.
 
 ## Exercise 3: Use object tracking to improve performance <a name="object-tracking"></a>
-This exercise helps you create a GStreamer pipeline that will use object tracking for reducing the fequency of object detection and classification, thereby increasing the throughput, using `gvatrack`.
+This exercise helps you create a GStreamer pipeline that will use object tracking for reducing the frequency of object detection and classification, thereby increasing the throughput, using `gvatrack`.
 
 This exercise uses the following DL Streamer elements:
 * gvadetect

@@ -6,15 +6,15 @@ The following table summarizes installation options. You can find detailed instr
 
 Option | Instructions link | Package link | Supported OS | Environment setup | Notes |
 -|-|-|-|-|-|
-[#1](#openvino-package-install) | [OpenVINO™ Toolkit release package installation](#openvino-package-install) | [Download link](https://software.intel.com/content/www/us/en/develop/tools/openvino-toolkit/download.html) | Ubuntu 18.04,<br>CentOS 7.4 | source /opt/intel/openvino_2021/<br>bin/setupvars.sh | **Recommended**, installs all binaries on host system, including validated GStreamer version
+[#1](#openvino-package-install) | [OpenVINO™ Toolkit release package installation](#openvino-package-install) | [Download link](https://software.intel.com/en-us/openvino-toolkit/choose-download/free-download-linux) | Ubuntu 18.04,<br>Ubuntu 20.04,<br>CentOS 7 | source /opt/intel/openvino_2021/<br>bin/setupvars.sh | **Recommended**, installs all binaries on host system, including validated GStreamer version
 [#2](#openvino-docker-image) | [OpenVINO™ Toolkit docker image guide](#openvino-docker-image) | [ubuntu18_data_dev](https://hub.docker.com/r/openvino/ubuntu18_data_dev) or [ubuntu18_data_runtime](https://hub.docker.com/r/openvino/ubuntu18_data_runtime)| Any Linux OS as host system | not needed | **Recommended** for containerized environment; and when host OS is not supported by OpenVINO™ Toolkit installer
-[#3](#install-on-host-machine) | [How to compile DL Streamer from sources on host system](#install-on-host-machine) | Clone this repository | Ubuntu 18.04,<br>CentOS 7.4 | source /opt/intel/openvino_2021/<br>bin/setupvars.sh | If you want to build DL Streamer from source code on host system
+[#3](#install-on-host-machine) | [How to compile DL Streamer from sources on host system](#install-on-host-machine) | Clone this repository | Ubuntu 18.04,<br>Ubuntu 20.04,<br>CentOS 7 | source /opt/intel/openvino_2021/<br>bin/setupvars.sh | If you want to build DL Streamer from source code on host system
 [#4](#install-in-docker-image) | [How to compile DL Streamer as Docker image](#install-in-docker-image) | Clone this repository | Any Linux OS as host system | not needed | If you want to build Docker image from DL Streamer source code and run as container
 
 # Option #1: Install DL Streamer as part of OpenVINO™ Toolkit installation package <a name="openvino-package-install"></a>
 
 ### Steps:
-1. Download [OpenVINO™ Toolkit package](https://software.intel.com/content/www/us/en/develop/tools/openvino-toolkit/download.html).
+1. Download [OpenVINO™ Toolkit package](https://software.intel.com/en-us/openvino-toolkit/choose-download/free-download-linux).
 2. Install by following the instructions in [OpenVINO™ Toolkit Installation Guide](https://docs.openvinotoolkit.org/latest/openvino_docs_install_guides_installing_openvino_linux.html).
 3. Run the following command after installation to setup OpenVINO™ Toolkit and DL Streamer development environments:
    ```sh
@@ -22,6 +22,7 @@ Option | Instructions link | Package link | Supported OS | Environment setup | N
    ```
 4. You can find DL Streamer samples in folder `/opt/intel/openvino_2021/data_processing/dl_streamer/samples` (assuming OpenVINO™ Toolkit installed into default folder).
 5. Before using the DL Streamer samples, run the script `download_models.sh` (located in `samples` folder) to download the models required for samples.
+6. [OPTIONAL] To enable execution of `gvawatermark` and `gvatrack` elements on GPU you should install runtime package of Intel® oneAPI DPC++/C++ Compiler. Please refer to [DPCPP Install Guide](https://github.com/openvinotoolkit/dlstreamer_gst/wiki/DPCPP-Install-Guide) for installation instructions.
 
 # Option #2: Pull and run OpenVINO™ Toolkit docker image <a name="openvino-docker-image"></a>
 
@@ -56,6 +57,8 @@ Option | Instructions link | Package link | Supported OS | Environment setup | N
 4. Inside Docker container for development, you can find DL Streamer samples in folder `/opt/intel/openvino/data_processing/dl_streamer/samples`
 
 5. Before using the DL Streamer samples, run the script `download_models.sh` (located in `samples` folder) to download the models required for samples.
+
+6. [OPTIONAL] To enable execution of `gvawatermark` and `gvatrack` elements on GPU you should install runtime package of Intel® oneAPI DPC++/C++ Compiler. Please refer to [DPCPP Install Guide](https://github.com/openvinotoolkit/dlstreamer_gst/wiki/DPCPP-Install-Guide) for installation instructions.
 
 # Option #3: Compile DL Streamer from sources on host system <a name="install-on-host-machine"></a>
 
@@ -179,7 +182,11 @@ In order to enable one of these message brokers in DL Streamer, corresponding ke
 To enable MQTT please pass `-DENABLE_PAHO_INSTALLATION=ON` option to cmake.
 To enable Kafka please pass `-DENABLE_RDKAFKA_INSTALLATION=ON` option to cmake.
 
-### Step 9: Build DL Streamer
+
+### Step 9: Install Intel® oneAPI DPC++/C++ Compiler  [OPTIONAL]
+   DPC++ compiler will enable execution of `gvawatermark` and `gvatrack` elements on GPU. Please refer to [DPCPP Install Guide](https://github.com/openvinotoolkit/dlstreamer_gst/wiki/DPCPP-Install-Guide) for installation instructions.
+
+### Step 10: Build DL Streamer
 With all dependencies installed, proceed to build DL Streamer:
 
 ```sh
@@ -251,6 +258,29 @@ cd ~/intel/dlstreamer_gst/docker
 # if you want to use a docker registry then provide it as a third argument (in this case you should provide the tag as well)
 ./build_docker_image.sh <link> [tag] [registry]
 ```
+
+It's also possible to build Docker image with `gvawatermark` and `gvatrack` elements supporting offload on GPU. This is achieved with Intel® oneAPI DPC++/C++ Compiler installation. Please see [DPCPP Install Guide](https://github.com/openvinotoolkit/dlstreamer_gst/wiki/DPCPP-Install-Guide) for more details.
+
+To enable that option, please run the following commands to build Docker image:
+```sh
+cd ~/intel/dlstreamer_gst/docker
+
+docker build -f Dockerfile -t dl_streamer:<tag> \
+    --build-arg http_proxy=$HTTP_PROXY \
+    --build-arg https_proxy=$HTTPS_PROXY \
+    --build-arg DOCKER_PRIVATE_REGISTRY=<registry> \
+    --build-arg OPENVINO_URL=<link> \
+    --build-arg OpenVINO_VERSION=<openvino_version> \
+    --build-arg ENABLE_DPCPP_INSTALLATION=ON \
+    ~/intel/dlstreamer_gst/
+```
+Here is the additional information and the meaning of some options in the docker build command:
+* Option `-f` is name of the Dockerfile (Default is 'PATH/Dockerfile').
+* Option `-t` is name and optionally a tag of the docker image in the 'name:tag' format. For example, you may set `dl_streamer:latest`.
+* Argument `DOCKER_PRIVATE_REGISTRY` is needed, if you want to use a docker registry. Otherwise, you may don't set this option.
+* Argument `OPENVINO_URL` is required parameter, that contains downloadable link to the needed OpenVINO™ Toolkit package for Linux.
+* Argument `OpenVINO_VERSION` is version of your specified OpenVINO™ Toolkit package.
+* Argument `ENABLE_DPCPP_INSTALLATION` enables installation of Intel® oneAPI DPC++/C++ Compiler.
 
 The build process may take significant time and should finally create Docker image `dl_streamer:<tag>` (by default `latest`).
 Validate Docker image with command:

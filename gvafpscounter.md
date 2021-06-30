@@ -11,7 +11,7 @@ Pad Templates:
                  height: [ 1, 2147483647 ]
               framerate: [ 0/1, 2147483647/1 ]
       video/x-raw(memory:DMABuf)
-                 format: { (string)NV12, (string)RGBA, (string)I420 }
+                 format: { (string)RGBA, (string)I420 }
                   width: [ 1, 2147483647 ]
                  height: [ 1, 2147483647 ]
               framerate: [ 0/1, 2147483647/1 ]
@@ -30,7 +30,7 @@ Pad Templates:
                  height: [ 1, 2147483647 ]
               framerate: [ 0/1, 2147483647/1 ]
       video/x-raw(memory:DMABuf)
-                 format: { (string)NV12, (string)RGBA, (string)I420 }
+                 format: { (string)RGBA, (string)I420 }
                   width: [ 1, 2147483647 ]
                  height: [ 1, 2147483647 ]
               framerate: [ 0/1, 2147483647/1 ]
@@ -51,8 +51,8 @@ Pads:
 
 Element Properties:
   interval            : The time interval in seconds for which the fps will be measured
-                        flags: writable
-                        String. Default: "1" Write only
+                        flags: readable, writable
+                        String. Default: "1"
   name                : The name of the object
                         flags: readable, writable
                         String. Default: "gvafpscounter0"

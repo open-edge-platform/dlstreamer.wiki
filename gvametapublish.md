@@ -7,7 +7,7 @@ Pad Templates:
     Availability: Always
     Capabilities:
       ANY
-  
+
   SINK template: 'sink'
     Availability: Always
     Capabilities:
@@ -36,10 +36,10 @@ Element Properties:
                         String. Default: "stdout"
   max-connect-attempts: [method= kafka | mqtt] Maximum number of failed connection attempts before it is considered fatal.
                         flags: readable, writable
-                        Unsigned Integer. Range: 1 - 10 Default: 1 
+                        Unsigned Integer. Range: 1 - 10 Default: 1
   max-reconnect-interval: [method= kafka | mqtt] Maximum time in seconds between reconnection attempts. Initial interval is 1 second and will be doubled on each failure up to this maximum interval.
                         flags: readable, writable
-                        Unsigned Integer. Range: 1 - 300 Default: 30 
+                        Unsigned Integer. Range: 1 - 300 Default: 30
   method              : Publishing method. Set to one of: 'file', 'mqtt', 'kafka'
                         flags: readable, writable
                         Enum "GstGVAMetaPublishMethod" Default: 1, "file"

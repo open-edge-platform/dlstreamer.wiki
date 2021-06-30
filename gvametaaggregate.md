@@ -30,6 +30,9 @@ Pads:
     Pad Template: 'src'
 
 Element Properties:
+  emit-signals        : Send signals
+                        flags: readable, writable
+                        Boolean. Default: false
   latency             : Additional latency in live mode to allow upstream to take longer to produce buffers for the current position (in nanoseconds)
                         flags: readable, writable
                         Unsigned Integer64. Range: 0 - 18446744073709551615 Default: 0
@@ -51,5 +54,14 @@ Element Properties:
                            (0): zero             - Start at 0 running time (default)
                            (1): first            - Start at first observed input running time
                            (2): set              - Set start time with start-time property
+
+Element Signals:
+  "samples-selected" :  void user_function (GstElement* object,
+                                            GstSegment* arg0,
+                                            guint64 arg1,
+                                            guint64 arg2,
+                                            guint64 arg3,
+                                            GstStructure* arg4,
+                                            gpointer user_data);
 
 ```

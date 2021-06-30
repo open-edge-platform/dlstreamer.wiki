@@ -1,4 +1,4 @@
-Currently you can build `DL Streamer` (GStreamer Video Analytics Plugin) from the source code provided in this repository using branch [preview/support-for-windows](https://github.com/openvinotoolkit/dlstreamer_gst/tree/preview/support-for-windows), either building it on host system, or as a Docker image.
+Currently you can build `DL Streamer` (GStreamer Video Analytics Plugin) from the source code provided in this repository using branch [preview/windows-support](https://github.com/openvinotoolkit/dlstreamer_gst/tree/preview/windows-support), either building it on host system, or as a Docker image.
 
 # Option 1: Compile DL Streamer from sources on host system
 
@@ -8,7 +8,7 @@ Currently you can build `DL Streamer` (GStreamer Video Analytics Plugin) from th
 First, clone this repository into folder `%USERPROFILE%\intel\dlstreamer_gst` and checkout branch:
 ```bat
 md %USERPROFILE%\intel
-git clone -b preview/support-for-windows https://github.com/openvinotoolkit/dlstreamer_gst.git %USERPROFILE%\intel\dlstreamer_gst
+git clone -b preview/windows-support https://github.com/openvinotoolkit/dlstreamer_gst.git %USERPROFILE%\intel\dlstreamer_gst
 cd %USERPROFILE%\intel\dlstreamer_gst
 ```
 
@@ -22,19 +22,35 @@ https://cmake.org/download/
 Install Visual Studio 2019* from official site with C++ build tools:
 https://visualstudio.microsoft.com/downloads/
 
-Install pkg-config:
-* Download the following archives and extract them into the same folder (e.g. `%USERPROFILE%\pkg-config`):
-  * https://download.gnome.org/binaries/win32/dependencies/pkg-config_0.26-1_win32.zip
-  * https://download.gnome.org/binaries/win32/dependencies/pkg-config_0.26-1_win32.zip
-  * https://ftp.acc.umu.se/pub/GNOME/binaries/win32/glib/2.28/glib_2.28.8-1_win32.zip
-* Add path to `bin` folder into `PATH` env variable
-  ```bat
-  set PATH=%PATH%;%USERPROFILE%\pkg-config\bin
-  ```
+Install pkg-config using one of the options:
+* __Option 1__ Using MSYS2*
+  * Download and install MSYS2 from official site: https://www.msys2.org/
+  * Using MSYS2 terminal install pkg-config
+    ```bash
+    pacman -Syu
+    pacman -Su
+    pacman -S mingw-w64-x86_64-pkg-config
+    ```
+  * Close MSYS2 terminal and open Command Prompt
+  * Add path to pkg-config into `PATH` env variable
+    ```bat
+    set PATH=%PATH%;C:\msys64\mingw64\bin
+    ```
+* __Option 2__ Downloading binaries
+  * Download the following archives and extract them into the same folder (e.g. `%USERPROFILE%\pkg-config`):
+    * https://download.gnome.org/binaries/win32/dependencies/pkg-config_0.26-1_win32.zip
+    * https://download.gnome.org/binaries/win32/dependencies/pkg-config_0.26-1_win32.zip
+    * https://ftp.acc.umu.se/pub/GNOME/binaries/win32/glib/2.28/glib_2.28.8-1_win32.zip
+  * Add path to `bin` folder into `PATH` env variable
+    ```bat
+    set PATH=%PATH%;%USERPROFILE%\pkg-config\bin
+    ```
 
 Install GStreamer 1.16.2 runtime and development packages:
 * https://gstreamer.freedesktop.org/data/pkg/windows/1.16.2/gstreamer-1.0-msvc-x86_64-1.16.2.msi
 * https://gstreamer.freedesktop.org/data/pkg/windows/1.16.2/gstreamer-1.0-devel-msvc-x86_64-1.16.2.msi
+
+> **NOTE**: if you want to use web camera as a video source then mark '_Gstreamer 1.0 plugins for capture_' for installation
 
 Setup environment variables for GStreamer:
 ```bat

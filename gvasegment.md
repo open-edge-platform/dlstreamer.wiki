@@ -6,7 +6,7 @@
 It supports the following four types of post-processing:
 * semantic_default - processes a one-channel feature map, where each pixel is a label of one of the classes.
 * semantic_args_plane_max - processes a N-channels feature map, where each channel is a probability of one of the classes.
-* instance_default - processes bounding box plus segmentation mask output such as the output of [instance-segmentation-security-0010](https://github.com/openvinotoolkit/open_model_zoo/blob/2021.2/models/intel/instance-segmentation-security-0010/description/instance-segmentation-security-0010.md) model.
+* instance_default - processes bounding box plus segmentation mask output such as the output of [instance-segmentation-security-0010](https://github.com/openvinotoolkit/open_model_zoo/blob/master/models/intel/instance-segmentation-security-0010/description/instance-segmentation-security-0010.md) model.
 * pixel_link - post processer for text-detection models.
 
 A sample pipeline for gvasegment usage is available [here](https://github.com/openvinotoolkit/dlstreamer_gst/tree/preview/segmentation/samples/gst_launch/segmentation).

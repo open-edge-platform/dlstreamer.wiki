@@ -11,7 +11,7 @@ Pad Templates:
                  height: [ 1, 2147483647 ]
               framerate: [ 0/1, 2147483647/1 ]
       video/x-raw(memory:DMABuf)
-                 format: { (string)NV12, (string)RGBA, (string)I420 }
+                 format: { (string)RGBA, (string)I420 }
                   width: [ 1, 2147483647 ]
                  height: [ 1, 2147483647 ]
               framerate: [ 0/1, 2147483647/1 ]
@@ -30,7 +30,7 @@ Pad Templates:
                  height: [ 1, 2147483647 ]
               framerate: [ 0/1, 2147483647/1 ]
       video/x-raw(memory:DMABuf)
-                 format: { (string)NV12, (string)RGBA, (string)I420 }
+                 format: { (string)RGBA, (string)I420 }
                   width: [ 1, 2147483647 ]
                  height: [ 1, 2147483647 ]
               framerate: [ 0/1, 2147483647/1 ]
@@ -50,9 +50,9 @@ Pads:
     Pad Template: 'src'
 
 Element Properties:
-  batch-size          : Number of frames batched together for a single inference. Not all models support batching. Use model optimizer to ensure that the model has batching support.
+  batch-size          : Number of frames batched together for a single inference. If the batch-size is 0, then it will be set by default to be optimal for the device.Not all models support batching. Use model optimizer to ensure that the model has batching support.
                         flags: readable, writable
-                        Unsigned Integer. Range: 1 - 1024 Default: 1
+                        Unsigned Integer. Range: 0 - 1024 Default: 0
   cpu-throughput-streams: Sets the cpu-throughput-streams configuration key for OpenVINO™ Toolkit's cpu device plugin. Configuration allows for multiple inference streams for better performance. Default mode is auto. See OpenVINO™ Toolkit CPU plugin documentation for more details
                         flags: readable, writable
                         Unsigned Integer. Range: 0 - 4294967295 Default: 0

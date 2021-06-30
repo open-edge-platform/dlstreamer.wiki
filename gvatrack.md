@@ -13,7 +13,7 @@ Pad Templates:
                  height: [ 1, 2147483647 ]
               framerate: [ 0/1, 2147483647/1 ]
       video/x-raw(memory:DMABuf)
-                 format: { (string)NV12, (string)RGBA, (string)I420 }
+                 format: { (string)RGBA, (string)I420 }
                   width: [ 1, 2147483647 ]
                  height: [ 1, 2147483647 ]
               framerate: [ 0/1, 2147483647/1 ]
@@ -32,7 +32,7 @@ Pad Templates:
                  height: [ 1, 2147483647 ]
               framerate: [ 0/1, 2147483647/1 ]
       video/x-raw(memory:DMABuf)
-                 format: { (string)NV12, (string)RGBA, (string)I420 }
+                 format: { (string)RGBA, (string)I420 }
                   width: [ 1, 2147483647 ]
                  height: [ 1, 2147483647 ]
               framerate: [ 0/1, 2147483647/1 ]
@@ -55,9 +55,9 @@ Element Properties:
   config              : Comma separated list of KEY=VALUE parameters specific to platform/tracker. Please see user guide for more details
                         flags: readable, writable
                         String. Default: null
-  device              : Target device for tracking. Supported devices are CPU (default) and VPU.<id>, where id is VPU slice id.
+  device              : Target device for tracking. Supported devices are CPU, GPU.<id>, where id is GPU device id and VPU.<id>, where id is VPU slice id.
                         flags: readable, writable
-                        String. Default: "CPU"
+                        String. Default: ""
   name                : The name of the object
                         flags: readable, writable
                         String. Default: "gvatrack0"

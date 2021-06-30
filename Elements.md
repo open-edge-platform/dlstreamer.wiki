@@ -13,3 +13,4 @@ Links under GStreamer element name (first column of the table) contain descripti
 | [gvapython](gvapython) | Provides a callback to execute user-defined Python functions on every frame. Can be used for metadata conversion, inference post-processing, and other tasks. |
 | [gvawatermark](gvawatermark) | Overlays the metadata on the video frame to visualize the inference results. |
 | [gvafpscounter](gvafpscounter) | Measures frames per second across multiple streams in a single process. |
+| [gvaactionrecognitionbin](Action-Recognition) | Performs full-frame action recognition inference using action-recognition-0001's/driver-action-recognition-adas-0002's encoder and decoder models. |

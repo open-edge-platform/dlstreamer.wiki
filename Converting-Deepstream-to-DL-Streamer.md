@@ -20,7 +20,7 @@ nvvideoconvert ! "video/x-raw, format=I420" ! videoconvert ! avenc_mpeg4 bitrate
    * These elements are used in the case of multiple input streams to connect all inputs to the same inferencing element. In DL Streamer, the inferencing elements share properties and instances if they share the same `model-instance-id` property. 
    * In our example, we only have one source so we will skip this for now. See more on how to do this with DL Streamer in the section [Multiple Input Streams](#multiple-input-streams) below.   
 
-At this stage we have removed `nvstreammux` and the `queue` that followed it. . Notably, the `batch-size` property is also removed. It will be added in the next section as a property of the DL Streamer inference elements.
+At this stage we have removed `nvstreammux` and the `queue` that followed it. Notably, the `batch-size` property is also removed. It will be added in the next section as a property of the DL Streamer inference elements.
 
 ```shell
 filesrc location=input_file.mp4 ! decodebin ! \
