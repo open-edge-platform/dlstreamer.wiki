@@ -48,9 +48,5 @@ Please refer to GStreamer documentation and samples how to implement new GStream
 If frame processing function imlemented in C++, it can utilize [**GVA::Tensor**](https://github.com/openvinotoolkit/dlstreamer_gst/tree/master/gst-libs/gst/videoanalytics/gva_roi_meta.h#L59)
 helper class
 
-# 5. Modify source code of gvadetect/gvaclassify elements
-The C++ array declared in the following source code files with conversion name to conversion function mapping
-* [gvadetect](https://github.com/openvinotoolkit/dlstreamer_gst/blob/master/gst/inference_elements/gvadetect/converters/converter.cpp)
-* [gvaclassify](https://github.com/openvinotoolkit/dlstreamer_gst/blob/master/gst/inference_elements/gvaclassify/classification_post_processors.cpp)
-
-could be extended with new post-processing method, then specified during pipeline construction via .json configuration file
+# 5. Modify source code of post-processors for gvadetect/gvaclassify elements
+You can add new or modify  any suitable existing [post-processor](https://github.com/openvinotoolkit/dlstreamer_gst/blob/master/gst/inference_elements/common/post_processor/blob_to_meta_converter.cpp) for gvadetect/gvaclassify elements.
