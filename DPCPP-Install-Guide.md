@@ -30,7 +30,7 @@ Note, that if you see any functional/performance regressions you can always re-r
 ### Step 2: Run the following commands to install Intel® oneAPI DPC++/C++ Compiler and enable its development environment:
    ```sh
    sudo -E ./install_dpcpp_dependencies.sh --type <type>
-   source /opt/intel/oneapi/compiler/latest/env/vars.sh
+   source /opt/intel/oneapi/compiler/2021.2.0/env/vars.sh
    ```
 
 Available values for `--type` parameter are `devel`, `runtime`. Choice depends on how exactly you installed/installing DLStreamer. Generally, if you are building DLStreamer from sources, you should choose `devel`. If you are downloading pre-built DLStreamer binaries, you should choose `runtime`. For detailed instructions please see [Install Guide](https://github.com/openvinotoolkit/dlstreamer_gst/wiki/Install-Guide)
