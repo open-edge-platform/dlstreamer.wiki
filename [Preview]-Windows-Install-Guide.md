@@ -1,4 +1,4 @@
-Currently you can build `DL Streamer` (GStreamer Video Analytics Plugin) from the source code provided in this repository using branch [preview/windows-support](https://github.com/openvinotoolkit/dlstreamer_gst/tree/preview/windows-support), either building it on host system, or as a Docker image.
+Currently you can build `DL Streamer` (GStreamer Video Analytics Plugin) from the source code provided in this repository using branch [preview/support-for-windows](https://github.com/openvinotoolkit/dlstreamer_gst/tree/preview/support-for-windows), either building it on host system, or as a Docker image.
 
 # Option 1: Compile DL Streamer from sources on host system
 
@@ -8,7 +8,7 @@ Currently you can build `DL Streamer` (GStreamer Video Analytics Plugin) from th
 First, clone this repository into folder `%USERPROFILE%\intel\dlstreamer_gst` and checkout branch:
 ```bat
 md %USERPROFILE%\intel
-git clone -b preview/windows-support https://github.com/openvinotoolkit/dlstreamer_gst.git %USERPROFILE%\intel\dlstreamer_gst
+git clone -b preview/support-for-windows https://github.com/openvinotoolkit/dlstreamer_gst.git %USERPROFILE%\intel\dlstreamer_gst
 cd %USERPROFILE%\intel\dlstreamer_gst
 ```
 
