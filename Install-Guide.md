@@ -23,6 +23,7 @@ Option | Instructions link | Package link | Supported OS | Environment setup | N
 4. You can find DL Streamer samples in folder `/opt/intel/openvino_2021/data_processing/dl_streamer/samples` (assuming OpenVINO™ Toolkit installed into default folder).
 5. Before using the DL Streamer samples, run the script `download_models.sh` (located in `samples` folder) to download the models required for samples.
 6. [OPTIONAL] To enable execution of `gvawatermark` and `gvatrack` elements on GPU you should install runtime package of Intel® oneAPI DPC++/C++ Compiler. Please refer to [DPCPP Install Guide](https://github.com/openvinotoolkit/dlstreamer_gst/wiki/DPCPP-Install-Guide) for installation instructions.
+7. [OPTIONAL] See [Install on Alder Lake](https://github.com/openvinotoolkit/dlstreamer_gst/wiki/Install-on-Alder-Lake) for 12th Gen Intel® Core™ processor (formerly Alder Lake) support.
 
 # Option #2: Pull and run OpenVINO™ Toolkit docker image <a name="openvino-docker-image"></a>
 
@@ -59,6 +60,8 @@ Option | Instructions link | Package link | Supported OS | Environment setup | N
 5. Before using the DL Streamer samples, run the script `download_models.sh` (located in `samples` folder) to download the models required for samples.
 
 6. [OPTIONAL] To enable execution of `gvawatermark` and `gvatrack` elements on GPU you should install runtime package of Intel® oneAPI DPC++/C++ Compiler. Please refer to [DPCPP Install Guide](https://github.com/openvinotoolkit/dlstreamer_gst/wiki/DPCPP-Install-Guide) for installation instructions.
+
+7. [OPTIONAL] See [Install on Alder Lake](https://github.com/openvinotoolkit/dlstreamer_gst/wiki/Install-on-Alder-Lake) for 12th Gen Intel® Core™ processor (formerly Alder Lake) support.
 
 # Option #3: Compile DL Streamer from sources on host system <a name="install-on-host-machine"></a>
 
@@ -184,7 +187,7 @@ To enable Kafka please pass `-DENABLE_RDKAFKA_INSTALLATION=ON` option to cmake.
 
 
 ### Step 9: Install Intel® oneAPI DPC++/C++ Compiler  [OPTIONAL]
-   DPC++ compiler will enable execution of `gvawatermark` and `gvatrack` elements on GPU. Please refer to [DPCPP Install Guide](https://github.com/openvinotoolkit/dlstreamer_gst/wiki/DPCPP-Install-Guide) for installation instructions.
+   Intel® oneAPI DPC++ Compiler will enable execution of `gvawatermark` and `gvatrack` elements on GPU. Please refer to [DPCPP Install Guide](https://github.com/openvinotoolkit/dlstreamer_gst/wiki/DPCPP-Install-Guide) for installation instructions.
 
 ### Step 10: Build DL Streamer
 With all dependencies installed, proceed to build DL Streamer:
@@ -235,6 +238,9 @@ You can find samples in folder `~/intel/dlstreamer_gst/samples`. Before using th
 
 > **NOTE**: The manual installation on the host machine may have environment issues; if this happens, please consider other ways we recommend - <b>[building Docker image with DL Streamer](#install-in-docker-image)</b>.
 > Also, you can create an issue on GitHub [here](https://github.com/openvinotoolkit/dlstreamer_gst/issues).
+
+### Step 11: [Optional] Alder Lake support
+See [Install on Alder Lake](https://github.com/openvinotoolkit/dlstreamer_gst/wiki/Install-on-Alder-Lake) for 12th Gen Intel® Core™ processor (formerly Alder Lake) support.
 
 # Option #4: Compile DL Streamer as Docker image <a name="install-in-docker-image"></a>
 
@@ -342,6 +348,9 @@ Before using the samples, run the script `download_models.sh` (located in `sampl
 > export DATA_PATH=~/intel/dl_streamer  # essential
 > sudo ./run_docker_container.sh --video-examples-path=$DATA_PATH/video --models-path=$DATA_PATH/models --image-name=dl_streamer:<tag>
 > ```
+
+### Step 5: [Optional] Alder Lake support
+See [Install on Alder Lake](https://github.com/openvinotoolkit/dlstreamer_gst/wiki/Install-on-Alder-Lake) for 12th Gen Intel® Core™ processor (formerly Alder Lake) support.
 
 # Next Steps
 

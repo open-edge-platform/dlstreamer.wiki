@@ -13,6 +13,8 @@ Here is a set of some pre-trained models that we use for testing. You can take a
 | [face-detection-0200](https://docs.openvinotoolkit.org/latest/omz_models_model_face_detection_0200.html)                                                        | -                |
 | [face-detection-0202](https://docs.openvinotoolkit.org/latest/omz_models_model_face_detection_0202.html)                                                        | -                |
 | [face-detection-0204](https://docs.openvinotoolkit.org/latest/omz_models_model_face_detection_0204.html)                                                        | -                |
+| [face-detection-0205](https://docs.openvinotoolkit.org/latest/omz_models_model_face_detection_0205.html)                                                        | [face-detection-0205.json](../blob/master/samples/model_proc/intel/object_detection/face-detection-0205.json)                |
+| [face-detection-0206](https://docs.openvinotoolkit.org/latest/omz_models_model_face_detection_0206.html)                                                        | [face-detection-0206.json](../blob/master/samples/model_proc/intel/object_detection/face-detection-0206.json)                |
 | [person-detection-retail-0002](https://docs.openvinotoolkit.org/latest/omz_models_model_person_detection_retail_0002.html)                              | -                |
 | [person-detection-retail-0013](https://docs.openvinotoolkit.org/latest/omz_models_model_person_detection_retail_0013.html)                              | -                |
 | [person-detection-0201](https://docs.openvinotoolkit.org/latest/omz_models_model_person_detection_0201.html)                              | -                |
@@ -26,6 +28,7 @@ Here is a set of some pre-trained models that we use for testing. You can take a
 | [vehicle-detection-0202](https://docs.openvinotoolkit.org/latest/omz_models_model_vehicle_detection_0202.html)                                            | -                |
 | [person-vehicle-bike-detection-2001](https://docs.openvinotoolkit.org/latest/omz_models_intel_person_vehicle_bike_detection_2001_description_person_vehicle_bike_detection_2001.html) | -                |
 | [person-vehicle-bike-detection-2002](https://docs.openvinotoolkit.org/latest/omz_models_intel_person_vehicle_bike_detection_2001_description_person_vehicle_bike_detection_2002.html) | -                |
+| [person-vehicle-bike-detection-2004](https://docs.openvinotoolkit.org/latest/omz_models_model_person_vehicle_bike_detection_2004.html) | [person-vehicle-bike-detection-2004.json](../blob/master/samples/model_proc/intel/object_detection/person-vehicle-bike-detection-2004.json)                |
 | [person-vehicle-bike-detection-crossroad-0078](https://docs.openvinotoolkit.org/latest/omz_models_model_person_vehicle_bike_detection_crossroad_0078.html) | [person-vehicle-bike-detection-crossroad-0078.json](../blob/master/samples/model_proc/intel/object_detection/person-vehicle-bike-detection-crossroad-0078.json)                |
 | [person-vehicle-bike-detection-crossroad-1016](https://docs.openvinotoolkit.org/latest/omz_models_model_person_vehicle_bike_detection_crossroad_1016.html) | -                |
 | [vehicle-license-plate-detection-barrier-0106](https://docs.openvinotoolkit.org/latest/omz_models_model_vehicle_license_plate_detection_barrier_0106.html)                                    | [vehicle-license-plate-detection-barrier-0106.json](../blob/master/samples/model_proc/intel/object_detection/vehicle-license-plate-detection-barrier-0106.json)                |
@@ -46,6 +49,8 @@ Here is a set of some pre-trained models that we use for testing. You can take a
 | [YOLOv3](https://docs.openvinotoolkit.org/latest/omz_models_model_yolo_v3_tf.html) | [yolo-v3-tf.json](../blob/master/samples/model_proc/public/object_detection/yolo-v3-tf.json) |
 | [YOLOv3Tiny](https://docs.openvinotoolkit.org/latest/omz_models_model_yolo_v3_tiny_tf.html) | [yolo-v3-tiny-tf.json](../blob/master/samples/model_proc/public/object_detection/yolo-v3-tiny-tf.json) |
 | [YOLOv4](https://docs.openvinotoolkit.org/latest/omz_models_model_yolo_v4_tf.html) | [yolo-v4-tf.json](../blob/master/samples/model_proc/public/object_detection/yolo-v4-tf.json) |
+| [efficientdet-d0-tf](https://docs.openvinotoolkit.org/latest/omz_models_model_efficientdet_d0_tf.html) | [efficientdet-d0-tf.json](../blob/master/samples/model_proc/public/object_detection/efficientdet-d0-tf.json) |
+| [efficientdet-d1-tf](https://docs.openvinotoolkit.org/latest/omz_models_model_efficientdet_d1_tf.html) | [efficientdet-d1-tf.json](../blob/master/samples/model_proc/public/object_detection/efficientdet-d1-tf.json) |
 
 ## Object Recognition Models (Intel)
 
@@ -66,6 +71,13 @@ Here is a set of some pre-trained models that we use for testing. You can take a
 
 | Model Name                                                                                                                                                                                      | Model Proc  |
 |-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------- |
+| [efficientnet-b0](https://docs.openvinotoolkit.org/latest/omz_models_model_efficientnet_b0.html) | [efficientnet-b0.json](../blob/master/samples/model_proc/public/classification/efficientnet-b0.json) |
+| [efficientnet-b0-pytorch](https://docs.openvinotoolkit.org/latest/omz_models_model_efficientnet_b0_pytorch.html) | [efficientnet-b0-pytorch.json](../blob/master/samples/model_proc/public/classification/efficientnet-b0-pytorch.json) |
+| [efficientnet-b0_auto_aug](https://docs.openvinotoolkit.org/latest/omz_models_model_efficientnet_b0_auto_aug.html) | [efficientnet-b0_auto_aug.json](../blob/master/samples/model_proc/public/classification/efficientnet-b0_auto_aug.json) |
+| [efficientnet-b5](https://docs.openvinotoolkit.org/latest/omz_models_model_efficientnet_b5.html) | [efficientnet-b5.json](../blob/master/samples/model_proc/public/classification/efficientnet-b5.json) |
+| [efficientnet-b5-pytorch](https://docs.openvinotoolkit.org/latest/omz_models_model_efficientnet_b5_pytorch.html) | [efficientnet-b5-pytorch.json](../blob/master/samples/model_proc/public/classification/efficientnet-b5-pytorch.json) |
+| [efficientnet-b7-pytorch](https://docs.openvinotoolkit.org/latest/omz_models_model_efficientnet_b7_pytorch.html) | [efficientnet-b7-pytorch.json](../blob/master/samples/model_proc/public/classification/efficientnet-b7-pytorch.json) |
+| [efficientnet-b7_auto_aug](https://docs.openvinotoolkit.org/latest/omz_models_model_efficientnet_b7_auto_aug.html) | [efficientnet-b7_auto_aug.json](../blob/master/samples/model_proc/public/classification/efficientnet-b7_auto_aug.json) |
 | [mobilenet-v2-1.0-224](https://docs.openvinotoolkit.org/latest/omz_models_model_mobilenet_v2_1_0_224.html) | [mobilenet-v2-1.0-224.json](../blob/master/samples/model_proc/public/classification/mobilenet-v2-1.0-224.json) |
 | [resnet-18-pytorch](https://docs.openvinotoolkit.org/latest/omz_models_model_resnet_18_pytorch.html) | [resnet-18-pytorch.json](../blob/master/samples/model_proc/public/classification/resnet-18-pytorch.json) |
 | [resnet-50-tf](https://docs.openvinotoolkit.org/latest/omz_models_model_resnet_50_tf.html) | [resnet-50-tf.json](../blob/master/samples/model_proc/public/classification/resnet-50-tf.json) |
@@ -111,3 +123,4 @@ Support for the models below is only available on the [preview/segmentation](htt
 | Model Name                                                                                                                                                                          | Model Proc |
 |------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |--------------------- |
 | [text-detection-0003](https://docs.openvinotoolkit.org/latest/omz_models_model_text_detection_0003.html) | [text-detection-0003.json](../blob/preview/segmentation/samples/model_proc/text-detection-0003.json) |
+| [horizontal-text-detection-0001](https://docs.openvinotoolkit.org/latest/omz_models_model_horizontal_text_detection_0001.html) | [horizontal-text-detection-0001.json](../blob/master/samples/model_proc/intel/object_detection/horizontal-text-detection-0001.json) |

@@ -3,11 +3,11 @@
 
 To run the Action Recognition pipeline refer to the action recognition sample located in `samples/gst_launch` folder.
 This feature supports inference using following models:
-* [action-recognition-0001](https://github.com/openvinotoolkit/open_model_zoo/blob/master/models/intel/action-recognition-0001/description/action-recognition-0001.md)
-* [driver-action-recognition-adas-0002](https://github.com/openvinotoolkit/open_model_zoo/blob/master/models/intel/driver-action-recognition-adas-0002/description/driver-action-recognition-adas-0002.md)
+* [action-recognition-0001](https://github.com/openvinotoolkit/open_model_zoo/blob/master/models/intel/action-recognition-0001)
+* [driver-action-recognition-adas-0002](https://github.com/openvinotoolkit/open_model_zoo/blob/master/models/intel/driver-action-recognition-adas-0002)
 
 To support Action Recognition we introduce new data type:
-* `app/tensor` - media type agnostic custom data type used to transfer data in elements below. 
+* `app/tensor` - media type agnostic custom data type used to transfer data in elements below.
 > **NOTE**: It does not have a reliable structure and cannot be used for underlying data specification.
 
 And the set of new elements:

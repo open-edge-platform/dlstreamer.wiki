@@ -289,6 +289,8 @@ You have completed this tutorial. Now, start creating your video analytics pipel
 
 [DL Streamer elements](Elements)
 
+[How to create model-proc file](How-to-create-model-proc-file)
+
 ```
 * Other names and brands may be claimed as the property of others.
 ```

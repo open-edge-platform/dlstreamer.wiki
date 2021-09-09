@@ -10,6 +10,8 @@
 **Additional documentation**
 * [Meta Data](Metadata)
 * [Model Preparation](Model-preparation)
+  * [Description of model-proc file](Model-Proc-File)
+  * [How to create model-proc file](How-to-create-model-proc-file)
 * [Python Bindings](Python)
 * [Custom Processing](Custom-Processing)
 * [Object Tracking](Object-tracking)
