@@ -27,29 +27,36 @@ If you prefer graphical UI over command-line tools, consider web-based tool
 * profile per-layer performance
 * tune hyper parameters for throughput vs latency tradeoff
 
-# 2. Model pre- and post-processing specificaiton file <a name="model-proc"></a>
+# 2. Model pre- and post-processing specification file <a name="model-proc"></a>
 
-GStreamer inference plugins are capable to optionally perform certain pre- and post-processing operations before/after inference.
+DL Streamer plugins are capable to optionally perform certain pre- and post-processing operations before/after inference.
 
-Supported pre-processing operations
-- Color conversion into model input layer format (typically RGB or BGR)
-- Image alignment, specifically face alignment according to face landmarks points
+Pre- and post-processing are configured with so called "model-proc" file.
+Its format and all possible pre- and post-processing configuration parameters are described in [model-proc description](Model-Proc-File) page.
 
-Supported post-processing operations
-- for **object detection** models: extract bounding box and confidence data from the model output layer and attach to GstBuffer as [GstVideoRegionOfInterestMeta](https://github.com/GStreamer/gst-plugins-base/blob/master/gst-libs/gst/video/gstvideometa.h#L275). Supported object detection models
-    * SSD-like models
-    * Yolo v2
-    * Yolo v3
-- for **object classification** models: extract classification confidence data from the model output layer, find label(s) with highest confidence (ex, "Cat" or "Dog") or extract classification result by specified rule, and attach to object's GstVideoRegionOfInterestMeta
-- for other models: attach tensor data from all output layers in raw binary format and optionally tag the data format, for example "format=landmark_points" or "format=cosine_distance", so that downstream elements can find and interpret correctly inference results.
+**Pre-processing** is an input data transformation into appropriate form which a neural network expects it to be.
+Since DL Streamer mostly supports Convolutional Neural Networks, most pre-processing actions are performed under images.
+DL Streamer provides several pre-processing back-ends depending on your use case.
 
-The post-processing is optional and enabled if either
-* GStreamer element automatically detected model output format (currently only for SSD-like object detection models), or
-* property 'model_proc' explicitly set in inference element with reference to manually created .json file
+**To use one of them, set `pre-process-backend` property of inference element to one from the table below.**
 
-See [this folder](https://github.com/openvinotoolkit/dlstreamer_gst/tree/master/samples/model_proc) for examples of .json files for various models from [Intel Model Zoo](https://github.com/openvinotoolkit/open_model_zoo) and some public models.
+**Default behavior**: If the property is not set, DL Streamer will pick `ie` if system memory is used in pipeline,
+`vaapi` - for GPU memory (VASurface and DMABuf).
 
-As most computer vision models trained in BGR input format, this format assumed as default if pre-processing section skipped in the .json file or .json not specified.
+`pre-process-backend` | Description | Memory type in pipeline | Configurable with model-proc?
+--------------------- | ----------- | ----------------------- | -----------------------------
+`ie` | Short for "Inference Engine". It resizes an image with bilinear algorithm and sets color format which is deduced from current media. All that's done with capabilities provided by Inference Engine from OpenVINO™ Toolkit. | System | No
+`opencv` | All power of OpenCV is leveraged for input image pre-processing. Provides wide variety of operations that can be performed on image. | System | Yes
+`vaapi` | Should be used in pipelines with GPU memory. Performs mapping to the system memory and uses `opencv` pre-processor. | VASurface and DMABuf | Yes
+`vaapi-surface-sharing` | Should be used in pipelines with GPU memory. Doesn't perform mapping to the system memory. As a pre-processor, it performs bilinear image resize, crop, and sets color format to NV12.  | VASurface and DMABuf | No
+
+
+**Post-processing** is a raw inference results processing using so called converters.
+Converters just transform the results from raw output `InferenceEngine::Blob` to required representation.
+Once output blob is processed and the data is transformed, it is attached to a frame as meta data.
+
+If there's no suitable pre- and/or post-processing implementation in DL Streamer, [Custom Processing](Custom-Processing) can be used.
+
 
 # 3. Specify model files in GStreamer elements
 

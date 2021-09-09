@@ -40,12 +40,12 @@ The advantage of this option is applicability for any application type including
 
 The [gvapython element](gvapython) takes reference to user provided Python script with function to be called on every frame processing.
 
-The callback function can attach/modify metadata as demonstrated in [sample](https://github.com/openvinotoolkit/dlstreamer_gst/tree/master/samples/) 
+The callback function can attach/modify metadata as demonstrated in [sample](https://github.com/openvinotoolkit/dlstreamer_gst/tree/master/samples/)
 
 # 4. Insert new GStreamer element implemented on C/C++
 Please refer to GStreamer documentation and samples how to implement new GStreamer element and register GStreamer plugin.
 
-If frame processing function imlemented in C++, it can utilize [**GVA::Tensor**](https://github.com/openvinotoolkit/dlstreamer_gst/tree/master/gst-libs/gst/videoanalytics/gva_roi_meta.h#L59)
+If frame processing function imlemented in C++, it can utilize [**GVA::Tensor**](https://github.com/openvinotoolkit/dlstreamer_gst/blob/master/gst-libs/gst/videoanalytics/tensor.h#L38)
 helper class
 
 # 5. Modify source code of post-processors for gvadetect/gvaclassify elements
