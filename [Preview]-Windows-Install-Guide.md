@@ -39,7 +39,7 @@ Install pkg-config using one of the options:
 * __Option 2__ Downloading binaries
   * Download the following archives and extract them into the same folder (e.g. `%USERPROFILE%\pkg-config`):
     * https://download.gnome.org/binaries/win32/dependencies/pkg-config_0.26-1_win32.zip
-    * https://download.gnome.org/binaries/win32/dependencies/pkg-config_0.26-1_win32.zip
+    * https://download.gnome.org/binaries/win32/dependencies/gettext-runtime_0.18.1.1-2_win32.zip
     * https://ftp.acc.umu.se/pub/GNOME/binaries/win32/glib/2.28/glib_2.28.8-1_win32.zip
   * Add path to `bin` folder into `PATH` env variable
     ```bat
