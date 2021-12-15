@@ -53,7 +53,7 @@ The elements in the last two categories above are part of DL Streamer's GVA plug
 	* inference-interval - interval between inference requests, the bigger the value, the better the throughput. i.e. setting this property to 1 would mean run detection on every frame while setting it to 5 would run detection on every fifth frame.
 * [gvaclassify](https://github.com/openvinotoolkit/dlstreamer_gst/wiki/gvaclassify) - Runs classification with the Inference Engine from OpenVINO™ Toolkit. We will use it to label the bounding boxes, that gvadetect outputs, with the type and color of the vehicle.
 	* model - path to the inference model network file
-	* model-proc - path to the model-proc file. A model-proc file describes the model input and output layer format. The model-proc file in this tutorial describes the output layer name and labels (person, vehicle, and bike) on objects it detects. See [model-proc](https://github.com/openvinotoolkit/dlstreamer_gst/blob/master/samples/model_proc/person-vehicle-bike-detection-crossroad-0078.json) for more information.
+	* model-proc - path to the model-proc file. A model-proc file describes the model input and output layer format. The model-proc file in this tutorial describes the output layer name and labels (person and vehicle) on objects it detects. See [model-proc](https://github.com/openvinotoolkit/dlstreamer_gst/blob/master/samples/model_proc/intel/object_detection/person-vehicle-bike-detection-2004.json) for more information.
 	* device - device to run inferencing on
 * [gvatrack](https://github.com/openvinotoolkit/dlstreamer_gst/wiki/gvatrack) - Identifies objects in frames where detection is skipped and assigns unique ID to objects. This allows us to run object detection on fewer frames and increases overall throughput while still tracking the position and type of objects in every frame.
 * [gvawatermark](https://github.com/openvinotoolkit/dlstreamer_gst/wiki/gvawatermark) - Overlays detection and classification results on top of video data. We will do exactly that. Parse the detected vehicle results metadata and create a video frame rendered with the bounding box aligned to the vehicle position; parse the classified vehicle result and label it on the bounding box.
@@ -86,20 +86,20 @@ In addition to `gvadetect` and `gvaclassify`, you can use `gvainference` for run
 	```
 4. Export the `model` and `model_proc` files for detection and classification:
 	```sh
-	export DETECTION_MODEL=${MODELS_PATH}/intel/person-vehicle-bike-detection-crossroad-0078/FP32/person-vehicle-bike-detection-crossroad-0078.xml
-	export DETECTION_MODEL_PROC=${INTEL_OPENVINO_DIR}/data_processing/dl_streamer/samples/gst_launch/vehicle_pedestrian_tracking/model_proc/person-vehicle-bike-detection-crossroad-0078.json
+	export DETECTION_MODEL=${MODELS_PATH}/intel/person-vehicle-bike-detection-2004/FP32/person-vehicle-bike-detection-2004.xml 
+	export DETECTION_MODEL_PROC=${INTEL_OPENVINO_DIR}/data_processing/dl_streamer/samples/model_proc/intel/object_detection/person-vehicle-bike-detection-2004.json
 	export VEHICLE_CLASSIFICATION_MODEL=${MODELS_PATH}/intel/vehicle-attributes-recognition-barrier-0039/FP32/vehicle-attributes-recognition-barrier-0039.xml
-	export VEHICLE_CLASSIFICATION_MODEL_PROC=${INTEL_OPENVINO_DIR}/data_processing/dl_streamer/samples/gst_launch/vehicle_pedestrian_tracking/model_proc/vehicle-attributes-recognition-barrier-0039.json
+	export VEHICLE_CLASSIFICATION_MODEL_PROC=${INTEL_OPENVINO_DIR}/data_processing/dl_streamer/samples/model_proc/intel/object_attribute_estimation/vehicle-attributes-recognition-barrier-0039.json
 	```
 	OR
 	```sh
-	export DETECTION_MODEL=${MODELS_PATH}/intel/person-vehicle-bike-detection-crossroad-0078/FP32/person-vehicle-bike-detection-crossroad-0078.xml
-	export DETECTION_MODEL_PROC=~/intel/dlstreamer_gst/samples/gst_launch/vehicle_pedestrian_tracking/model_proc/person-vehicle-bike-detection-crossroad-0078.json
+	export DETECTION_MODEL=${MODELS_PATH}/intel/person-vehicle-bike-detection-2004/FP32/person-vehicle-bike-detection-2004.xml
+	export DETECTION_MODEL_PROC=~/intel/dlstreamer_gst/samples/model_proc/intel/object_detection/person-vehicle-bike-detection-2004.json
 	export VEHICLE_CLASSIFICATION_MODEL=${MODELS_PATH}/intel/vehicle-attributes-recognition-barrier-0039/FP32/vehicle-attributes-recognition-barrier-0039.xml
-	export VEHICLE_CLASSIFICATION_MODEL_PROC=~/intel/dlstreamer_gst/samples/gst_launch/vehicle_pedestrian_tracking/model_proc/vehicle-attributes-recognition-barrier-0039.json
+	export VEHICLE_CLASSIFICATION_MODEL_PROC=~/intel/dlstreamer_gst/samples/model_proc/intel/object_attribute_estimation//vehicle-attributes-recognition-barrier-0039.json
 	```
 
-	If you want to use your own models, you need to first convert them in the IR (Intermediate Representation) format. For detailed instructions to convert models, [look here](https://docs.openvinotoolkit.org/latest/_docs_MO_DG_prepare_model_convert_model_tf_specific_Convert_YOLO_From_Tensorflow.html)
+	If you want to use your own models, you need to first convert them in the IR (Intermediate Representation) format. For detailed instructions to convert models, [look here](https://docs.openvinotoolkit.org/latest/openvino_docs_MO_DG_prepare_model_convert_model_tf_specific_Convert_YOLO_From_Tensorflow.html)
 
 
 4. Export the video file path:
