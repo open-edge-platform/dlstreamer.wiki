@@ -9,10 +9,10 @@ tracking-type | Max detection interval (*inference-interval* property in *gvadet
 **zero&#x2011;term&#x2011;imageless** | 1 (every frame) | Yes | No | Assigns unique id to objects, requires object detection run every frame. Fastest algorithm as based on comparing object coordinates on current frame with objects trajectory on previous frames
 
 # Additional configuration
-Additional configuration parameters for object tracker can be passed via `config` property of [*gvatrack*](gvatrack). The `config` property accepts a comma separated list of `KEY=VALUE` parameters. The suppored parametes are described below:
+Additional configuration parameters for object tracker can be passed via `config` property of [*gvatrack*](gvatrack). The `config` property accepts a comma separated list of `KEY=VALUE` parameters. The supported parameters are described below:
 
 ## Tracking per class
-Configurable via `tracking_per_class` parameter. It specifies whether the class label is considered for updating the `object_id` of an object or not. When set to `true`, a new tracking ID will be assigned to an objet when the class label changes. When set to `false`, the tracking ID will be retained based on the position of the bounding box, even if the class label of the object changes due to model inaccuracy. The default value is `true`. 
+Configurable via `tracking_per_class` parameter. It specifies whether the class label is considered for updating the `object_id` of an object or not. When set to `true`, a new tracking ID will be assigned to an object when the class label changes. When set to `false`, the tracking ID will be retained based on the position of the bounding box, even if the class label of the object changes due to model inaccuracy. The default value is `true`. 
 
 Example:
 ```
