@@ -29,7 +29,6 @@
   * [gvafpscounter](gvafpscounter)
   * [gvaaudiodetect](gvaaudiodetect)
   * [gvaactionrecognitionbin](Action-Recognition)
-* [API reference](https://openvinotoolkit.github.io/dlstreamer_gst/)
 * [Supported NN models](Supported-Models)
 * [DeepStream to DL Streamer Conversion](Converting-Deepstream-to-DL-Streamer)
 * [[Preview] Action Recognition](Action-Recognition)
